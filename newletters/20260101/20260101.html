@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    .email-container {
+      margin: 20px auto;
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 4px solid #e94560;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .header .year {
+      font-size: 48px;
+      font-weight: 800;
+      color: #e94560;
+      margin: 10px 0;
+      letter-spacing: 4px;
+    }
+    .header h2 {
+      font-size: 14px;
+      color: #a0a0a0;
+      margin-top: 5px;
+      font-weight: normal;
+    }
+    .content {
+      padding: 20px;
+    }
+    .content h3 {
+      font-size: 18px;
+      color: #282A2D;
+      margin: 28px 0 12px;
+      font-weight: 600;
+      border-bottom: 2px solid #e94560;
+      padding-bottom: 6px;
+    }
+    .content p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+    }
+    .content li {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .big-stat {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .big-stat .number {
+      font-size: 48px;
+      font-weight: 800;
+      color: #e94560;
+      display: block;
+    }
+    .big-stat .label {
+      font-size: 14px;
+      color: #a0a0a0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .stat-box {
+      background: #f8f9fa;
+      border-left: 4px solid #e94560;
+      padding: 15px 20px;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+    .stat-box .number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a2e;
+      display: block;
+    }
+    .stat-box .label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+    }
+    .award-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-left: 4px solid #DBA33A;
+    }
+    .award-card .award-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #DBA33A;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .award-card .winner {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    .award-card .detail {
+      font-size: 14px;
+      color: #666;
+    }
+    .inline-image {
+      display: block !important;
+      margin: 20px auto !important;
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .inline-image.plain {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .footer {
+      background-color: #f4f4f4;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      color: #999;
+    }
+    .footer a {
+      color: #0073e6;
+      text-decoration: none;
+    }
+
+    /* Dark Mode Styles */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #1a1a2e;
+      }
+      .email-container {
+        background: #242438;
+        border-color: #3a3a5a;
+      }
+      .content {
+        background-color: #242438;
+      }
+      .content h3 {
+        color: #ffffff;
+        border-bottom-color: #e94560;
+      }
+      .content p {
+        color: #b0b0c0;
+      }
+      .content li {
+        color: #b0b0c0;
+      }
+      .content strong {
+        color: #ffffff;
+      }
+      .stat-box {
+        background: #2d2d44;
+        border-left-color: #e94560;
+      }
+      .stat-box .number {
+        color: #ffffff;
+      }
+      .stat-box .label {
+        color: #9090a0;
+      }
+      .award-card {
+        background: #2d2d44;
+      }
+      .award-card .winner {
+        color: #ffffff;
+      }
+      .award-card .detail {
+        color: #b0b0c0;
+      }
+      .award-card .detail strong {
+        color: #ffffff;
+      }
+      .footer {
+        background-color: #1a1a2e;
+        color: #7a7a8a;
+      }
+      .footer a {
+        color: #5a9cf0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div class="header">
+      <h1>Hyperdrive</h1>
+      <div class="year">2025</div>
+      <h2>A Year in Review</h2>
+    </div>
+    <div class="content">
+      <p>Happy New Year, everyone!</p>
+
+      <p>Before we dive headfirst into 2026, I wanted to take a moment to look back at what we accomplished together on Hyperdrive in 2025. I ran some queries and put together some stats from the last year, and the results are kind of staggering.</p>
+
+      <h3>The Big Picture</h3>
+
+      <div class="big-stat">
+        <span class="number">6,211</span>
+        <span class="label">Total Hours Streamed</span>
+      </div>
+
+      <p>That's <strong>259 days</strong> of continuous playback, over 70% of the entire year spent streaming. If one person had been responsible for all of it, they'd have had just 106 days left for sleeping, eating, and everything else.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="number">8,944</span>
+          <span class="label">Total Plays</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">5,279</span>
+          <span class="label">Unique Titles</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">30</span>
+          <span class="label">Active Users</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">1,573</span>
+          <span class="label">Requests Fulfilled</span>
+        </div>
+      </div>
+
+      <p>Of those 1,573 requests, 844 were movies and 729 were TV seasons. 26 of you submitted at least one request last year. Thank you for keeping the library fresh and interesting!</p>
+
+      <h3>The Awards</h3>
+
+      <p>I wanted to call out some individual achievements from 2025. Some of these are impressive. Some of these are… concerning. All of them are real.</p>
+
+      <div class="award-card">
+        <div class="award-title">🏃 Marathon Runner</div>
+        <div class="winner">Charles Murphy</div>
+        <div class="detail">1,145.6 hours watched, or <strong>47 straight days</strong> of content. Runners-up Gage Passick (949 hours) and Alex Brinson (678 hours) weren't even close.</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-title">📺 The Binger</div>
+        <div class="winner">Alex Brinson</div>
+        <div class="detail">Watched <strong>43 episodes in a single day</strong> on November 29th. That date will come up again shortly.</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-title">🔮 The Trendsetter</div>
+        <div class="winner">Jason Sutton</div>
+        <div class="detail"><strong>13.5%</strong> of everything Jason watched went on to become popular with at least three other users. Reach out to him if you need a recommendation!</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-title">🎸 The Hipster</div>
+        <div class="winner">Alix Theofiledes</div>
+        <div class="detail"><strong>83.3%</strong> of her watches were things nobody else on the server touched. Marching to the beat of her own drum.</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-title">🏛️ The Archaeologist</div>
+        <div class="winner">Nik Geoly</div>
+        <div class="detail">Spent <strong>75%</strong> of his viewing time on content from 2005 or earlier. Keeping the classics alive.</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-title">💔 The Commitment-Phobe</div>
+        <div class="winner">Anna Sanderson</div>
+        <div class="detail">Started 24 shows and abandoned <strong>83.3%</strong> of them within 3 episodes. To be fair, some shows deserve it.</div>
+      </div>
+
+      <h3>What We Watched</h3>
+
+      <p>The most popular movies on Hyperdrive in 2025 (by unique viewers) were <strong>Sinners</strong> (8 viewers), followed by <strong>Jurassic World: Rebirth</strong>, <strong>Superman</strong>, <strong>Weapons</strong>, and <strong>Black Phone 2</strong>, all tied at 7 viewers each. A solid mix of horror, action, and superheroes.</p>
+
+      <p>For TV, <strong>South Park</strong> took the crown with 8 unique viewers, consistent with its newsletter dominance throughout the year. <strong>The Office (US)</strong> came in second with 6 viewers but a whopping 544 episode plays, which tells you everything you need to know about comfort rewatches. Rounding out the top five: <strong>Modern Family</strong>, <strong>Yellowstone</strong>, and <strong>Andor</strong>.</p>
+
+      <p>As for genres, we're a comedy-loving bunch: <strong>Comedy</strong> led at 15.6%, followed by <strong>Drama</strong> (13.8%), <strong>Thriller</strong> (6.5%), <strong>Romance</strong> (5.9%), and <strong>Fantasy</strong> (5.6%).</p>
+
+      <h3>The Busiest Day</h3>
+
+      <p>Remember how Alex binged 43 episodes on November 29th? Turns out, he wasn't alone. <strong>November 29th, 2025</strong> was the single busiest day in Hyperdrive history:</p>
+
+      <ul>
+        <li><strong>90 plays</strong></li>
+        <li><strong>9 simultaneous users</strong></li>
+        <li><strong>47 hours</strong> of content streamed in a single day</li>
+      </ul>
+
+      <p>Post-Thanksgiving recovery mode was in full effect.</p>
+
+      <h3>Thank You</h3>
+
+      <p>Running Hyperdrive continues to be one of my favorite hobbies, and that's entirely because of this community. Thanks for watching, requesting, reporting issues, and occasionally letting me nerd out about SQL queries in these newsletters.</p>
+
+      <p>Here's to another year of questionable viewing decisions.</p>
+
+      <p>Happy 2026!</p>
+
+      <p>— Carter</p>
+    </div>
+    <div class="footer">
+      <p>&copy; 2026 Hyperdrive. All rights reserved.</p>
+      <p><a href="https://app.plex.tv">Visit Hyperdrive on Plex</a>, <a href="https://jellyseerr.cartersanderson.com">request a movie or TV show</a>, or <a href="https://github.com/MaybeCarter/plex-wiki">check out the wiki!</a></p>
+    </div>
+  </div>
+</body>
+</html>
