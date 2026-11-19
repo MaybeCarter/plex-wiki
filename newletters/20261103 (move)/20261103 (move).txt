@@ -1,0 +1,58 @@
+---
+date: Nov 2026
+subtitle: A New ~~Hope~~ Home
+preheader: Hyperdrive goes offline at the end of November for our move to Texas, and what happens after that is still up in the air.
+closing: Thanks for understanding, and happy streaming!
+signature: — Carter
+---
+
+Hey everyone!
+
+As many of you already know, Anna and I are moving to Texas at the end of the month. Hyperdrive is, of course, coming with us, which means the server will soon be unplugged, packed up, and stuck in the back of a car for a few days.
+
+The plan is to resume Hyperdrive's service as soon as (realistically) possible, but there are a few things that are out of my hands. The biggest one is the internet. The apartment we're moving into includes internet service through the apartment community, which means I don't get to pick the provider or the plan, and right now I don't know much about either.
+
+As you might imagine, internet is a pretty critical part of this setup. Every time someone streams from Hyperdrive, the video is coming over my home connection. My internet provider needs to offer two things for me to continue supporting those streams:
+
+* **Fast upload speeds.** Most home internet is optimized for downloading, and if the upload speed is too slow, streams will buffer or not play at all.
+* **No data cap.** Hyperdrive uses a _lot_ of data. Between downloading new movies and shows for the library and streaming them to all of you, I've averaged between 6 and 7&nbsp;TB of data per month over the past year (...something something six-seven). Plans with a data cap often stop at around 1–1.5&nbsp;TB, so a cap would run out quickly, and going over it can get expensive fast.
+
+I really want to keep offering Hyperdrive, but I'm not going to make any promises until I know what I'm working with. If the new connection can't handle it, I may not be able to bring Hyperdrive back online. I'll send an update once we're settled in and I know more, either way.
+
+## In the Meantime
+
+There are a couple of things you might want to do before we go dark:
+
+* **Request anything you're planning to watch** in the next couple of weeks, so it's on Hyperdrive before the server is unplugged.
+* **Download what you want to keep watching.** I've given everyone's account permission to download content from Hyperdrive. That way, you can save movies and shows to watch while the server is offline. However, Plex only lets you download if you have your own Plex Pass (unless you made your Plex account before August 1, 2022, in which case you're grandfathered in). If you'd like to download anything, you can [get a Plex Pass](https://www.plex.tv/plans/) for $6.99 a month. Since this lines up with the holidays, it's a good time to stock up for any travel, too.
+
+If you have any questions, please let me know!
+
+## Since Last Time
+
+In the 154 days following my June newsletter, the library has grown to:
+
+[data]
+3,009 | movies | +328
+27,671 | episodes | +3,122
+[/data]
+
+And here's what everyone watched most:
+
+[img] top_three_movies_november_2026.png
+
+Movies: *Obsession* (with a record 15 different viewers), *Spider-Man: Brand New Day*, and *The Mandalorian and Grogu*
+
+[img] top_three_shows_november_2026.png
+
+TV Shows: *Love Island USA*, *House of the Dragon*, and *South Park*
+
+Whatever happens with the new internet, I want to say thank you. Running Hyperdrive is one of my favorite hobbies, and a big part of that is getting to share it with all of you. Your requests, your questions, and even the occasional bug report have made a pile of hard drives a lot more fun than it has any right to be. Fingers crossed the next email you get from me has good news to share!
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2026
+[/footer]
