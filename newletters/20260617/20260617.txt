@@ -1,0 +1,84 @@
+---
+date: Jun 2026
+subtitle: Recent updates to your favorite Plex server
+preheader: Seerr is live, a spotlight on playlists, an incoming Plex Pass price hike, and a couple of apps worth trying.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hi all!
+
+It's been a while since my January newsletter. There haven't been too many updates I felt were worth cluttering your inbox, but I've gathered a few things I'd like to bring to your attention.
+
+## Seerr Is Here
+
+Seerr has been live for a few months now, and I wanted to confirm the transition went smoothly: Overseerr and Jellyseerr have officially merged into a single app called [Seerr](https://docs.seerr.dev/blog/seerr-release/). As I mentioned back in November, merging the codebases means faster development, better stability, and quicker access to new features going forward. We've actually been running Seerr since mid-February, and since I haven't gotten any complaints, I'll assume the transition went as smoothly on the user side of things as it did on mine. I've added [seerr.cartersanderson.com](https://seerr.cartersanderson.com) as a subdomain in addition to the legacy Overseerr and Jellyseerr subdomains.
+
+## Playlists
+
+I also wanted to bring up something you may or may not be familiar with: **playlists**. You're more than likely already familiar with Collections: groups of movies or TV shows that are in the same franchise, have the same director, are Oscars Best Picture winners, etc. They're limited to a single type of content — a collection can contain movies or TV shows, but not both. Playlists, on the other hand, can contain both movies *and* TV episodes, and they're in a specific order. This allows you to create a playlist of all Star Wars media in chronological order, for example. I've created a small collection of playlists that I've already synced to your accounts:
+
+* DC Animated Universe (Timeline Order)
+* Marvel Cinematic Universe (Timeline Order) <sup>★</sup>
+* Pokémon (Timeline Order)
+* Star Trek (Timeline Order) <sup>★</sup>
+* Star Wars (Timeline Order) <sup>★</sup>
+* Star Wars The Clone Wars (Timeline Order) <sup>★</sup>
+* X-Men (Timeline Order)
+
+[img] playlists.png
+
+<sup>★</sup> These playlists stay complete automatically. Every title in the universe is already on Hyperdrive, and new releases are added as they come out. No request needed.
+
+*You* can create playlists too, whether it be a chronological watchlist of your own, a list of favorite sitcom episodes, or even just a place to keep all your favorite movies and episodes. I wanted to put them on your radar, so that hopefully you can enjoy them as much as I do.
+
+## Pinned Unwatched Requests
+
+I also mentioned in the November newsletter that I created individual collections of unwatched requests for each user. Plex recently fixed a longstanding bug that prevented me from pinning those collections on your Home Screen, so I've taken the liberty of doing so. Hopefully that makes it easier to find those requests you've been meaning to watch but just haven't gotten around to, now without having to go into the Collections tab.
+
+## Plex Pass Price Increase
+
+Now some bad news: **Plex is increasing the cost of a lifetime Plex Pass** (again). Back in April of 2025, they bumped the price up to $250. As of July 1st, that price will triple to a whopping $750. As a reminder, because I already have a Plex Pass, my users can stream remotely for free — you do not need a Plex Pass nor a Remote Watch Pass to access Hyperdrive. However, I figured it's worth mentioning in case you were considering a Plex Pass for additional features like…
+
+* Skip Intro + Skip Credits
+* Pass Out Protection (auto-pause when you fall asleep)
+* Rewind on Resume
+* Download to Mobile
+* Trailers and Extras
+
+[...and more](https://www.plex.tv/plex-pass/), then you should definitely do that before the end of the month.
+
+Here's [Plex's blog post](https://www.plex.tv/blog/new-lifetime-plex-pass-pricing/) about the price increase. (That link sometimes returns a redirect error, so here's their [forum post](https://forums.plex.tv/t/new-lifetime-plex-pass-pricing/938910) containing most of the same information.)
+
+## Discussions (And how to disable them)
+
+While we're in the Bad News Corner, let's also talk about Plex's latest social addition: **Discussions**. According to [Plex's post introducing them](https://www.plex.tv/blog/let-the-discussions-begin/), Discussions "is a new feature that allows you to create topics (about literally anything) related to movies, TV shows, seasons, and individual episodes." I'll keep most of my thoughts on this feature to myself, but it's safe to say that I don't want to see unreviewed, user-generated content in *my* library. There's the obvious risk of someone posting a spoiler for the movie I'm about to watch. Worse, the "feature" was almost immediately overrun with low-effort content that adds nothing of value while cluttering up a library I've put real effort into curating. If I want to discuss the media I'm watching, I'll go to Reddit. **The best part of Discussions is that they can be disabled.** From the Plex mobile app, go to Settings > Experience and disable the toggle for "Discussions on Detail Pages." Toggling this on one device will disable it across all devices.
+
+## App Recommendations
+
+And finally for this month, I wanted to recommend a few apps that have greatly increased my enjoyment of the content on Hyperdrive. First up is [Infuse](https://firecore.com/infuse), which has almost entirely replaced my use of the official Plex app on all platforms. It's exclusive to Apple products, which allows every pixel of the app to fit in perfectly on iPhone, iPad, Mac, and Apple TV (even Apple Vision Pro, if you have one). It also builds on top of Apple's native playback engine, meaning that nearly all content plays directly, all but eliminating the need for any transcoding. In my opinion, the biggest drawback to Infuse is that it doesn't include support for Collections, so it's not as good as the official Plex app for browsing media. Unless you rely heavily on Collections, it's definitely worth checking out, especially if you've ever struggled with stuttery or inconsistent playback on Plex.
+
+[img] infuse.png
+
+The other is [Coax](https://apps.apple.com/us/app/coax-surf-your-plex-server/id6752622762), which is such a fun app that capitalizes on the nostalgia of flicking through channels on the TV. Coax sorts Hyperdrive's library into channels based on various criteria (genre, decades, director, actor, studio, etc.) and allows you to flip through them just like you did in the days before streaming. It's perfect for when you want to watch something, but you're not quite sure what. It's also great for surfacing content you forgot about or didn't even know was on Hyperdrive. The automatically created channels are great, but you can also create fully custom channels. For example, I created a channel based on the chronological Star Wars playlist I talked about earlier, so I can tune in at any time and drop right into a random time in a galaxy far, far away.
+
+[img] coax.png
+
+Both Infuse and Coax have free and paid tiers, and both offer lifetime purchases in case you enjoy them, but don't want to add another subscription to your life.
+
+I think that's about it for this month. A quick update on library stats:
+
+[data]
+2,681 | movies | +396 since January
+24,549 | episodes | +4,441 since January
+[/data]
+
+And here's the most popular content on Hyperdrive over the last 146 days since my last newsletter:
+
+[img] top_three_movies_june_2026.png
+
+Movies: *The Housemaid*, *Project Hail Mary*, and *The Super Mario Galaxy Movie*
+
+[img] top_three_shows_june_2026.png
+
+TV Shows: *Euphoria*, *A Knight of the Seven Kingdoms*, and *Modern Family*

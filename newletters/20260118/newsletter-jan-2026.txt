@@ -1,0 +1,66 @@
+---
+date: Jan 2026
+subtitle: Recent updates to your favorite Plex server
+preheader: Storage update, hard-drive prices, and new request limits — a quick housekeeping note.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hi everyone,
+
+Hope you're settling into 2026 nicely! I have a few updates to share, one of which involves asking for a little help.
+
+## Storage Update
+
+The second 20&nbsp;TB hard drive I bought last April is now down to its last terabyte of free space. Given how quickly the library has been growing (a little more than 2&nbsp;TB each month), it's time to buy a third.
+
+Unfortunately, the timing isn't ideal. If you've been following tech news, you may have seen that [hard drive prices have jumped 46% on average since September](https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim). AI data centers are gobbling up storage capacity, and the same 20&nbsp;TB drive I bought in April for $209 is now going for $339.
+
+[price] Same 20&nbsp;TB drive | ▲&nbsp;+46% since Sept
+April | $209
+Today | $339
+[/price]
+
+If you've gotten value out of Hyperdrive and want to help offset the cost, here are a few ways to chip in:
+
+[pay]
+Apple Cash | **Preferred** — you probably already have my number! | pref
+Venmo | [@Carter-Sanderson](https://venmo.com/u/Carter-Sanderson)
+Coffee | [coff.ee/hyperrdrive](https://coff.ee/hyperrdrive) <span style="color:#8A8F96;font-size:13px;">&nbsp;(yes, that's right — "/hyperdrive" was taken!)</span>
+[/pay]
+
+If even half of you tossed in $20–25, the new drive would be covered. If that's not in the cards for you, that's totally fine! I just want to be transparent: once the drive fills up, I won't be able to add new content until there's somewhere to put it.
+
+[note]
+As a reminder, supporting Hyperdrive does not grant any additional benefits or access to content; that would violate Plex's Terms of Service. It's just a thank-you!
+[/note]
+
+To those of you already supporting Hyperdrive monthly, thank you. It genuinely helps.
+
+## Introducing Request Limits
+
+On a related note, I'm rolling out request limits in Jellyseerr starting this month. Not because I want to be stingy, but because our storage growth has been outpacing my ability to keep up with it.
+
+The new default limits will be:
+
+[stats]
+10 | movies | per 30-day rolling window
+5 | TV seasons | per 30-day rolling window
+[/stats]
+
+For the vast majority of you, this won't change anything. Looking back at 2025, about 70% of users never came close to these numbers. The goal isn't to restrict anyone, just to keep the library's growth sustainable.
+
+If you _do_ hit the limit, you can still submit requests — they'll just need manual approval until you're back under it.
+
+For a little context: movies on Hyperdrive average around 6&nbsp;GB, while a season of TV averages nearly 15&nbsp;GB. And the library is big:
+
+[data]
+2,285 | movies
+20,108 | TV episodes
+[/data]
+
+I've also turned off everyone's ability to auto-request media via Plex Watchlist. Now you can add things to your Watchlist without it counting against your Jellyseerr limit. If you'd like me to turn auto-requesting back on for you individually, just let me know.
+
+These limits are data-driven, but I'd love feedback. If they feel too restrictive, please reach out!
+
+I appreciate you all bearing with me through the occasional housekeeping newsletter. If you've made it this far, thank you — it means a lot that you take the time to read these.
