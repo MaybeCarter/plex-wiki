@@ -1,0 +1,1171 @@
+#!/usr/bin/env python3
+"""
+Hyperdrive newsletter compiler.
+
+Write each month's content in a simple markdown-ish .txt file, in a folder of
+its own next to this script along with its images, then run:
+
+    python3 build_newsletter.py 20260617/20260617.txt
+
+It writes a finished, fully-styled .html next to it (same name, .html), with
+every style inlined onto the elements — so it renders correctly in Apple Mail,
+Gmail, AND Outlook. You never touch the HTML by hand.
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║  CHEAT SHEET — everything beyond normal markdown                          ║
+╠══════════════════════════════════════════════════════════════════════════╣
+║                                                                            ║
+║  NORMAL MARKDOWN that works:                                               ║
+║    **bold**        _italic_        [link text](https://url)                ║
+║    ~~strikethrough~~                                                       ║
+║    Blank line = new paragraph. Single line breaks are joined together.     ║
+║    * bullet  (or - bullet)        1. numbered step  2. next step           ║
+║    > A quote                      ← lines starting with > make a quote;    ║
+║    > — Who said it, Movie            a last line starting with — is the    ║
+║                                      attribution                           ║
+║    [Read more](https://url)       ← a link alone in its paragraph is       ║
+║                                      a button                              ║
+║    Text with a footnote.[^1]      ← numbered automatically; put the        ║
+║    [^1]: The footnote.               [^1]: line anywhere. Notes appear     ║
+║                                      at the end of the newsletter.         ║
+║                                                                            ║
+║  FRONT MATTER — the block between the --- lines at the very top:           ║
+║    date:       Jan 2026          (the dateline under the subtitle)         ║
+║    subtitle:   ...               (the line under Hyperdrive)               ║
+║    preheader:  ...               (inbox preview text; hidden in the body)  ║
+║    theme:      outage            (optional: outage = red, resolved =       ║
+║                                   green; leave it out for the usual amber) ║
+║    closing:    Happy streaming!  (second-to-last line; optional)           ║
+║    signature:  — Carter          (sign-off line; optional)                 ║
+║                                                                            ║
+║  SECTION HEADER:                                                           ║
+║    ## Storage Update                                                       ║
+║                                                                            ║
+║  COMPONENT BLOCKS — open with [name], close with [/name].                  ║
+║  Inside a block, " | " (pipe) separates the columns:                       ║
+║                                                                            ║
+║    [price] Same 20&nbsp;TB drive | ▲ +46% since Sept                       ║
+║    April | $209          ← first line = the "before" (struck through)      ║
+║    Today | $339          ← second line = the "after"                       ║
+║    [/price]                                                                ║
+║                                                                            ║
+║    [pay]                                                                   ║
+║    Apple Cash | **Preferred** — already have my number! | pref            ║
+║    Venmo | [@Carter-Sanderson](https://venmo.com/u/Carter-Sanderson)       ║
+║    [/pay]                ← add "| pref" to highlight a row                  ║
+║                                                                            ║
+║    [stats]               ← big numbers, side by side                       ║
+║    10 | movies | per 30-day rolling window                                 ║
+║    5 | TV seasons | per 30-day rolling window                              ║
+║    [/stats]              ← number | label | sub-label                      ║
+║                                                                            ║
+║    [storage] Library storage | Adding about 2 TB a month                   ║
+║    38.6 TB | 40 TB       ← used | capacity; the bar, the percent full and  ║
+║    [/storage]               the space left are worked out from these       ║
+║                                                                            ║
+║    [data]                ← a strip of library numbers                      ║
+║    2,285 | movies | +396 since January                                     ║
+║    20,108 | TV episodes | +4,441 since January                             ║
+║    [/data]               ← number | label | optional change-line (green)   ║
+║                                                                            ║
+║    [img] images/screenshot.png | Optional caption beneath it               ║
+║                          ← one line; the caption part is optional. Path is ║
+║                            relative to the .html file (so ../images/x.png  ║
+║                            points at plex-wiki/images), OR a full https URL.║
+║                                                                            ║
+║    [status]              ← what's working during an outage                 ║
+║    Plex | down                                                             ║
+║    Seerr | slow | Requests take a minute   ← optional note                 ║
+║    Back online | Tomorrow, before noon                                     ║
+║    [/status]             ← up/online, down/offline and slow/degraded       ║
+║                            get a colored dot; anything else shows as-is    ║
+║                                                                            ║
+║    [footer]              ← replaces the footer for this issue; anywhere    ║
+║    Open Plex | https://app.plex.tv         ← text | url lines are links    ║
+║    You're getting this because…            ← other lines are the note     ║
+║    [/footer]             ← Insert Block › Footer starts from the default   ║
+║                                                                            ║
+║    [note]                ← quiet grey aside; just text inside              ║
+║    Supporting Hyperdrive does not grant extra access.                      ║
+║    [/note]                                                                 ║
+║                                                                            ║
+║  GOTCHAS (the non-markdown things to remember):                            ║
+║    • " | " is reserved as the column separator inside [blocks]. To show a  ║
+║      literal pipe in text, write &#124; instead.                           ║
+║    • Use &nbsp; to keep words from splitting across lines, e.g. 20&nbsp;TB. ║
+║    • Raw HTML is allowed, but there is NO stylesheet anymore — so any tag   ║
+║      you drop in must carry its own style="..." (class="..." won't style   ║
+║      anything). e.g.  <span style="color:#77706A;font-size:14px;">(aside)  ║
+║      </span>                                                               ║
+║    • Type real punctuation directly: – (en dash), — (em dash), ▲, →, ©.    ║
+║    • Want to change a color or size everywhere? Edit PALETTES / STYLES      ║
+║      below; they are the single source of truth for the look. Dark mode   ║
+║      uses NEUTRALS_DARK / PALETTES_DARK, the same tokens in dark colors.  ║
+╚══════════════════════════════════════════════════════════════════════════╝
+"""
+
+import html
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# THE LOOK. Quiet system type and lots of white, with Hyperdrive's amber kept
+# for the brand moments: the lightspeed burst in the header, links, and the
+# panels that hold numbers. Futura (the wordmark face since the first issue)
+# is reserved for the wordmark, big numerals, and the signature.
+#
+# STYLES is the component library — every declaration that used to live in a
+# <style> block. The compiler welds these onto elements as inline style="..."
+# so they survive Gmail/Outlook (which strip <style> blocks). {accent}-style
+# tokens are filled from the active theme in PALETTES.
+# ---------------------------------------------------------------------------
+FONT_BODY = "font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;"
+FONT_DISP = "font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;"
+
+# Neutrals are shared by every theme; only the accent family changes.
+NEUTRALS = {
+    'page':      '#FFFFFF',   # background
+    'ink':       '#24211D',   # headlines, numbers
+    'text':      '#3D3933',   # body copy
+    'muted':     '#77706A',   # captions, secondary lines
+    'hairline':  '#ECE7DF',   # rules
+    'outline':   '#E2DBD0',   # [pay] outline, a step darker so it reads on white
+    'aside':     '#F6F4F0',   # [note] background
+    'up':        '#1B7A45',   # "+396 since January" change-lines
+    'warn':      '#B42318',   # price-increase badge, "down" in [status]
+    'caution':   '#A35F00',   # "slow" in [status]
+}
+
+PALETTES = {
+    # accent = bright accent; deep = text-safe accent (links, dateline) and
+    # the header burst; mid = the burst in dark mode, where deep is too bright;
+    # light = panel dividers; tint = panel backgrounds
+    'default':  {'accent': '#F2B632', 'deep': '#94650A', 'mid': '#F7D27A', 'light': '#FBE6B3', 'tint': '#FCF5E3'},
+    'outage':   {'accent': '#E5483B', 'deep': '#B42318', 'mid': '#F1958C', 'light': '#F8C9C4', 'tint': '#FDEEEC'},
+    'resolved': {'accent': '#2EA864', 'deep': '#1B7A45', 'mid': '#8ED3AC', 'light': '#C4E9D4', 'tint': '#EAF6EF'},
+}
+
+# The same tokens for dark mode: warm charcoal instead of white, and brighter
+# accents so links and change-lines still read. Mail apps that support dark
+# mode (Apple Mail) use these instead of inverting the light design. A color
+# shared by two light tokens (warn is the outage deep red; up is the resolved
+# deep green) needs the same dark color for both.
+NEUTRALS_DARK = {
+    'page':      '#181614',
+    'ink':       '#F4F0EA',
+    'text':      '#D8D2C9',
+    'muted':     '#9C948A',
+    'hairline':  '#2F2B27',
+    'outline':   '#3A3530',
+    'aside':     '#24211E',
+    'up':        '#72D49E',
+    'warn':      '#FF8F82',
+    'caution':   '#F2B24E',
+}
+
+PALETTES_DARK = {
+    'default':  {'accent': '#F5BC3A', 'deep': '#F2C35E', 'mid': '#A9822F', 'light': '#4A3D23', 'tint': '#2A2316'},
+    'outage':   {'accent': '#F0574A', 'deep': '#FF8F82', 'mid': '#9E443D', 'light': '#4C2925', 'tint': '#2C1B19'},
+    'resolved': {'accent': '#38B870', 'deep': '#72D49E', 'mid': '#2E7A50', 'light': '#21432F', 'tint': '#16271D'},
+}
+
+# Friendlier names people might type in the front matter.
+THEME_ALIASES = {
+    'yellow': 'default', 'amber': 'default',
+    'red': 'outage', 'down': 'outage',
+    'green': 'resolved', 'fixed': 'resolved', 'outage fixed': 'resolved', 'back': 'resolved',
+}
+
+# How the preview app's theme picker labels each palette.
+THEME_LABELS = {'default': 'Newsletter', 'outage': 'Outage', 'resolved': 'Resolved'}
+
+THEME = {**NEUTRALS, **PALETTES['default']}
+DARK_THEME = {**NEUTRALS_DARK, **PALETTES_DARK['default']}
+THEME_NAME = 'default'
+# The folder the newsletter's HTML lives in, which image paths are relative to.
+# None means this script's own folder.
+FOLDER = None
+HEADERS = Path(__file__).parent / 'headers'
+
+
+def set_theme(name):
+    global THEME, DARK_THEME, THEME_NAME
+    key = THEME_ALIASES.get(name.strip().lower(), name.strip().lower()) if name else 'default'
+    if key not in PALETTES:
+        key = 'default'
+    THEME = {**NEUTRALS, **PALETTES[key]}
+    DARK_THEME = {**NEUTRALS_DARK, **PALETTES_DARK[key]}
+    THEME_NAME = key
+
+
+STYLES = {
+    # text faces
+    'px': FONT_BODY,
+    'dp': FONT_DISP,
+    # layout shell
+    'wrap':      "background-color:{page};",
+    'wrap-cell': "padding:0;",
+    'card':      "width:100%;max-width:640px;background-color:{page};",
+    # header
+    'burst': "padding:36px 28px 0;",
+    'header':    "padding:0 28px 30px;",
+    'wordmark':  "font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:{ink};padding-top:24px;",
+    'subtitle':  "font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:{text};padding-top:14px;",
+    'dateline':  "font-size:15px;font-weight:600;color:{deep};padding-top:10px;",
+    'header-rule': "font-size:0;line-height:0;border-bottom:1px solid {hairline};",
+    # body + paragraphs
+    'body':    "padding:32px 28px 8px;",
+    'para':    "margin:0 0 18px;font-size:17px;line-height:1.6;color:{text};",
+    'closing': "margin:28px 0 4px;font-size:17px;line-height:1.6;color:{text};",
+    'signoff': "margin:0 0 44px;font-size:20px;font-weight:500;color:{ink};",
+    'link':    "color:{deep};text-decoration:underline;",
+    'list':    "margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:{text};",
+    # a link on its own line
+    'button':      "margin:4px 0 26px;",
+    'button-cell': "border-radius:999px;background-color:{deep};",
+    'button-link': "display:inline-block;padding:12px 24px;font-size:16px;font-weight:600;line-height:1.2;color:{page};text-decoration:none;border-radius:999px;",
+    # > quote, with an optional — attribution
+    'quote':      "margin:8px 0 26px;",
+    'quote-bar':  "border-left:3px solid {accent};padding:2px 0 2px 20px;",
+    'quote-text': "font-size:20px;line-height:1.45;font-style:italic;letter-spacing:-0.2px;color:{ink};",
+    'quote-cite': "font-size:14px;line-height:1.4;color:{muted};padding-top:10px;",
+    # footnotes, collected at the end of the body
+    'footnotes':  "margin:34px 0 8px;border-top:1px solid {hairline};padding-top:18px;",
+    'footnote':   "margin:0 0 6px;font-size:13px;line-height:1.5;color:{muted};",
+    # section header
+    'section':       "margin:40px 0 16px;",
+    'section-cell':  "border-top:1px solid {hairline};padding-top:30px;",
+    'section-title': "margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:{ink};",
+    # panels that hold numbers ([price], [stats], [data])
+    'panel':        "margin:6px 0 26px;background-color:{tint};border-radius:18px;",
+    'panel-pad':    "padding:22px 24px;",
+    'panel-divide': "border-left:1px solid {light};",
+    # price callout
+    'price-label': "font-size:15px;font-weight:600;color:{ink};",
+    'price-badge': "font-size:14px;font-weight:600;color:{warn};",
+    'price-when':  "font-size:13px;color:{muted};padding-bottom:4px;",
+    'price-old':   "font-size:24px;font-weight:500;color:{muted};text-decoration:line-through;line-height:1;",
+    'price-arrow': "font-size:20px;color:{muted};",
+    'price-new':   "font-size:34px;font-weight:700;color:{ink};line-height:1;",
+    # storage bar: how full the server is
+    'storage-used':  "font-size:34px;font-weight:700;color:{ink};line-height:1;",
+    'storage-of':    "font-size:20px;font-weight:500;color:{muted};line-height:1;",
+    'storage-label': "font-size:15px;font-weight:600;color:{ink};white-space:nowrap;",
+    'storage-note':  "font-size:14px;line-height:1.35;color:{muted};padding-left:16px;",
+    'storage-fill':  "height:12px;background-color:{accent};font-size:0;line-height:0;",
+    'storage-track': "height:12px;background-color:{light};font-size:0;line-height:0;",
+    'storage-full':  "font-size:15px;font-weight:600;color:{ink};padding-top:10px;",
+    'storage-free':  "font-size:14px;color:{muted};padding-top:10px;",
+    # outlined row lists ([pay], [status])
+    'rows':            "margin:6px 0 26px;border:1px solid {outline};border-radius:16px;overflow:hidden;",
+    'rows-row':        "border-bottom:1px solid {outline};",
+    'rows-row-pref':   "background-color:{tint};",
+    'rows-label': "padding:16px 0 16px 20px;font-size:15px;font-weight:600;color:{ink};",
+    'rows-detail':     "padding:16px 20px 16px 0;color:{text};font-size:15px;line-height:1.5;",
+    'rows-link':       "color:{deep};font-weight:600;text-decoration:none;",
+    'rows-strong':     "color:{deep};font-weight:600;",
+    'rows-note':       "font-size:13px;line-height:1.45;color:{muted};padding-top:2px;",
+    'status-up':       "color:{up};",
+    'status-warn':     "color:{warn};",
+    'status-caution':  "color:{caution};",
+    # note aside
+    'note':      "margin:6px 0 22px;background-color:{aside};border-radius:12px;",
+    'note-text': "padding:16px 20px;font-size:15px;line-height:1.55;color:{muted};",
+    # stat columns
+    'stat-num':       "font-size:44px;font-weight:700;color:{ink};line-height:1;",
+    'stat-label':     "font-size:15px;font-weight:600;color:{ink};padding-top:10px;",
+    'stat-sub':       "font-size:13px;line-height:1.4;color:{muted};padding-top:2px;",
+    # data strip
+    'data-num':   "font-size:32px;font-weight:700;color:{ink};line-height:1.15;",
+    'data-label': "font-size:19px;font-weight:600;color:{ink};padding-top:6px;",
+    'data-delta': "font-size:14px;font-weight:600;color:{up};padding-top:8px;",
+    # image (block figure + optional caption)
+    'figure':  "margin:6px 0 26px;",
+    'img':     "display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;",
+    'caption': "font-size:14px;line-height:1.45;color:{muted};padding-top:10px;",
+    # footer
+    'footer':       "padding:0 28px 34px;",
+    'footer-inner': "border-top:1px solid {hairline};",
+    'footer-links': "font-size:14px;line-height:2;",
+    'footer-link':  "color:{deep};font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;",
+    'footer-copy':  "font-size:13px;line-height:1.5;color:{muted};padding-top:8px;",
+}
+
+def S(*keys):
+    """Concatenate the named style declarations into one inline style string."""
+    return ''.join(STYLES[k] for k in keys).format_map(THEME)
+
+
+def TBL(extra=''):
+    """Opening <table> tag — email tables always need border-collapse inline."""
+    return f'border-collapse:collapse;{extra}'
+
+
+# ---------------------------------------------------------------------------
+# Inline markdown: **bold**, _italic_/*italic*, [text](url). Raw HTML and
+# entities (e.g. &nbsp;) pass through untouched. Links and bold can take a
+# context-specific style (body vs. payment row).
+# ---------------------------------------------------------------------------
+# Footnotes for the newsletter being built: name -> number, in the order the
+# references appear, and name -> text from the [^name]: lines.
+FOOTNOTE_NUMBERS = {}
+FOOTNOTE_TEXTS = {}
+
+
+def footnote_ref(match):
+    number = FOOTNOTE_NUMBERS.setdefault(match.group(1), len(FOOTNOTE_NUMBERS) + 1)
+    return f'<sup style="vertical-align:super;font-size:0.75em;line-height:0;">{number}</sup>'
+
+
+def inline(text, link_style=None, strong_style="font-weight:600;"):
+    ls = link_style if link_style is not None else S('link')
+    text = re.sub(r'\[\^([^\]\s]+)\]', footnote_ref, text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
+                  lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer" style="{ls}">{m.group(1)}</a>', text)
+    text = re.sub(r'\*\*([^*]+)\*\*',
+                  lambda m: f'<strong style="{strong_style}">{m.group(1)}</strong>', text)
+    # Thin spaces inside the <s> carry the line a little past each end of the
+    # word, so it reads as crossed out. Ordinary spaces there would collapse.
+    text = re.sub(r'~~\s*([^~]+?)\s*~~',
+                  r'<s style="text-decoration:line-through;">&thinsp;\1&thinsp;</s>', text)
+    text = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', text)
+    text = re.sub(r'(?<!\w)_([^_]+)_(?!\w)', r'<em>\1</em>', text)
+    # Inline-style bare <sup>/<sub> so they render consistently and don't
+    # expand the line height (keeps list/footnote spacing even).
+    text = text.replace('<sup>', '<sup style="vertical-align:super;font-size:0.75em;line-height:0;">')
+    text = text.replace('<sub>', '<sub style="vertical-align:sub;font-size:0.75em;line-height:0;">')
+    return text
+
+
+def nbsp(text):
+    """Glue a short label so it never wraps (e.g. 'Apple Cash')."""
+    return html.escape(text).replace(' ', '&nbsp;')
+
+
+# ---------------------------------------------------------------------------
+# Component renderers. Each returns finished, fully-inlined HTML.
+# ---------------------------------------------------------------------------
+def header_image(theme, dark=False, folder=None):
+    """Where make_header.py saves a theme's burst, relative to `folder` (this
+    script's folder when None), so each newsletter in its own folder still finds it."""
+    path = HEADERS / f'hyperdrive-{theme}{"-dark" if dark else ""}.png'
+    return Path(os.path.relpath(path, Path(folder or HEADERS.parent).resolve())).as_posix()
+
+
+def render_burst():
+    """The jump to lightspeed across the top: an image make_header.py draws,
+    since no mail app can draw it in HTML. The dark version is hidden until
+    the dark-mode styles swap the two; mail apps without them keep the light
+    one, which is transparent and reads on most backgrounds."""
+    image = "display:block;width:100%;max-width:584px;height:auto;border:0;"
+    hidden = "display:none;mso-hide:all;max-height:0;overflow:hidden;"
+    return (f'<img class="burst-light" src="{header_image(THEME_NAME, folder=FOLDER)}" width="584" alt="" style="{image}">\n'
+            f'                <div class="burst-dark" style="{hidden}">'
+            f'<img src="{header_image(THEME_NAME, dark=True, folder=FOLDER)}" width="584" alt="" style="{image}"></div>')
+
+
+def render_section(title):
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('section'))}">
+                <tbody><tr>
+                  <td style="{S('section-cell')}">
+                    <h2 style="{S('px','section-title')}">{inline(title)}</h2>
+                  </td>
+                </tr>
+              </tbody></table>'''
+
+
+def render_paragraph(text):
+    return f'              <p style="{S("px","para")}">{inline(text)}</p>'
+
+
+def render_price(args, lines):
+    label, badge = [p.strip() for p in args.split('|', 1)]
+    old_when, old_amt = [p.strip() for p in lines[0].split('|', 1)]
+    new_when, new_amt = [p.strip() for p in lines[1].split('|', 1)]
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('panel'))}">
+                <tbody><tr>
+                  <td style="{S('panel-pad')}">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
+                      <tbody><tr>
+                        <td style="{S('px','price-label')}">{inline(label)}</td>
+                        <td align="right" style="{S('px','price-badge')}">{inline(badge)}</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding-top:18px;">
+                          <table role="presentation" cellpadding="0" cellspacing="0" style="{TBL()}">
+                            <tbody><tr>
+                              <td valign="bottom" style="padding-right:4px;">
+                                <div style="{S('px','price-when')}">{inline(old_when)}</div>
+                                <div style="{S('dp','price-old')}">{inline(old_amt)}</div>
+                              </td>
+                              <td valign="bottom" style="padding:0 16px 2px;"><span style="{S('px','price-arrow')}">→</span></td>
+                              <td valign="bottom">
+                                <div style="{S('px','price-when')}">{inline(new_when)}</div>
+                                <div style="{S('dp','price-new')}">{inline(new_amt)}</div>
+                              </td>
+                            </tr>
+                          </tbody></table>
+                        </td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>
+              </tbody></table>'''
+
+
+# Sizes the storage block understands, so used and capacity can be in different units.
+STORAGE_UNITS = {'KB': 1e-9, 'MB': 1e-6, 'GB': 1e-3, 'TB': 1, 'PB': 1e3}
+
+
+def storage_amount(text):
+    """'38.6 TB' (or '38.6&nbsp;TB') as a number of TB and its unit."""
+    match = re.fullmatch(r'([\d,.]+)(?:\s|&nbsp;)*([KMGTP]B)?', text.strip(), re.I)
+    if not match:
+        raise ValueError(f'[storage] couldn\'t read "{text}". Write sizes like 38.6 TB.')
+    unit = (match.group(2) or 'TB').upper()
+    return float(match.group(1).replace(',', '')) * STORAGE_UNITS[unit], unit
+
+
+def render_storage(args, lines):
+    """A bar of how full the server is, from a used | capacity line."""
+    label, note = ([p.strip() for p in args.split('|', 1)] + [''])[:2]
+    parts = [p.strip() for p in (lines[0] if lines else '').split('|')]
+    if len(parts) < 2:
+        raise ValueError('[storage] needs a line with used | capacity, like 38.6 TB | 40 TB.')
+    used, _ = storage_amount(parts[0])
+    capacity, unit = storage_amount(parts[1])
+    if capacity <= 0:
+        raise ValueError('[storage] capacity has to be more than 0.')
+    # Rounded down, so it never says 100% while there's still room.
+    percent = max(0, min(100, math.floor(used / capacity * 100)))
+    free = max(0.0, capacity - used) / STORAGE_UNITS[unit]
+    # 50 GB left reads better than 0 TB left.
+    units = list(STORAGE_UNITS)
+    while 0 < free < 0.05 and units.index(unit) > 0:
+        unit = units[units.index(unit) - 1]
+        free *= 1000
+    free_text = f'{free:,.1f}'.removesuffix('.0') + f'&nbsp;{unit} free'
+
+    cells = []
+    if percent > 0:
+        radius = '6px' if percent == 100 else '6px 0 0 6px'
+        cells.append(f'<td width="{percent}%" style="{S("storage-fill")}border-radius:{radius};">&nbsp;</td>')
+    if percent < 100:
+        radius = '6px' if percent == 0 else '0 6px 6px 0'
+        cells.append(f'<td style="{S("storage-track")}border-radius:{radius};">&nbsp;</td>')
+    bar = ''.join(cells)
+    note_td = f'<td align="right" style="{S("px","storage-note")}">{inline(note)}</td>' if note else ''
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('panel'))}">
+                <tbody><tr>
+                  <td style="{S('panel-pad')}">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
+                      <tbody><tr>
+                        <td valign="top" style="{S('px','storage-label')}">{inline(label)}</td>{note_td}
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding-top:18px;">
+                          <span style="{S('dp','storage-used')}">{inline(parts[0])}</span><span style="{S('dp','storage-of')}">&nbsp; of {inline(parts[1])}</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding-top:16px;">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
+                            <tbody><tr>{bar}</tr></tbody>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="{S('px','storage-full')}">{percent}% full</td>
+                        <td align="right" style="{S('px','storage-free')}">{free_text}</td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>
+              </tbody></table>'''
+
+
+def render_rows(rows, label_width=120):
+    """An outlined list of label | detail rows; highlighted rows get the theme tint."""
+    html_rows = []
+    for i, (label, detail_html, highlight) in enumerate(rows):
+        last = i == len(rows) - 1
+        td_style = ('' if last else S('rows-row')) + (S('rows-row-pref') if highlight else '')
+        td_attr = f' style="{td_style}"' if td_style else ''
+        html_rows.append(f'''                <tr>
+                  <td{td_attr}>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
+                      <tbody><tr>
+                        <td width="{label_width}" valign="top" style="{S('px','rows-label')}">{nbsp(label)}</td>
+                        <td valign="top" style="{S('px','rows-detail')}">{detail_html}</td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>''')
+    inner = '\n'.join(html_rows)
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('rows'))}">
+                <tbody>{inner.lstrip()}
+              </tbody></table>'''
+
+
+def render_pay(args, lines):
+    rows = []
+    for line in lines:
+        parts = [p.strip() for p in line.split('|')]
+        pref = len(parts) > 2 and parts[2].lower() in ('pref', 'preferred')
+        detail = inline(parts[1], link_style=S('rows-link'), strong_style=S('rows-strong'))
+        rows.append((parts[0], detail, pref))
+    return render_rows(rows)
+
+
+# Words [status] recognizes, and the dot each gets. Anything else shows as written.
+STATUS_STATES = {
+    'up': 'up', 'online': 'up', 'working': 'up', 'back': 'up', 'fixed': 'up', 'restored': 'up', 'ok': 'up',
+    'down': 'warn', 'offline': 'warn', 'out': 'warn', 'broken': 'warn',
+    'slow': 'caution', 'degraded': 'caution', 'partial': 'caution', 'limited': 'caution', 'maintenance': 'caution',
+}
+
+
+def render_status(args, lines):
+    """What's working during an outage: service | state | optional note. Uses
+    [pay]'s row list, with a colored dot before states it recognizes."""
+    rows = []
+    for line in lines:
+        parts = [p.strip() for p in line.split('|')]
+        state = parts[1] if len(parts) > 1 else ''
+        tone = STATUS_STATES.get(state.lower())
+        dot = f'<span style="{S("status-" + tone)}">●</span>&nbsp;' if tone else ''
+        shown = state[:1].upper() + state[1:] if tone else state
+        detail = f'{dot}{inline(shown, link_style=S("rows-link"), strong_style=S("rows-strong"))}'
+        if len(parts) > 2 and parts[2]:
+            detail += f'<div style="{S("px","rows-note")}">{inline(parts[2])}</div>'
+        rows.append((parts[0], detail, False))
+    # Service names ("Remote streaming") run longer than payment methods.
+    return render_rows(rows, label_width=160)
+
+
+def render_note(args, lines):
+    text = inline(' '.join(l.strip() for l in lines))
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('note'))}">
+                <tbody><tr><td style="{S('px','note-text')}">{text}</td></tr>
+              </tbody></table>'''
+
+
+# Three or more big numbers side by side don't fit a phone, so on narrow screens
+# those panels stack their columns, with the rule between them moving to the
+# top. This is the one rule that can't be inline: it needs a media query. Mail
+# apps that ignore <style> (desktop Outlook) are wide anyway and keep the columns.
+PHONE_STYLES = """
+  <style>
+    @media only screen and (max-width: 480px) {{
+      td.stack-col {{ display: block !important; width: auto !important; }}
+      td.stack-col-next {{ border-left: 0 !important; border-top: 1px solid {light} !important; }}
+    }}
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {{
+      td.stack-col-next {{ border-top-color: {dark_light} !important; }}
+    }}
+  </style>"""
+
+
+def render_columns(cells):
+    """Side-by-side columns inside a tinted panel, split by thin rules."""
+    n = len(cells)
+    tds = []
+    for i, content in enumerate(cells):
+        divide = S('panel-divide') if i > 0 else ''
+        stack = (' class="stack-col stack-col-next"' if i > 0 else ' class="stack-col"') if n >= 3 else ''
+        tds.append(f'''                  <td width="{100 // n}%" valign="top"{stack} style="{S('panel-pad')}{divide}">
+{content}
+                  </td>''')
+    inner = '\n'.join(tds)
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('panel'))}">
+                <tbody><tr>
+{inner}
+                </tr>
+              </tbody></table>'''
+
+
+def render_stats(args, lines):
+    cells = []
+    for line in lines:
+        num, label, sub = [p.strip() for p in line.split('|', 2)]
+        cells.append(f'''                    <div style="{S('dp','stat-num')}">{inline(num)}</div>
+                    <div style="{S('px','stat-label')}">{inline(label)}</div>
+                    <div style="{S('px','stat-sub')}">{inline(sub)}</div>''')
+    return render_columns(cells)
+
+
+def render_data(args, lines):
+    cells = []
+    for line in lines:
+        parts = [p.strip() for p in line.split('|')]
+        num, label = parts[0], parts[1]
+        delta = parts[2] if len(parts) > 2 and parts[2] else ''
+        delta_div = f'\n                    <div style="{S("px","data-delta")}">{inline(delta)}</div>' if delta else ''
+        cells.append(f'''                    <div style="{S('dp','data-num')}">{inline(num)}</div>
+                    <div style="{S('px','data-label')}">{inline(label)}</div>{delta_div}''')
+    return render_columns(cells)
+
+
+def render_img(arg):
+    parts = [p.strip() for p in arg.split('|')]
+    src = parts[0]
+    caption = parts[1] if len(parts) > 1 and parts[1] else ''
+    alt = caption or 'image'
+    caption_div = (f'\n                    <div style="{S("px","caption")}">{inline(caption)}</div>'
+                   if caption else '')
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('figure'))}">
+                <tbody><tr><td>
+                    <img src="{src}" alt="{html.escape(alt, quote=True)}" style="{S('img')}">{caption_div}
+                </td></tr>
+              </tbody></table>'''
+
+
+def render_list(items, ordered=False):
+    tag = 'ol' if ordered else 'ul'
+    lis = '\n'.join(
+        f'                <li style="margin:0 0 6px;">{inline(it)}</li>' for it in items)
+    return f'''              <{tag} style="{S('px','list')}">
+{lis}
+              </{tag}>'''
+
+
+def render_button(label, url):
+    """A link on a line by itself: a pill-shaped button in the theme's color."""
+    return f'''              <table role="presentation" cellpadding="0" cellspacing="0" style="{TBL(S('button'))}">
+                <tbody><tr><td style="{S('button-cell')}"><a href="{url}" target="_blank" rel="noopener noreferrer" style="{S('px','button-link')}">{inline(label)}</a></td></tr>
+              </tbody></table>'''
+
+
+def render_quote(lines):
+    """> lines: a pull quote; a last line starting with a dash is the attribution."""
+    cite = ''
+    if len(lines) > 1 and re.match(r'^(—|–|--?)\s*', lines[-1]):
+        cite = re.sub(r'^(—|–|--?)\s*', '', lines[-1])
+        lines = lines[:-1]
+    text = inline(' '.join(lines).strip())
+    cite_html = f'\n                    <div style="{S("px","quote-cite")}">— {inline(cite)}</div>' if cite else ''
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('quote'))}">
+                <tbody><tr><td style="{S('quote-bar')}">
+                    <div style="{S('px','quote-text')}">{text}</div>{cite_html}
+                </td></tr>
+              </tbody></table>'''
+
+
+def render_footnotes(numbers, texts):
+    items = []
+    for name, number in sorted(numbers.items(), key=lambda item: item[1]):
+        items.append(f'''                <p style="{S('px','footnote')}"><sup style="vertical-align:super;font-size:0.75em;line-height:0;">{number}</sup>&nbsp;{inline(texts.get(name, ''))}</p>''')
+    inner = '\n'.join(items)
+    return f'''              <div style="{S('footnotes')}">
+{inner}
+              </div>'''
+
+
+BLOCKS = {
+    'price': render_price,
+    'storage': render_storage,
+    'pay': render_pay,
+    'note': render_note,
+    'stats': render_stats,
+    'data': render_data,
+    'status': render_status,
+}
+
+# What the preview app's Insert Block menu offers for each block: a menu
+# title, an SF Symbol, a filled-in example, and the part of it to change first.
+BLOCK_EXAMPLES = {
+    'note': ('Note', 'text.bubble', '[note]\nA quiet aside.\n[/note]', 'A quiet aside.'),
+    'price': ('Price Change', 'tag',
+              '[price] What changed | ▲ +0% since Month\nBefore | $0\nNow | $0\n[/price]', 'What changed'),
+    'pay': ('Payment Options', 'creditcard',
+            '[pay]\nApple Cash | **Preferred** | pref\nVenmo | [@handle](https://venmo.com/u/handle)\n[/pay]', 'Apple Cash'),
+    'stats': ('Big Numbers', 'chart.bar',
+              '[stats]\n10 | movies | per 30-day rolling window\n5 | TV seasons | per 30-day rolling window\n[/stats]', '10'),
+    'storage': ('Storage', 'internaldrive',
+                '[storage] Library storage | Adding about 2 TB a month\n38.6 TB | 40 TB\n[/storage]', '38.6 TB'),
+    'data': ('Library Numbers', 'books.vertical',
+             '[data]\n0 | movies | +0 since Month\n0 | episodes | +0 since Month\n[/data]', '0'),
+    'status': ('Service Status', 'circle.dotted.circle',
+               '[status]\nPlex | down\nSeerr | down\nBack online | When you expect it\n[/status]', 'When you expect it'),
+}
+
+# What a blank newsletter of each type starts with in the preview app: the
+# parts every issue of that type has had, so none get forgotten. The app
+# fills these in only while the body is empty (or still an untouched template).
+TEMPLATES = {
+    'default': {
+        'subtitle': 'Recent updates to your favorite Plex server',
+        'closing': 'Happy streaming!',
+        'body': """Hi all!
+
+What's new since last time.
+
+## First update
+
+## Popular on Hyperdrive
+
+Here's what everyone watched most this month:
+
+[img] top_three_movies.png
+
+Movies: _First_, _Second_, and _Third_
+
+[img] top_three_shows.png
+
+TV Shows: _First_, _Second_, and _Third_
+""",
+    },
+    'outage': {
+        'subtitle': 'Hyperdrive is offline',
+        'closing': 'Thanks for your patience!',
+        'body': """Hi everyone,
+
+What happened, and what it means for streaming.
+
+[status]
+Plex | down
+Seerr | down
+Back online | When you expect it
+[/status]
+
+I'll let you know as soon as everything is back.
+""",
+    },
+    'resolved': {
+        'subtitle': 'Hyperdrive is back online',
+        'closing': 'Happy streaming!',
+        'body': """Good news! Hyperdrive is back online.
+
+> A Star Wars quote for the occasion.
+> — Who said it, which movie
+
+What was fixed, and anything to know now that it's back.
+
+[status]
+Plex | up
+Seerr | up
+[/status]
+
+If anything still seems off, let me know.
+""",
+    },
+}
+
+# Not blocks, but offered in the same menu.
+MORE_EXAMPLES = {
+    'button': ('Button', 'capsule', '[Read more](https://)', 'Read more'),
+}
+
+
+# ---------------------------------------------------------------------------
+# Parse the source file into front matter + a list of rendered body fragments.
+# ---------------------------------------------------------------------------
+def parse_meta(src):
+    meta = {}
+    body = src
+    m = re.match(r'^---\s*\n(.*?)\n---\s*\n', src, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+        body = src[m.end():]
+    return meta, body
+
+
+def parse_body(body, first_line=1, warnings=None):
+    """Renders the body into [(source line, html fragment), ...]. first_line is
+    where the body starts in the source file (after the front matter), so the
+    line numbers match the editor; problems worth pointing out are appended to
+    warnings as {"line": n, "message": text}."""
+    fragments = []
+    lines = body.splitlines()
+    i = 0
+    para = []
+    lst = []
+    lst_ordered = False
+    quote = []
+    para_line = lst_line = quote_line = first_line
+
+    def warn(index, message):
+        if warnings is not None:
+            warnings.append({'line': first_line + index, 'message': message})
+
+    def flush_para():
+        if para:
+            text = ' '.join(para)
+            # A link on a line (and paragraph) of its own is a button.
+            button = re.fullmatch(r'\[([^\]]+)\]\(([^)\s]+)\)', text)
+            fragments.append((para_line, render_button(*button.groups()) if button else render_paragraph(text)))
+            para.clear()
+
+    def flush_lst():
+        if lst:
+            fragments.append((lst_line, render_list(list(lst), lst_ordered)))
+            lst.clear()
+
+    def flush_quote():
+        if quote:
+            fragments.append((quote_line, render_quote(list(quote))))
+            quote.clear()
+
+    def flush_all():
+        flush_para()
+        flush_lst()
+        flush_quote()
+
+    while i < len(lines):
+        stripped = lines[i].strip()
+        block = re.match(r'^\[(\w+)\](.*)$', stripped)
+        closing = re.match(r'^\[/(\w+)\]$', stripped)
+        section = re.match(r'^##\s+(.*)$', stripped)
+        item = re.match(r'^[*-]\s+(.*)$', stripped)
+        step = re.match(r'^\d+[.)]\s+(.*)$', stripped)
+        quoted = re.match(r'^>\s?(.*)$', stripped)
+        image = re.match(r'^\[img\]\s*(.*)$', stripped)
+
+        if section:
+            flush_all()
+            fragments.append((first_line + i, render_section(section.group(1).strip())))
+            i += 1
+        elif image:
+            flush_all()
+            fragments.append((first_line + i, render_img(image.group(1).strip())))
+            i += 1
+        elif block and block.group(1) in BLOCKS:
+            flush_all()
+            start = i
+            name = block.group(1)
+            args = block.group(2).strip()
+            inner = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != f'[/{name}]':
+                if lines[i].strip():
+                    inner.append(lines[i].strip())
+                i += 1
+            if i == len(lines):
+                warn(start, f'[{name}] is never closed, so everything after it is inside the block. '
+                            f'Add [/{name}] where the block should end.')
+            i += 1  # skip closing tag
+            fragments.append((first_line + start, BLOCKS[name](args, inner)))
+        elif item or step:
+            flush_para()
+            flush_quote()
+            if lst and lst_ordered != bool(step):
+                flush_lst()
+            if not lst:
+                lst_line = first_line + i
+                lst_ordered = bool(step)
+            lst.append((item or step).group(1).strip())
+            i += 1
+        elif quoted:
+            flush_para()
+            flush_lst()
+            if not quote:
+                quote_line = first_line + i
+            quote.append(quoted.group(1).strip())
+            i += 1
+        elif stripped == '':
+            flush_all()
+            i += 1
+        else:
+            # Lines that look like a block but aren't one show up as plain text.
+            # A leading [link](url) and a footnote like [1] are fine.
+            if block and not block.group(2).startswith('(') and not block.group(1).isdigit():
+                warn(i, f'[{block.group(1)}] isn\'t a block, so it shows as text. '
+                        f'The blocks are {", ".join(f"[{name}]" for name in BLOCKS)} and [img].')
+            elif closing:
+                warn(i, f'[/{closing.group(1)}] doesn\'t close anything, so it shows as text.')
+            flush_lst()
+            flush_quote()
+            if not para:
+                para_line = first_line + i
+            para.append(stripped)
+            i += 1
+
+    flush_all()
+    return fragments
+
+
+# ---------------------------------------------------------------------------
+# Page scaffold (header + footer chrome), fully inlined.
+# ---------------------------------------------------------------------------
+def build_head(meta):
+    preheader = inline(meta.get('preheader', '')) + ('&nbsp;‌' * 10)
+    date = meta.get('date', '')
+    dateline = f'\n                <tr><td style="{S("px","dateline")}">{inline(date)}</td></tr>' if date else ''
+    return f'''<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>{PHONE_STYLES.format_map({**THEME, 'dark_light': DARK_THEME['light']})}
+</head>
+<body style="margin:0;padding:0;background-color:{THEME['page']};-webkit-text-size-adjust:100%;{FONT_BODY}">
+
+  <div style="display:none !important;visibility:hidden;opacity:0;color:transparent;height:0;width:0;font-size:1px;line-height:1px;mso-hide:all;overflow:hidden;">{preheader}</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('wrap'))}">
+    <tbody><tr>
+      <td align="center" style="{S('wrap-cell')}">
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('card'))}">
+
+          <tr>
+            <td style="{S('burst')}">
+                {render_burst()}
+            </td>
+          </tr>
+          <tr>
+            <td style="{S('header')}">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
+                <tbody><tr><td style="{S('dp','wordmark')}">Hyperdrive</td></tr>
+                <tr><td style="{S('px','subtitle')}">{inline(meta.get('subtitle', ''))}</td></tr>{dateline}
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div style="{S('header-rule')}">&nbsp;</div></td></tr>
+
+          <tr>
+            <td style="{S('px','body')}">
+
+'''
+
+
+# The footer every issue gets unless it has a [footer] block of its own.
+FOOTER_LINKS = [
+    ('Open Plex', 'https://app.plex.tv'),
+    ('Request a movie or show', 'https://seerr.cartersanderson.com'),
+    ('Server status', 'https://status.cartersanderson.com'),
+    ('Setup guide', 'https://github.com/MaybeCarter/plex-wiki'),
+]
+FOOTER_NOTE = "You're getting this because you stream from Hyperdrive, my Plex server. © 2026"
+
+
+def default_footer_block():
+    """The default footer written as a [footer] block, for Insert Block to start from."""
+    lines = [f'{label} | {url}' for label, url in FOOTER_LINKS] + [FOOTER_NOTE]
+    return '[footer]\n' + '\n'.join(lines) + '\n[/footer]'
+
+
+def collect_footer(body, first_line, warnings):
+    """Takes a [footer] block out of the body (leaving blank lines, so line
+    numbers stay put) and returns the body and the footer as
+    {'line', 'links', 'note'}, or None to use the default footer."""
+    lines = body.splitlines()
+    footer = None
+    index = 0
+    while index < len(lines):
+        if lines[index].strip() != '[footer]':
+            index += 1
+            continue
+        start = index
+        end = next((n for n in range(start + 1, len(lines)) if lines[n].strip() == '[/footer]'), None)
+        if end is None and warnings is not None:
+            warnings.append({'line': first_line + start, 'message': '[footer] is never closed, so everything after it is '
+                                                                    'in the footer. Add [/footer] where the footer should end.'})
+        if footer is not None and warnings is not None:
+            warnings.append({'line': first_line + start, 'message': 'There\'s more than one [footer], so only the last one '
+                                                                    'is used. Remove the others.'})
+        stop = len(lines) if end is None else end + 1
+        links, note = [], []
+        for line in lines[start + 1:stop if end is None else end]:
+            parts = [p.strip() for p in line.split(' | ', 1)]
+            if len(parts) == 2:
+                links.append((parts[0], parts[1]))
+            elif line.strip():
+                note.append(line.strip())
+        footer = {'line': first_line + start, 'links': links, 'note': ' '.join(note)}
+        for n in range(start, stop):
+            lines[n] = ''
+        index = stop
+    return '\n'.join(lines), footer
+
+
+def build_tail(meta, footer=None, preview=False):
+    closing = inline(meta.get('closing', 'Happy streaming!'))
+    signature = inline(meta.get('signature', '— Carter'))
+    links = footer['links'] if footer else FOOTER_LINKS
+    note = inline(footer['note'] if footer else FOOTER_NOTE)
+    # In the preview, editing the [footer] block scrolls to the footer.
+    marker = f' data-line="{footer["line"]}"' if preview and footer else ''
+    link_html = '\n                    '.join(
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer" style="{S("footer-link")}">{inline(label)}</a>'
+        for label, url in links)
+    links_row = f'''<tr>
+                  <td style="{S('px','footer-links')}padding-top:22px;">
+                    {link_html}
+                  </td>
+                </tr>
+                ''' if links else ''
+    note_row = f'''<tr>
+                  <td style="{S('px','footer-copy')}{'' if links else 'padding-top:22px;'}">{note}</td>
+                </tr>''' if note else ''
+    return f'''
+              <p style="{S('px','closing')}">{closing}</p>
+              <p style="{S('dp','signoff')}">{signature}</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td{marker} style="{S('px','footer')}">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('footer-inner'))}">
+                <tbody>{links_row}{note_row}
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>
+'''
+
+
+def add_dark_mode(page):
+    """Gives every element with a colored inline style a class whose dark-mode
+    rule swaps each light token color for its dark counterpart, and puts those
+    rules in one prefers-color-scheme block in the head. Inline styles stay the
+    light design, so mail apps without dark-mode support are unaffected."""
+    swaps = {}
+    for key, light in THEME.items():
+        dark = DARK_THEME[key]
+        if swaps.setdefault(light.lower(), dark) != dark:
+            raise ValueError(f'{light} has two different dark colors; give them one.')
+    colors = re.compile('|'.join(re.escape(c) for c in swaps), re.I)
+
+    classes = {}  # dark declarations -> class name
+
+    def dark_class(style):
+        changed = []
+        for declaration in style.split(';'):
+            if ':' in declaration and colors.search(declaration):
+                prop, value = declaration.split(':', 1)
+                changed.append(f'{prop.strip()}:{colors.sub(lambda m: swaps[m.group(0).lower()], value.strip())} !important')
+        if not changed:
+            return None
+        rules = ';'.join(changed)
+        return classes.setdefault(rules, f'dm{len(classes) + 1}')
+
+    def tag(match):
+        text = match.group(0)
+        style = re.search(r'\sstyle="([^"]*)"', text)
+        name = style and dark_class(style.group(1))
+        if not name:
+            return text
+        if re.search(r'\sclass="', text):
+            return re.sub(r'\sclass="([^"]*)"', lambda m: f' class="{m.group(1)} {name}"', text, count=1)
+        return text[:style.start()] + f' class="{name}"' + text[style.start():]
+
+    page = re.sub(r'<[a-zA-Z][^>]*\sstyle="[^"]*"[^>]*>', tag, page)
+    rules = '\n'.join(f'      .{name} {{ {declarations}; }}' for declarations, name in classes.items())
+    css = f"""
+  <style>
+    :root {{ color-scheme: light dark; supported-color-schemes: light dark; }}
+    @media (prefers-color-scheme: dark) {{
+{rules}
+      .burst-light {{ display: none !important; }}
+      .burst-dark {{ display: block !important; max-height: none !important; overflow: visible !important; }}
+    }}
+  </style>"""
+    return page.replace('</head>', css + '\n</head>', 1)
+
+
+def collect_footnotes(body, first_line, warnings):
+    """Takes the [^name]: text lines out of the body (leaving blank lines, so
+    line numbers stay put) and returns the body and name -> (line, text)."""
+    texts = {}
+    lines = body.splitlines()
+    for index, line in enumerate(lines):
+        definition = re.match(r'^\[\^([^\]\s]+)\]:\s*(.*)$', line.strip())
+        if definition:
+            texts[definition.group(1)] = (first_line + index, definition.group(2))
+            lines[index] = ''
+    return '\n'.join(lines), texts
+
+
+def render(src, preview=False, warnings=None, folder=None):
+    global FOLDER
+    FOLDER = folder
+    meta, body = parse_meta(src)
+    set_theme(meta.get('theme', ''))
+    first_line = src[:len(src) - len(body)].count('\n') + 1
+    body, footnotes = collect_footnotes(body, first_line, warnings)
+    body, footer = collect_footer(body, first_line, warnings)
+    FOOTNOTE_NUMBERS.clear()
+    fragments = parse_body(body, first_line, warnings)
+    if FOOTNOTE_NUMBERS:
+        missing = [name for name in FOOTNOTE_NUMBERS if name not in footnotes]
+        if missing and warnings is not None:
+            for name in missing:
+                line = next((first_line + n for n, text in enumerate(body.splitlines()) if f'[^{name}]' in text), first_line)
+                warnings.append({'line': line, 'message': f'[^{name}] has no footnote. Add a line like "[^{name}]: The note." anywhere.'})
+        last_line = max((line for line, _ in footnotes.values()), default=first_line)
+        fragments.append((last_line, render_footnotes(FOOTNOTE_NUMBERS, {name: text for name, (_, text) in footnotes.items()})))
+    if warnings is not None:
+        for name, (line, _) in footnotes.items():
+            if name not in FOOTNOTE_NUMBERS:
+                warnings.append({'line': line, 'message': f'Footnote [^{name}] is never referenced, so it doesn\'t appear. Put [^{name}] in the text where it belongs.'})
+    if preview:
+        # Marks each fragment with the source line it came from, so the preview
+        # app can scroll to whatever is being edited. Never in the real email.
+        fragments = [(line, re.sub(r'^(\s*<\w+)', rf'\1 data-line="{line}"', html_, count=1))
+                     for line, html_ in fragments]
+    return add_dark_mode(build_head(meta) + '\n\n'.join(html_ for _, html_ in fragments) + build_tail(meta, footer, preview))
+
+
+def build(src, folder=None):
+    """The finished email HTML, for saving in `folder`."""
+    return render(src, folder=folder)
+
+
+def build_preview(src, folder=None):
+    """For the preview app: the HTML with source line markers, plus warnings."""
+    warnings = []
+    html_out = render(src, preview=True, warnings=warnings, folder=folder)
+    return html_out, warnings
+
+
+def describe():
+    """The syntax the preview app builds its theme picker and Insert Block menu from."""
+    return {
+        'themes': [{'name': name, 'label': THEME_LABELS.get(name, name.title()),
+                    'aliases': sorted(alias for alias, target in THEME_ALIASES.items() if target == name)}
+                   for name in PALETTES],
+        'blocks': [{'name': name, 'title': title, 'symbol': symbol, 'example': example, 'placeholder': placeholder}
+                   for name, (title, symbol, example, placeholder) in BLOCK_EXAMPLES.items() if name in BLOCKS]
+                  + [{'name': name, 'title': title, 'symbol': symbol, 'example': example, 'placeholder': placeholder}
+                     for name, (title, symbol, example, placeholder) in MORE_EXAMPLES.items()]
+                  # Starts from the default footer, so there's something to edit.
+                  + [{'name': 'footer', 'title': 'Footer', 'symbol': 'rectangle.bottomthird.inset.filled',
+                      'example': default_footer_block(), 'placeholder': FOOTER_LINKS[0][0]}],
+        'templates': [{'theme': name, **template} for name, template in TEMPLATES.items() if name in PALETTES],
+    }
+
+
+def main():
+    args = sys.argv[1:]
+    if not args:
+        print('Usage: python3 build_newsletter.py <source.txt> [output.html]')
+        sys.exit(1)
+    src_path = Path(args[0])
+    out_path = Path(args[1]) if len(args) > 1 else src_path.with_suffix('.html')
+    warnings = []
+    html_out = render(src_path.read_text(encoding='utf-8'), warnings=warnings, folder=out_path.resolve().parent)
+    for warning in warnings:
+        print(f"{src_path.name}:{warning['line']}: {warning['message']}", file=sys.stderr)
+
+    out_path.write_text(html_out, encoding='utf-8')
+    print(f'Wrote {out_path}')
+
+
+if __name__ == '__main__':
+    main()

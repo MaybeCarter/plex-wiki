@@ -1,0 +1,93 @@
+---
+date: Oct 2026
+subtitle: Recent updates to your favorite Plex server
+preheader: A sampler of every piece of the newsletter format, for checking the design.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hi all!
+
+This draft uses every bit of formatting the newsletter supports, so the whole template can be checked in one place. Here's **bold text**, _italic text_, *italic with asterisks*, ~~struck-through text~~, and a [link to Seerr](https://seerr.cartersanderson.com). A&nbsp;non-breaking&nbsp;space keeps "20&nbsp;TB" on one line, and a literal pipe looks like this: A &#124; B.
+
+A second paragraph, to show the spacing between paragraphs. Lines in the source that sit next to each other
+are joined into one paragraph, like these two. Footnotes number themselves, like this.[^first] Inline HTML works too, as long as it carries its own style: <span style="color:#77706A;font-size:14px;">(a quiet aside in grey)</span>.
+
+## Storage update
+
+[price] Same 20&nbsp;TB drive | ▲ +46% since Sept
+April | $209
+Today | $339
+[/price]
+
+A paragraph right after a block, to show the spacing around it.
+
+[storage] Library storage | Adding about 2&nbsp;TB a month
+38.6 TB | 40 TB
+[/storage]
+
+## What's new
+
+* Skip Intro and Skip Credits, now on every show
+* Pass Out Protection, which pauses when you fall asleep
+* A list item with **bold**, _italic_ and a [link](https://app.plex.tv)
+- Items can start with a dash, too
+
+To turn on Pass Out Protection:
+
+1. Open Plex and go to **Settings**
+2. Choose **Playback**
+3. Turn on _Pass Out Protection_
+
+> Now witness the firepower of this fully armed and operational media server.
+> — Emperor Palpatine, Return of the Jedi
+
+A link on a line by itself becomes a button:
+
+[Open the status page](https://status.cartersanderson.com)
+
+[note]
+A note is a quiet grey aside. It can hold **bold**, _italic_ and [links](https://status.cartersanderson.com), and it reads as one paragraph.
+[/note]
+
+## Status
+
+[status]
+Plex | up
+Seerr | slow | Requests take a minute to go through
+Remote streaming | down
+Back online | Tomorrow, before noon
+[/status]
+
+## Supporting Hyperdrive
+
+[pay]
+Apple Cash | **Preferred**, since you already have my number | pref
+Venmo | [@Carter-Sanderson](https://venmo.com/u/Carter-Sanderson)
+PayPal | A third row, without the preferred highlight
+[/pay]
+
+[stats]
+10 | movies | per 30-day rolling window
+5 | TV seasons | per 30-day rolling window
+[/stats]
+
+## By the numbers
+
+[data]
+2,681 | movies | +396 since January
+24,549 | episodes | +4,441 since January
+112 | playlists
+[/data]
+
+## Pictures
+
+An image with a caption:
+
+[img] 20260617/infuse.png | Infuse on Apple TV
+
+And one without:
+
+[img] 20260617/coax.png
+
+[^first]: Footnotes are collected at the end of the newsletter, whatever order they're written in.
