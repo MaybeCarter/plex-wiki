@@ -1,0 +1,263 @@
+"""Sends a newsletter as the real HTML, through iCloud Mail.
+
+Safari's Share > Mail sends a copy of the page as it looked in the window:
+widths locked to the window's size, and the dark-mode and phone styles left
+out. This sends the exported .html itself, with its images attached in the
+message, so mail apps get the whole design.
+
+  python3 send_newsletter.py "20261103 (move)/20261103 (move).txt" --test
+  python3 send_newsletter.py "20261103 (move)/20261103 (move).txt" --list
+  python3 send_newsletter.py "20261103 (move)/20261103 (move).txt" --everyone
+  python3 send_newsletter.py "20261103 (move)/20261103 (move).txt" --save out.eml
+
+Given a .txt, it exports the .html first, as the app's Export button does.
+
+--test     sends only to you (the iCloud account below).
+--everyone BCCs every active Tautulli user with an email, after you confirm.
+--list     prints who --everyone would send to, and sends nothing.
+--save     writes the message to a .eml file instead of sending it.
+
+One-time setup: make an app-specific password at account.apple.com (Sign-In
+and Security > App-Specific Passwords), then save it in your keychain along
+with your Apple Account email. It asks for the password, so it never lands in
+your shell history:
+
+  security add-generic-password -s hyperdrive-newsletter -a YOUR_APPLE_ACCOUNT_EMAIL -w
+"""
+import argparse
+import email.utils
+import json
+import mimetypes
+import re
+import smtplib
+import subprocess
+import sys
+from email.message import EmailMessage
+from html.parser import HTMLParser
+from pathlib import Path
+
+import build_newsletter as nl
+
+FROM = 'Hyperdrive <hyperdrive@cartersanderson.com>'
+SMTP_HOST, SMTP_PORT = 'smtp.mail.me.com', 587
+KEYCHAIN_SERVICE = 'hyperdrive-newsletter'
+# Tautulli runs on Hyperdrive; its API is asked from there, so the key stays on the server.
+SSH_HOST = 'hyperdrive'
+# Accounts that aren't real readers. The admin (you) is always left out too.
+SKIP_USERNAMES = {'HolocronTest'}
+
+
+def export(txt):
+    """Builds the .html next to the .txt, exactly like running build_newsletter.py on it."""
+    html_path = txt.with_suffix('.html')
+    warnings = []
+    html = nl.render(txt.read_text(encoding='utf-8'), warnings=warnings,
+                     folder=html_path.resolve().parent, local_headers=True)
+    nl.copy_headers(html_path.resolve().parent)
+    for warning in warnings:
+        print(f"{txt.name}:{warning['line']}: {warning['message']}", file=sys.stderr)
+    html_path.write_text(html, encoding='utf-8')
+    print(f'Exported {html_path}')
+    return html_path
+
+
+def default_subject(txt):
+    meta, _ = nl.parse_meta(txt.read_text(encoding='utf-8')) if txt else ({}, '')
+    date = re.sub(r'<[^>]+>', '', nl.inline(meta.get('date', ''))).strip()
+    return f'Hyperdrive Newsletter: {date}' if date else 'Hyperdrive Newsletter'
+
+
+class TextVersion(HTMLParser):
+    """A plain-text copy for mail apps that don't show HTML. Leaves out
+    anything hidden, like the preheader and the dark-mode header."""
+    BLOCKS = {'p', 'div', 'tr', 'li', 'h1', 'h2', 'h3', 'table', 'br'}
+    VOID = {'br', 'img', 'meta', 'link', 'hr', 'input'}
+
+    def __init__(self):
+        super().__init__()
+        self.parts, self.hidden, self.depth, self.links = [], [], 0, []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ('style', 'title', 'head'):
+            self.hidden.append(self.depth)
+        style = (attrs.get('style') or '').replace(' ', '')
+        if tag not in self.VOID and not self.hidden and ('display:none' in style or 'max-height:0' in style):
+            self.hidden.append(self.depth)
+        if tag not in self.VOID:
+            self.depth += 1
+        if tag in self.BLOCKS or tag == 'img':
+            self.parts.append('\n')
+        if tag == 'li':
+            self.parts.append('• ')
+        if tag == 's' and not self.hidden:
+            self.parts.append('\x01')
+        if tag == 'a' and attrs.get('href', '').startswith('http'):
+            self.links.append(attrs['href'])
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        self.depth -= 1
+        if self.hidden and self.hidden[-1] == self.depth:
+            self.hidden.pop()
+        if tag in self.BLOCKS:
+            self.parts.append('\n')
+        if tag == 's' and not self.hidden:
+            self.parts.append('\x02')
+        if tag == 'a' and self.links:
+            link = self.links.pop()
+            if not self.hidden and not self.parts[-1].strip().endswith(link):
+                self.parts.append(f' ({link})')
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(re.sub(r'\s+', ' ', data))
+
+    def text(self):
+        text = re.sub(r'\x01\s*|\s*\x02', '~', ''.join(self.parts))
+        lines = [line.strip() for line in text.replace('\xa0', ' ').splitlines()]
+        return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip() + '\n'
+
+
+def plain_text(html):
+    parser = TextVersion()
+    parser.feed(html)
+    return parser.text()
+
+
+def build_message(html_path, subject, to, bcc=()):
+    html = html_path.read_text(encoding='utf-8')
+    folder = html_path.resolve().parent
+    images = {}
+
+    def attach(match):
+        src = match.group(2)
+        if re.match(r'^(https?:|cid:|data:|mailto:)', src):
+            return match.group(0)
+        path = (folder / src).resolve()
+        if not path.is_file():
+            sys.exit(f'Missing image: {src} (looked for {path})')
+        if path not in images:
+            images[path] = email.utils.make_msgid(domain='hyperdrive')
+        return f'{match.group(1)}cid:{images[path][1:-1]}{match.group(3)}'
+
+    html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', attach, html)
+
+    message = EmailMessage()
+    message['Subject'] = subject
+    message['From'] = FROM
+    message['To'] = ', '.join(to)
+    if bcc:
+        message['Bcc'] = ', '.join(bcc)
+    message['Date'] = email.utils.formatdate(localtime=True)
+    message['Message-ID'] = email.utils.make_msgid(domain=FROM.split('@')[1].rstrip('>'))
+    message.set_content(plain_text(html))
+    message.add_alternative(html, subtype='html')
+    html_part = message.get_payload()[1]
+    for path, cid in images.items():
+        kind, _ = mimetypes.guess_type(path.name)
+        maintype, subtype = (kind or 'application/octet-stream').split('/')
+        html_part.add_related(path.read_bytes(), maintype, subtype, cid=cid, filename=path.name)
+    return message
+
+
+def keychain_login():
+    """Your Apple Account email and app-specific password, from the keychain."""
+    try:
+        info = subprocess.run(['security', 'find-generic-password', '-s', KEYCHAIN_SERVICE],
+                              capture_output=True, text=True, check=True).stdout
+        password = subprocess.run(['security', 'find-generic-password', '-s', KEYCHAIN_SERVICE, '-w'],
+                                  capture_output=True, text=True, check=True).stdout.strip()
+    except subprocess.CalledProcessError:
+        sys.exit('No iCloud password saved yet. See the setup steps at the top of send_newsletter.py.')
+    account = re.search(r'"acct"<blob>="([^"]*)"', info)
+    if not account or not account.group(1):
+        sys.exit('The saved keychain item has no account. Save it again with -a YOUR_APPLE_ACCOUNT_EMAIL.')
+    return account.group(1), password
+
+
+# Runs on Hyperdrive: asks Tautulli's API for its users and prints them as JSON.
+REMOTE_USERS = r'''
+D="$HOME/Library/Application Support/Tautulli"
+KEY=$(grep -m1 "^api_key" "$D/config.ini" | sed 's/.*= *//; s/"//g')
+PORT=$(grep -m1 "^http_port" "$D/config.ini" | sed 's/.*= *//; s/"//g')
+curl -s -m 20 "http://127.0.0.1:${PORT:-8181}/api/v2?apikey=$KEY&cmd=get_users"
+'''
+
+
+def tautulli_recipients():
+    result = subprocess.run(['ssh', '-o', 'ConnectTimeout=10', '-o', 'BatchMode=yes', SSH_HOST, 'sh', '-s'],
+                            input=REMOTE_USERS, capture_output=True, text=True)
+    try:
+        response = json.loads(result.stdout)['response']
+        assert response['result'] == 'success'
+    except (ValueError, KeyError, AssertionError):
+        sys.exit(f"Couldn't get the user list from Tautulli on {SSH_HOST}. {result.stderr.strip()}")
+    people = {}
+    for user in response['data']:
+        address = (user.get('email') or '').strip()
+        if (not address or not user.get('is_active') or user.get('is_admin')
+                or user.get('username') in SKIP_USERNAMES):
+            continue
+        people.setdefault(address.lower(), email.utils.formataddr((user.get('friendly_name') or '', address)))
+    return sorted(people.values(), key=str.lower)
+
+
+def send(message, account, password):
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=60) as smtp:
+        smtp.starttls()
+        smtp.login(account, password)
+        # Hands the Bcc list to the server without putting it in the message.
+        smtp.send_message(message)
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Send a newsletter as the real HTML, through iCloud Mail.')
+    parser.add_argument('newsletter', type=Path, help='the .txt (exported first) or an exported .html')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--test', action='store_true', help='send only to you')
+    mode.add_argument('--everyone', action='store_true', help='BCC every active Tautulli user')
+    mode.add_argument('--list', action='store_true', help='show who --everyone would reach, and stop')
+    mode.add_argument('--save', type=Path, metavar='FILE.eml', help='write the message to a file instead')
+    parser.add_argument('--subject', help='defaults to "Hyperdrive Newsletter: <date>"')
+    args = parser.parse_args()
+
+    source = args.newsletter
+    if not source.exists():
+        sys.exit(f'No such file: {source}')
+    txt = source if source.suffix == '.txt' else (source.with_suffix('.txt') if source.with_suffix('.txt').exists() else None)
+    subject = args.subject or default_subject(txt)
+
+    if args.list:
+        people = tautulli_recipients()
+        print('\n'.join(people))
+        print(f'\n{len(people)} people')
+        return
+
+    html_path = export(source) if source.suffix == '.txt' else source
+
+    if args.save:
+        message = build_message(html_path, subject, to=[FROM])
+        args.save.write_bytes(bytes(message))
+        print(f'Saved {args.save}')
+        return
+
+    account, password = keychain_login()
+    if args.test:
+        message = build_message(html_path, f'Test: {subject}', to=[account])
+        send(message, account, password)
+        print(f'Sent "Test: {subject}" to {account}')
+        return
+
+    people = tautulli_recipients()
+    print(f'"{subject}" will go to {len(people)} people, BCC\'d (run with --list to see them).')
+    if input('Type "send" to send it: ').strip().lower() != 'send':
+        sys.exit('Not sent.')
+    message = build_message(html_path, subject, to=[FROM], bcc=people)
+    send(message, account, password)
+    print(f'Sent to {len(people)} people.')
+
+
+if __name__ == '__main__':
+    main()
