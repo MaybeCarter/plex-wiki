@@ -138,7 +138,10 @@ final class SendModel {
                 finish(output.failureMessage, isError: true)
                 return false
             }
-            finish(success(output), isError: false)
+            // It went out; say so even if the copy for Sent couldn't be saved.
+            let warning = output.errors.split(whereSeparator: \.isNewline)
+                .first { $0.contains("couldn't save a copy") }
+            finish(success(output) + (warning.map { " " + $0 } ?? ""), isError: warning != nil)
             return true
         } catch {
             finish(error.localizedDescription, isError: true)

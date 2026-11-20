@@ -27,12 +27,14 @@ your shell history:
 """
 import argparse
 import email.utils
+import imaplib
 import json
 import mimetypes
 import re
 import smtplib
 import subprocess
 import sys
+import time
 from email.message import EmailMessage
 from html.parser import HTMLParser
 from pathlib import Path
@@ -41,6 +43,8 @@ import build_newsletter as nl
 
 FROM = 'Hyperdrive <hyperdrive@cartersanderson.com>'
 SMTP_HOST, SMTP_PORT = 'smtp.mail.me.com', 587
+# Where the sent copy goes, since SMTP only delivers.
+IMAP_HOST = 'imap.mail.me.com'
 KEYCHAIN_SERVICE = 'hyperdrive-newsletter'
 # Tautulli runs on Hyperdrive; its API is asked from there, so the key stays on the server.
 # On the home network first, then over Tailscale (away from home, or when the
@@ -253,6 +257,35 @@ def send(message, account, password):
         smtp.login(account, password)
         # Hands the Bcc list to the server without putting it in the message.
         smtp.send_message(message)
+    save_to_sent(message, account, password)
+
+
+def sent_mailbox(imap):
+    """The mailbox the server marks as Sent ("Sent Messages" on iCloud)."""
+    status, folders = imap.list()
+    for folder in folders if status == 'OK' else []:
+        line = folder.decode(errors='replace') if isinstance(folder, bytes) else str(folder)
+        if '\\Sent' in line:
+            name = re.search(r'"([^"]*)"\s*$', line) or re.search(r'(\S+)\s*$', line)
+            if name:
+                return name.group(1)
+    return 'Sent Messages'
+
+
+def save_to_sent(message, account, password):
+    """Files a copy in Sent, like Mail does after sending. The copy keeps
+    the Bcc list, so you can see later who got it. The email has already
+    gone out by now, so a problem here is a warning, not a failure."""
+    try:
+        with imaplib.IMAP4_SSL(IMAP_HOST, timeout=60) as imap:
+            imap.login(account, password)
+            mailbox = sent_mailbox(imap)
+            status, detail = imap.append(f'"{mailbox}"', '\\Seen', imaplib.Time2Internaldate(time.time()),
+                                         bytes(message))
+            if status != 'OK':
+                raise imaplib.IMAP4.error(b' '.join(detail or []).decode(errors='replace'))
+    except (OSError, imaplib.IMAP4.error) as error:
+        print(f"Sent, but couldn't save a copy in Sent Messages: {error}", file=sys.stderr)
 
 
 def main():
