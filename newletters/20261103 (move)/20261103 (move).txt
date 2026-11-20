@@ -30,11 +30,11 @@ If you have any questions, please let me know!
 
 ## Since Last Time
 
-In the 154 days following my June newsletter, the library has grown to:
+In the 155 days following my June newsletter, the library has grown to:
 
 [data]
-3,009 | movies | +328
-27,671 | episodes | +3,122
+3,009 | movies | +328 (≈ 2.1 per day)
+27,671 | episodes | +3,122 (≈ 20.1 per day)
 [/data]
 
 And here's what everyone watched most:
