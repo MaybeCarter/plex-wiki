@@ -13,7 +13,8 @@ message, so mail apps get the whole design.
 Given a .txt, it exports the .html first, as the app's Export button does.
 
 --test     sends only to you (the iCloud account below).
---everyone BCCs every active Tautulli user with an email, after you confirm.
+--everyone BCCs every checked Tautulli user, after you confirm. Who is checked,
+           and any replacement emails, are set in the app's Send window.
 --list     prints who --everyone would send to, and sends nothing.
 --save     writes the message to a .eml file instead of sending it.
 
@@ -42,9 +43,15 @@ FROM = 'Hyperdrive <hyperdrive@cartersanderson.com>'
 SMTP_HOST, SMTP_PORT = 'smtp.mail.me.com', 587
 KEYCHAIN_SERVICE = 'hyperdrive-newsletter'
 # Tautulli runs on Hyperdrive; its API is asked from there, so the key stays on the server.
-SSH_HOST = 'hyperdrive'
-# Accounts that aren't real readers. The admin (you) is always left out too.
+# On the home network first, then over Tailscale (away from home, or when the
+# home network isn't reachable).
+SSH_HOSTS = ['hyperdrive', 'hyperdrive-ts']
+# Accounts that aren't real readers start unchecked. The admin (you) is always left out.
 SKIP_USERNAMES = {'HolocronTest'}
+# Who's checked and any replacement emails, by Tautulli user ID. The app's Send
+# window writes it; --list and --everyone read it. Outside the repo, since the
+# repo is public and these are people's addresses.
+SETTINGS = Path.home() / 'Library/Application Support/NewsletterPreview/recipients.json'
 
 
 def export(txt):
@@ -186,22 +193,58 @@ curl -s -m 20 "http://127.0.0.1:${PORT:-8181}/api/v2?apikey=$KEY&cmd=get_users"
 '''
 
 
-def tautulli_recipients():
-    result = subprocess.run(['ssh', '-o', 'ConnectTimeout=10', '-o', 'BatchMode=yes', SSH_HOST, 'sh', '-s'],
-                            input=REMOTE_USERS, capture_output=True, text=True)
+def tautulli_users():
+    """Every active Tautulli user except the admin, as Tautulli has them."""
+    problems = []
+    for host in SSH_HOSTS:
+        result = subprocess.run(['ssh', '-o', 'ConnectTimeout=8', '-o', 'BatchMode=yes', host, 'sh', '-s'],
+                                input=REMOTE_USERS, capture_output=True, text=True)
+        try:
+            response = json.loads(result.stdout)['response']
+            assert response['result'] == 'success'
+            break
+        except (ValueError, KeyError, AssertionError):
+            problems.append(f'{host}: {result.stderr.strip() or "no answer from Tautulli"}')
+    else:
+        sys.exit(f"Couldn't get the user list from Tautulli. {' '.join(problems)}")
+    return [user for user in response['data'] if user.get('is_active') and not user.get('is_admin')]
+
+
+def load_settings():
     try:
-        response = json.loads(result.stdout)['response']
-        assert response['result'] == 'success'
-    except (ValueError, KeyError, AssertionError):
-        sys.exit(f"Couldn't get the user list from Tautulli on {SSH_HOST}. {result.stderr.strip()}")
-    people = {}
-    for user in response['data']:
-        address = (user.get('email') or '').strip()
-        if (not address or not user.get('is_active') or user.get('is_admin')
-                or user.get('username') in SKIP_USERNAMES):
-            continue
-        people.setdefault(address.lower(), email.utils.formataddr((user.get('friendly_name') or '', address)))
-    return sorted(people.values(), key=str.lower)
+        return json.loads(SETTINGS.read_text(encoding='utf-8')).get('users', {})
+    except (OSError, ValueError):
+        return {}
+
+
+def users():
+    """Each user with their newsletter email: a replacement from the settings
+    if there is one, else their Plex email. Checked unless unchecked in the
+    settings, skipped by default, or without an email."""
+    settings = load_settings()
+    people = []
+    for user in tautulli_users():
+        saved = settings.get(str(user['user_id']), {})
+        plex_email = (user.get('email') or '').strip()
+        override = (saved.get('email') or '').strip()
+        address = override or plex_email
+        include = saved.get('include', user.get('username') not in SKIP_USERNAMES)
+        people.append({'id': user['user_id'], 'name': user.get('friendly_name') or user.get('username') or '',
+                       'username': user.get('username') or '', 'plex_email': plex_email, 'override': override,
+                       'email': address, 'include': bool(include and address)})
+    return sorted(people, key=lambda person: person['name'].lower())
+
+
+def addresses(people):
+    """"Name <email>" for each, once per address."""
+    unique = {}
+    for person in people:
+        unique.setdefault(person['email'].lower(), email.utils.formataddr((person['name'], person['email'])))
+    return list(unique.values())
+
+
+def tautulli_recipients():
+    return addresses(person for person in users() if person['include'])
 
 
 def send(message, account, password):
@@ -214,26 +257,34 @@ def send(message, account, password):
 
 def main():
     parser = argparse.ArgumentParser(description='Send a newsletter as the real HTML, through iCloud Mail.')
-    parser.add_argument('newsletter', type=Path, help='the .txt (exported first) or an exported .html')
+    parser.add_argument('newsletter', type=Path, nargs='?', help='the .txt (exported first) or an exported .html')
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--test', action='store_true', help='send only to you')
-    mode.add_argument('--everyone', action='store_true', help='BCC every active Tautulli user')
+    mode.add_argument('--everyone', action='store_true', help='BCC every checked Tautulli user')
     mode.add_argument('--list', action='store_true', help='show who --everyone would reach, and stop')
     mode.add_argument('--save', type=Path, metavar='FILE.eml', help='write the message to a file instead')
+    mode.add_argument('--users', action='store_true', help='print every user and their settings as JSON (for the app)')
+    mode.add_argument('--recipients', type=Path, metavar='FILE.json',
+                      help='BCC the people in this file without asking (for the app, which asks first)')
     parser.add_argument('--subject', help='defaults to "Hyperdrive Newsletter: <date>"')
     args = parser.parse_args()
 
-    source = args.newsletter
-    if not source.exists():
-        sys.exit(f'No such file: {source}')
-    txt = source if source.suffix == '.txt' else (source.with_suffix('.txt') if source.with_suffix('.txt').exists() else None)
-    subject = args.subject or default_subject(txt)
-
+    if args.users:
+        print(json.dumps(users()))
+        return
     if args.list:
         people = tautulli_recipients()
         print('\n'.join(people))
         print(f'\n{len(people)} people')
         return
+
+    source = args.newsletter
+    if source is None:
+        parser.error('which newsletter? Give its .txt or .html.')
+    if not source.exists():
+        sys.exit(f'No such file: {source}')
+    txt = source if source.suffix == '.txt' else (source.with_suffix('.txt') if source.with_suffix('.txt').exists() else None)
+    subject = args.subject or default_subject(txt)
 
     html_path = export(source) if source.suffix == '.txt' else source
 
@@ -250,10 +301,15 @@ def main():
         print(f'Sent "Test: {subject}" to {account}')
         return
 
-    people = tautulli_recipients()
-    print(f'"{subject}" will go to {len(people)} people, BCC\'d (run with --list to see them).')
-    if input('Type "send" to send it: ').strip().lower() != 'send':
-        sys.exit('Not sent.')
+    if args.recipients:
+        people = addresses(json.loads(args.recipients.read_text(encoding='utf-8')))
+        if not people:
+            sys.exit('Nobody to send to.')
+    else:
+        people = tautulli_recipients()
+        print(f'"{subject}" will go to {len(people)} people, BCC\'d (run with --list to see them).')
+        if input('Type "send" to send it: ').strip().lower() != 'send':
+            sys.exit('Not sent.')
     message = build_message(html_path, subject, to=[FROM], bcc=people)
     send(message, account, password)
     print(f'Sent to {len(people)} people.')

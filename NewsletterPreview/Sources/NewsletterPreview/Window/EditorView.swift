@@ -59,6 +59,9 @@ struct EditorView: View {
         .onChange(of: model.syntax) {
             applyTemplateIfBlank()
         }
+        .sheet(isPresented: $model.isShowingSend) {
+            SendSheet(preview: model, subject: defaultSubject)
+        }
         .onDisappear {
             model.close()
         }
@@ -68,6 +71,12 @@ struct EditorView: View {
                 model.checkScriptForChanges()
             }
         }
+    }
+
+    /// "Hyperdrive Newsletter: Nov 2026", from the front matter's date.
+    private var defaultSubject: String {
+        let date = document.frontMatterValue("date") ?? ""
+        return date.isEmpty ? "Hyperdrive Newsletter" : "Hyperdrive Newsletter: \(date)"
     }
 
     /// The theme the front matter selects, by the script's naming.

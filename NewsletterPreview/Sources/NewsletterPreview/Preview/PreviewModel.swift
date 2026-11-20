@@ -20,6 +20,8 @@ final class PreviewModel {
     private(set) var syntax = NewsletterSyntax.fallback
     /// A short-lived confirmation, like "Exported June.html".
     private(set) var status = ""
+    /// Whether the Send window is open.
+    var isShowingSend = false
 
     private var text = ""
     private var sourceURL: URL?
@@ -50,6 +52,13 @@ final class PreviewModel {
             return url
         }
         return nil
+    }
+
+    /// send_newsletter.py, beside build_newsletter.py.
+    var sendScriptURL: URL? {
+        guard let url = scriptURL?.deletingLastPathComponent().appending(path: "send_newsletter.py"),
+              FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return url
     }
 
     func update(text: String, sourceURL: URL?) {
@@ -152,28 +161,39 @@ final class PreviewModel {
     /// Writes the real .html next to the newsletter from the editor's current
     /// text, exactly as running the script by hand would.
     func export() {
-        guard let sourceURL, let scriptURL else {
-            errorMessage = "Save the newsletter before exporting."
-            return
-        }
-        let inputURL = workDirectory.appending(path: "export.txt")
-        let outputURL = sourceURL.deletingPathExtension().appendingPathExtension("html")
         Task {
             do {
-                try Self.write(text, to: inputURL)
+                let outputURL = try await exportHTML()
+                showStatus("Exported \(outputURL.lastPathComponent)")
             } catch {
                 errorMessage = error.localizedDescription
-                return
-            }
-            if let error = await Self.runPython([scriptURL.path, inputURL.path, outputURL.path]) {
-                errorMessage = error
-            } else {
-                showStatus("Exported \(outputURL.lastPathComponent)")
             }
         }
     }
 
-    private func showStatus(_ message: String) {
+    /// Exports, and returns where the .html went. Sending uses this, so what
+    /// goes out always matches the editor, saved or not.
+    func exportHTML() async throws -> URL {
+        guard let sourceURL, let scriptURL else {
+            throw ScriptRunner.LaunchError(message: "Save the newsletter first.")
+        }
+        let inputURL = workDirectory.appending(path: "export.txt")
+        let outputURL = sourceURL.deletingPathExtension().appendingPathExtension("html")
+        try Self.write(text, to: inputURL)
+        let result = try await ScriptRunner.run([scriptURL.path, inputURL.path, outputURL.path])
+        guard result.succeeded else {
+            let errors = result.errors.trimmingCharacters(in: .whitespacesAndNewlines)
+            throw ScriptRunner.LaunchError(message: errors.isEmpty ? result.failureMessage : errors)
+        }
+        return outputURL
+    }
+
+    /// A file for one-off script input, in this window's temporary folder.
+    func temporaryFile(named name: String) -> URL {
+        workDirectory.appending(path: name)
+    }
+
+    func showStatus(_ message: String) {
         status = message
         statusTask?.cancel()
         statusTask = Task {
@@ -204,45 +224,5 @@ final class PreviewModel {
     private nonisolated static func write(_ text: String, to url: URL) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try text.write(to: url, atomically: true, encoding: .utf8)
-    }
-
-    /// Runs python3 with the given arguments; returns stderr on failure, nil on success.
-    private nonisolated static func runPython(_ arguments: [String]) async -> String? {
-        let process = Process()
-        process.executableURL = URL(filePath: "/usr/bin/env")
-        process.arguments = ["python3"] + arguments
-
-        // Apps launched from Finder don't inherit the shell's PATH.
-        var environment = ProcessInfo.processInfo.environment
-        environment["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + (environment["PATH"] ?? "/usr/bin:/bin")
-        process.environment = environment
-
-        let stderr = Pipe()
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = stderr
-
-        do {
-            try process.run()
-        } catch {
-            return error.localizedDescription
-        }
-
-        // Read stderr until Python closes it (when it exits), so a long
-        // traceback can never fill the pipe and leave Python waiting.
-        var output = Data()
-        do {
-            for try await byte in stderr.fileHandleForReading.bytes {
-                output.append(byte)
-            }
-        } catch {
-            // Fall through with whatever arrived.
-        }
-        while process.isRunning {
-            try? await Task.sleep(for: .milliseconds(10))
-        }
-
-        guard process.terminationStatus != 0 else { return nil }
-        let errors = String(decoding: output, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-        return errors.isEmpty ? "build_newsletter.py exited with status \(process.terminationStatus)" : errors
     }
 }

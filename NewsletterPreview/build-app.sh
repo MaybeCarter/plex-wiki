@@ -44,6 +44,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
     <string>1</string>
     <key>LSMinimumSystemVersion</key>
     <string>26.0</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Newsletter Preview connects to your Plex server to get the list of people to send the newsletter to.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSPrincipalClass</key>

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The window toolbar: the theme in the middle, the preview controls on the right.
-/// Each of these is also in the menu bar (Format > Theme, View, File > Export HTML).
+/// Each of these is also in the menu bar (Format > Theme, View, File > Export HTML
+/// and Send Newsletter).
 struct EditorToolbar: ToolbarContent {
     let themes: [NewsletterSyntax.Theme]
     @Binding var theme: String
@@ -44,6 +45,9 @@ struct EditorToolbar: ToolbarContent {
 
             Button("Export HTML", systemImage: "square.and.arrow.up", action: model.export)
                 .help("Write the .html next to the newsletter")
+
+            Button("Send Newsletter", systemImage: "paperplane") { model.isShowingSend = true }
+                .help("Email the newsletter to your Plex users")
         }
     }
 }
