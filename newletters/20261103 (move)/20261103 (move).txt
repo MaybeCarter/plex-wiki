@@ -30,7 +30,7 @@ If you have any questions, please let me know!
 
 ## Since Last Time
 
-In the 155 days following my June newsletter, the library has grown to:
+In the 156 days following my June newsletter, the library has grown to:
 
 [data]
 3,009 | movies | +328 (≈ 2.1 per day)
@@ -46,6 +46,8 @@ Movies: *Obsession* (with a record 15 different viewers), *Spider-Man: Brand New
 [img] top_three_shows_november_2026.png
 
 TV Shows: *Love Island USA*, *House of the Dragon*, and *South Park*
+
+---
 
 Whatever happens with the new internet, I want to say thank you. Running Hyperdrive is one of my favorite hobbies, and a big part of that is getting to share it with all of you. Your requests, your questions, and even the occasional bug report have made a pile of hard drives a lot more fun than it has any right to be. Fingers crossed the next email you get from me has good news to share!
 
