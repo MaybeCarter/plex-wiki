@@ -108,6 +108,7 @@ import html
 import math
 import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -188,6 +189,8 @@ THEME_NAME = 'default'
 # The folder the newsletter's HTML lives in, which image paths are relative to.
 # None means this script's own folder.
 FOLDER = None
+# True for the finished email, which links header copies saved next to it.
+LOCAL_HEADERS = False
 HEADERS = Path(__file__).parent / 'headers'
 
 
@@ -348,11 +351,28 @@ def nbsp(text):
 # ---------------------------------------------------------------------------
 # Component renderers. Each returns finished, fully-inlined HTML.
 # ---------------------------------------------------------------------------
+def header_name(theme, dark=False):
+    return f'hyperdrive-{theme}{"-dark" if dark else ""}.png'
+
+
 def header_image(theme, dark=False, folder=None):
     """Where make_header.py saves a theme's burst, relative to `folder` (this
-    script's folder when None), so each newsletter in its own folder still finds it."""
-    path = HEADERS / f'hyperdrive-{theme}{"-dark" if dark else ""}.png'
+    script's folder when None), so each newsletter in its own folder still finds it.
+    The finished email links a copy next to it instead (see copy_headers): Safari
+    only lets a local file read its own folder, and sending the email then needs
+    nothing outside the newsletter's folder."""
+    if LOCAL_HEADERS:
+        return header_name(theme, dark)
+    path = HEADERS / header_name(theme, dark)
     return Path(os.path.relpath(path, Path(folder or HEADERS.parent).resolve())).as_posix()
+
+
+def copy_headers(folder):
+    """Saves the current theme's two header images in `folder`, for the finished email."""
+    for dark in (False, True):
+        source, target = HEADERS / header_name(THEME_NAME, dark), Path(folder) / header_name(THEME_NAME, dark)
+        if source.exists() and (not target.exists() or target.read_bytes() != source.read_bytes()):
+            shutil.copy2(source, target)
 
 
 def render_burst():
@@ -894,6 +914,8 @@ def parse_body(body, first_line=1, warnings=None):
 # Page scaffold (header + footer chrome), fully inlined.
 # ---------------------------------------------------------------------------
 def build_head(meta):
+    # Squeezed to nothing rather than display:none: Safari's Share > Mail sends
+    # the page as rendered and leaves out anything that isn't, preheader included.
     preheader = inline(meta.get('preheader', '')) + ('&nbsp;‌' * 10)
     date = meta.get('date', '')
     dateline = f'\n                <tr><td style="{S("px","dateline")}">{inline(date)}</td></tr>' if date else ''
@@ -907,7 +929,7 @@ def build_head(meta):
 </head>
 <body style="margin:0;padding:0;background-color:{THEME['page']};-webkit-text-size-adjust:100%;{FONT_BODY}">
 
-  <div style="display:none !important;visibility:hidden;opacity:0;color:transparent;height:0;width:0;font-size:1px;line-height:1px;mso-hide:all;overflow:hidden;">{preheader}</div>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">{preheader}</div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('wrap'))}">
     <tbody><tr>
@@ -1092,9 +1114,9 @@ def collect_footnotes(body, first_line, warnings):
     return '\n'.join(lines), texts
 
 
-def render(src, preview=False, warnings=None, folder=None):
-    global FOLDER
-    FOLDER = folder
+def render(src, preview=False, warnings=None, folder=None, local_headers=False):
+    global FOLDER, LOCAL_HEADERS
+    FOLDER, LOCAL_HEADERS = folder, local_headers
     meta, body = parse_meta(src)
     set_theme(meta.get('theme', ''))
     first_line = src[:len(src) - len(body)].count('\n') + 1
@@ -1159,7 +1181,9 @@ def main():
     src_path = Path(args[0])
     out_path = Path(args[1]) if len(args) > 1 else src_path.with_suffix('.html')
     warnings = []
-    html_out = render(src_path.read_text(encoding='utf-8'), warnings=warnings, folder=out_path.resolve().parent)
+    html_out = render(src_path.read_text(encoding='utf-8'), warnings=warnings, folder=out_path.resolve().parent,
+                      local_headers=True)
+    copy_headers(out_path.resolve().parent)
     for warning in warnings:
         print(f"{src_path.name}:{warning['line']}: {warning['message']}", file=sys.stderr)
 
