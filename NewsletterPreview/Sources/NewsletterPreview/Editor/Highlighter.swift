@@ -12,6 +12,8 @@ enum Highlighter {
     ]
 
     nonisolated(unsafe) static let rules: [(NSRegularExpression, [NSAttributedString.Key: Any])] = [
+        // --- section break (first, so the front matter's own --- lines stay gray)
+        (regex(#"^(-{3,}|\*{3,}|_{3,})[ \t]*$"#), [.foregroundColor: NSColor.systemOrange]),
         // front matter
         (regex(#"\A---\n[\s\S]*?\n---"#), [.foregroundColor: NSColor.secondaryLabelColor]),
         // ## Section header

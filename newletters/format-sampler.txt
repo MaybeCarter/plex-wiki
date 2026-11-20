@@ -90,4 +90,8 @@ And one without:
 
 [img] 20260617/coax.png
 
+---
+
+A section break (a line of ---) adds the line that comes above a section, without a new heading.
+
 [^first]: Footnotes are collected at the end of the newsletter, whatever order they're written in.

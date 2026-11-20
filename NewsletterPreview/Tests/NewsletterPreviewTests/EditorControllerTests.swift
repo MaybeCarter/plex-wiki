@@ -157,6 +157,24 @@ struct EditorControllerTests {
         #expect(result.selected == "What changed")
     }
 
+    private let sectionBreak = NewsletterSyntax.Block(name: "break", title: "Section Break", symbol: "minus",
+                                                      example: "---", placeholder: "")
+
+    @Test func sectionBreakGoesOnItsOwnLineWithTheCursorAfterIt() {
+        let text = "First paragraph.\nSecond paragraph."
+        let result = apply(text, selecting: NSRange(location: 5, length: 0)) { controller.insert(sectionBreak) }
+        #expect(result.text == "First paragraph.\n\n---\n\nSecond paragraph.")
+        #expect(result.selected.isEmpty)
+        // On the blank line between the break and the next paragraph.
+        #expect(textView.selectedRange().location == ("First paragraph.\n\n---\n" as NSString).length)
+    }
+
+    @Test func sectionBreakAtTheEnd() {
+        let result = apply("Last line.", selecting: NSRange(location: 10, length: 0)) { controller.insert(sectionBreak) }
+        #expect(result.text == "Last line.\n\n---\n")
+        #expect(textView.selectedRange().location == (result.text as NSString).length)
+    }
+
     @Test func eachActionIsOneUndoStep() {
         textView.string = "a word"
         textView.setSelectedRange(NSRange(location: 2, length: 4))

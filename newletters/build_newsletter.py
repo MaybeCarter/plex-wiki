@@ -41,6 +41,9 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║  SECTION HEADER:                                                           ║
 ║    ## Storage Update                                                       ║
 ║                                                                            ║
+║  SECTION BREAK — the line above a section, without a new heading:          ║
+║    ---                                                                     ║
+║                                                                            ║
 ║  COMPONENT BLOCKS — open with [name], close with [/name].                  ║
 ║  Inside a block, " | " (pipe) separates the columns:                       ║
 ║                                                                            ║
@@ -242,6 +245,9 @@ STYLES = {
     'section':       "margin:40px 0 16px;",
     'section-cell':  "border-top:1px solid {hairline};padding-top:30px;",
     'section-title': "margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:{ink};",
+    # A section's line and spacing, without the heading.
+    'break':         "margin:40px 0 30px;",
+    'break-cell':    "border-top:1px solid {hairline};font-size:0;line-height:0;",
     # panels that hold numbers ([price], [stats], [data])
     'panel':        "margin:6px 0 26px;background-color:{tint};border-radius:18px;",
     'panel-pad':    "padding:22px 24px;",
@@ -393,6 +399,14 @@ def render_section(title):
                   <td style="{S('section-cell')}">
                     <h2 style="{S('px','section-title')}">{inline(title)}</h2>
                   </td>
+                </tr>
+              </tbody></table>'''
+
+
+def render_break():
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('break'))}">
+                <tbody><tr>
+                  <td style="{S('break-cell')}">&nbsp;</td>
                 </tr>
               </tbody></table>'''
 
@@ -777,6 +791,8 @@ If anything still seems off, let me know.
 # Not blocks, but offered in the same menu.
 MORE_EXAMPLES = {
     'button': ('Button', 'capsule', '[Read more](https://)', 'Read more'),
+    # Nothing to fill in; the cursor goes to the line after it.
+    'break': ('Section Break', 'minus', '---', ''),
 }
 
 
@@ -842,6 +858,7 @@ def parse_body(body, first_line=1, warnings=None):
         block = re.match(r'^\[(\w+)\](.*)$', stripped)
         closing = re.match(r'^\[/(\w+)\]$', stripped)
         section = re.match(r'^##\s+(.*)$', stripped)
+        rule = re.fullmatch(r'-{3,}|\*{3,}|_{3,}', stripped)
         item = re.match(r'^[*-]\s+(.*)$', stripped)
         step = re.match(r'^\d+[.)]\s+(.*)$', stripped)
         quoted = re.match(r'^>\s?(.*)$', stripped)
@@ -850,6 +867,10 @@ def parse_body(body, first_line=1, warnings=None):
         if section:
             flush_all()
             fragments.append((first_line + i, render_section(section.group(1).strip())))
+            i += 1
+        elif rule:
+            flush_all()
+            fragments.append((first_line + i, render_break()))
             i += 1
         elif image:
             flush_all()

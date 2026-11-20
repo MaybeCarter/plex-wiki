@@ -289,9 +289,13 @@ final class EditorController {
         }
         let trailing = after.isEmpty || after.hasPrefix("\n") ? "\n" : "\n\n"
 
-        let offset = (snippet as NSString).range(of: placeholder)
-        replace(target, with: leading + snippet + trailing,
-                select: NSRange(location: target.location + leading.utf16.count + offset.location, length: offset.length))
+        let start = target.location + leading.utf16.count
+        let offset = placeholder.isEmpty ? NSRange(location: NSNotFound, length: 0) : (snippet as NSString).range(of: placeholder)
+        // With nothing to fill in (a section break), the cursor goes to the line after it.
+        let selection = offset.location == NSNotFound
+            ? NSRange(location: start + snippet.utf16.count + 1, length: 0)
+            : NSRange(location: start + offset.location, length: offset.length)
+        replace(target, with: leading + snippet + trailing, select: selection)
     }
 
     private func replace(_ range: NSRange, with replacement: String, select selection: NSRange) {
