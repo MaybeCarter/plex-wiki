@@ -1,0 +1,41 @@
+---
+date: Dec 2026
+theme: resolved
+subtitle: Traveling Through Hyperspace Ain't Like Dusting Crops
+preheader: Hyperdrive survived the trip to Texas, and the new internet is more than up for the job.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Howdy, y'all!
+
+Great news: Hyperdrive is back online!
+
+The server made it to Texas in one piece (and so did Anna and I, if you were wondering), and after about a week offline, everything is up and running again.
+
+Our fiber gateway was delivered last night. In my last email, I mentioned the new internet would need two things for me to keep running Hyperdrive, and it checks both boxes:
+
+* **Fast upload speeds.** Really fast. It's testing at faster than the gigabit speeds I'm paying for, both upload and download.
+* **No data cap.** Hyperdrive can continue downloading and streaming as much as it needs to, with no risk of surprise bills.
+
+## Anything I Need to Do?
+
+Nope! Your Plex apps should find Hyperdrive again on their own. If it still shows up as unavailable, try closing and reopening the app. If that _still_ doesn't fix it, let me know.
+
+I've also backfilled every movie and episode that came out during the downtime, so you shouldn't be missing anything.
+
+Requests are back up, too. If there's anything you've been waiting to watch while the server was packed away, now's a good time to request it.
+
+[Request a movie or show](https://seerr.cartersanderson.com)
+
+---
+
+Thanks to everyone for bearing with me through the move. It's good to be back.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2026
+[/footer]
