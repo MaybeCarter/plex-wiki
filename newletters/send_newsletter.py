@@ -75,7 +75,7 @@ def export(txt):
 def default_subject(txt):
     meta, _ = nl.parse_meta(txt.read_text(encoding='utf-8')) if txt else ({}, '')
     date = re.sub(r'<[^>]+>', '', nl.inline(meta.get('date', ''))).strip()
-    return f'Hyperdrive Newsletter: {date}' if date else 'Hyperdrive Newsletter'
+    return nl.default_subject(meta.get('theme', ''), date)
 
 
 class TextVersion(HTMLParser):

@@ -74,9 +74,9 @@ struct EditorView: View {
     }
 
     /// "Hyperdrive Newsletter: Nov 2026", from the front matter's date.
+    /// "Hyperdrive Restored" for the resolved theme, "Hyperdrive Newsletter: Dec 2026" for a newsletter.
     private var defaultSubject: String {
-        let date = document.frontMatterValue("date") ?? ""
-        return date.isEmpty ? "Hyperdrive Newsletter" : "Hyperdrive Newsletter: \(date)"
+        model.syntax.subject(forFrontMatterTheme: document.themeValue, date: document.frontMatterValue("date") ?? "")
     }
 
     /// The theme the front matter selects, by the script's naming.

@@ -186,6 +186,15 @@ THEME_ALIASES = {
 # How the preview app's theme picker labels each palette.
 THEME_LABELS = {'default': 'Newsletter', 'outage': 'Outage', 'resolved': 'Resolved'}
 
+# The subject each kind of email goes out with, unless it's changed when sending.
+# {date} is the front matter's date; without one, it's left off along with the
+# punctuation before it.
+THEME_SUBJECTS = {
+    'default': 'Hyperdrive Newsletter: {date}',
+    'outage': 'Hyperdrive Outage',
+    'resolved': 'Hyperdrive Restored',
+}
+
 THEME = {**NEUTRALS, **PALETTES['default']}
 DARK_THEME = {**NEUTRALS_DARK, **PALETTES_DARK['default']}
 THEME_NAME = 'default'
@@ -197,11 +206,24 @@ LOCAL_HEADERS = False
 HEADERS = Path(__file__).parent / 'headers'
 
 
+def theme_key(name):
+    """The palette a front matter `theme:` value picks, allowing aliases like "red"."""
+    key = THEME_ALIASES.get(name.strip().lower(), name.strip().lower()) if name else 'default'
+    return key if key in PALETTES else 'default'
+
+
+def default_subject(theme, date=''):
+    """The subject a newsletter of this theme starts with when it's sent."""
+    template = THEME_SUBJECTS.get(theme_key(theme), THEME_SUBJECTS['default'])
+    date = date.strip()
+    if date:
+        return template.replace('{date}', date)
+    return re.sub(r'\W*\{date\}', '', template).strip()
+
+
 def set_theme(name):
     global THEME, DARK_THEME, THEME_NAME
-    key = THEME_ALIASES.get(name.strip().lower(), name.strip().lower()) if name else 'default'
-    if key not in PALETTES:
-        key = 'default'
+    key = theme_key(name)
     THEME = {**NEUTRALS, **PALETTES[key]}
     DARK_THEME = {**NEUTRALS_DARK, **PALETTES_DARK[key]}
     THEME_NAME = key
@@ -1181,7 +1203,8 @@ def describe():
     """The syntax the preview app builds its theme picker and Insert Block menu from."""
     return {
         'themes': [{'name': name, 'label': THEME_LABELS.get(name, name.title()),
-                    'aliases': sorted(alias for alias, target in THEME_ALIASES.items() if target == name)}
+                    'aliases': sorted(alias for alias, target in THEME_ALIASES.items() if target == name),
+                    'subject': THEME_SUBJECTS.get(name, THEME_SUBJECTS['default'])}
                    for name in PALETTES],
         'blocks': [{'name': name, 'title': title, 'symbol': symbol, 'example': example, 'placeholder': placeholder}
                    for name, (title, symbol, example, placeholder) in BLOCK_EXAMPLES.items() if name in BLOCKS]

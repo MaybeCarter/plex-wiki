@@ -77,6 +77,8 @@ struct BuildWorkerTests {
         let syntax = try #require(try await worker.describe())
         #expect(syntax.themes.map(\.name) == ["default", "outage", "resolved"])
         #expect(syntax.themeName(forFrontMatter: "red") == "outage")
+        #expect(syntax.subject(forFrontMatterTheme: "fixed", date: "Dec 2026") == "Hyperdrive Restored")
+        #expect(syntax.subject(forFrontMatterTheme: nil, date: "Dec 2026") == "Hyperdrive Newsletter: Dec 2026")
         #expect(syntax.blocks.contains { $0.name == "note" && $0.wrapsSelection })
         #expect(syntax.blocks.contains { $0.name == "status" })
         #expect(syntax.blocks.contains { $0.name == "footer" && $0.example.contains("Open Plex | https://app.plex.tv") })
