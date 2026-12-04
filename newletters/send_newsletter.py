@@ -13,8 +13,10 @@ message, so mail apps get the whole design.
 Given a .txt, it exports the .html first, as the app's Export button does.
 
 --test     sends only to you (the iCloud account below).
---everyone BCCs every checked Tautulli user, after you confirm. Who is checked,
-           and any replacement emails, are set in the app's Send window.
+--everyone BCCs you and every checked Tautulli user, after you confirm. Who is
+           checked, and any replacement emails, are set in the app's Send window.
+           The To line is left empty ("undisclosed-recipients"), so nobody
+           sees anyone else's address, yours included.
 --list     prints who --everyone would send to, and sends nothing.
 --save     writes the message to a .eml file instead of sending it.
 
@@ -42,6 +44,9 @@ from pathlib import Path
 import build_newsletter as nl
 
 FROM = 'Hyperdrive <hyperdrive@cartersanderson.com>'
+# What the To line says when everyone is BCC'd: an empty group, the standard
+# way to show there are recipients without naming any.
+UNDISCLOSED = 'undisclosed-recipients:;'
 SMTP_HOST, SMTP_PORT = 'smtp.mail.me.com', 587
 # Where the sent copy goes, since SMTP only delivers.
 IMAP_HOST = 'imap.mail.me.com'
@@ -137,7 +142,8 @@ def plain_text(html):
     return parser.text()
 
 
-def build_message(html_path, subject, to, bcc=()):
+def build_message(html_path, subject, to=(), bcc=()):
+    """With no `to`, the To line names nobody, and only the Bcc list gets it."""
     html = html_path.read_text(encoding='utf-8')
     folder = html_path.resolve().parent
     images = {}
@@ -158,7 +164,7 @@ def build_message(html_path, subject, to, bcc=()):
     message = EmailMessage()
     message['Subject'] = subject
     message['From'] = FROM
-    message['To'] = ', '.join(to)
+    message['To'] = ', '.join(to) if to else UNDISCLOSED
     if bcc:
         message['Bcc'] = ', '.join(bcc)
     message['Date'] = email.utils.formatdate(localtime=True)
@@ -251,12 +257,23 @@ def tautulli_recipients():
     return addresses(person for person in users() if person['include'])
 
 
+def recipients(message):
+    """Every address in the To and Bcc lines, without repeats."""
+    fields = message.get_all('To', []) + message.get_all('Bcc', [])
+    unique = {}
+    for _, address in email.utils.getaddresses(fields):
+        if address:
+            unique.setdefault(address.lower(), address)
+    return list(unique.values())
+
+
 def send(message, account, password):
     with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=60) as smtp:
         smtp.starttls()
         smtp.login(account, password)
         # Hands the Bcc list to the server without putting it in the message.
-        smtp.send_message(message)
+        # The empty To group isn't an address, so the recipients are given here.
+        smtp.send_message(message, to_addrs=recipients(message))
     save_to_sent(message, account, password)
 
 
@@ -322,7 +339,7 @@ def main():
     html_path = export(source) if source.suffix == '.txt' else source
 
     if args.save:
-        message = build_message(html_path, subject, to=[FROM])
+        message = build_message(html_path, subject)
         args.save.write_bytes(bytes(message))
         print(f'Saved {args.save}')
         return
@@ -343,9 +360,11 @@ def main():
         print(f'"{subject}" will go to {len(people)} people, BCC\'d (run with --list to see them).')
         if input('Type "send" to send it: ').strip().lower() != 'send':
             sys.exit('Not sent.')
-    message = build_message(html_path, subject, to=[FROM], bcc=people)
+    # You get a copy the same way everyone else does: BCC'd, with nobody in To.
+    message = build_message(html_path, subject, bcc=[account] + [person for person in people
+                                                                  if email.utils.parseaddr(person)[1].lower() != account.lower()])
     send(message, account, password)
-    print(f'Sent to {len(people)} people.')
+    print(f'Sent to {len(others)} people, and a copy to you.')
 
 
 if __name__ == '__main__':
