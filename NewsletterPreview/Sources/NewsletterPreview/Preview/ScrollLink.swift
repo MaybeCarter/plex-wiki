@@ -36,9 +36,14 @@ final class ScrollLink {
     /// Where in the editor's height to match the preview: the middle, sliding
     /// to the top edge over the first half screen of scrolling and to the
     /// bottom edge over the last, so the tops and ends of both line up exactly.
+    /// Text that scrolls less than a screen has no middle stretch, so each
+    /// slide takes half of whatever scrolling there is; otherwise the two would
+    /// overlap, and the anchor would jump from near the top edge to near the
+    /// bottom where they meet, throwing the preview most of the way down.
     nonisolated static func anchor(scrolledFromTop: Double, scrolledFromBottom: Double, visibleHeight: Double) -> Double {
-        guard visibleHeight > 0, scrolledFromTop + scrolledFromBottom > 0 else { return 0 }
-        let half = visibleHeight / 2
+        let scrollable = scrolledFromTop + scrolledFromBottom
+        guard visibleHeight > 0, scrollable > 0 else { return 0 }
+        let half = min(visibleHeight, scrollable) / 2
         if scrolledFromTop <= scrolledFromBottom {
             return 0.5 * min(1, max(0, scrolledFromTop) / half)
         }

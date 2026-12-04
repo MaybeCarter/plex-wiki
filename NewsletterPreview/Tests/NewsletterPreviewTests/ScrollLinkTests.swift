@@ -19,6 +19,19 @@ struct ScrollLinkTests {
         #expect(ScrollLink.anchor(scrolledFromTop: 3000, scrolledFromBottom: 200, visibleHeight: 800) == 0.75)
     }
 
+    @Test func shortScrollsSlideFromTopToBottomWithoutJumping() {
+        // 200 points of scrolling, less than one 800-point screen: the slides
+        // toward each edge overlap, so the anchor has to move evenly across the
+        // whole scroll instead of jumping where they meet.
+        let anchors = stride(from: 0.0, through: 200, by: 1).map {
+            ScrollLink.anchor(scrolledFromTop: $0, scrolledFromBottom: 200 - $0, visibleHeight: 800)
+        }
+        #expect(anchors.first == 0)
+        #expect(anchors.last == 1)
+        #expect(anchors[100] == 0.5)
+        #expect(zip(anchors, anchors.dropFirst()).allSatisfy { $1 - $0 >= 0 && $1 - $0 < 0.01 })
+    }
+
     @Test func textThatFitsStaysAtTheTop() {
         #expect(ScrollLink.anchor(scrolledFromTop: 0, scrolledFromBottom: 0, visibleHeight: 800) == 0)
     }
