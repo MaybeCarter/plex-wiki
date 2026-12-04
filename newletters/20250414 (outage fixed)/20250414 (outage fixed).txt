@@ -1,0 +1,25 @@
+---
+date: Apr 2025
+theme: resolved
+subtitle: We Now Return to Your Regularly Scheduled Streaming
+preheader: The fiber line has been repaired, and Hyperdrive is back online.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Good news! We're back online.
+
+> Now witness the firepower of this fully armed and operational media server.
+> — Emperor Palpatine, _Return of the Jedi_
+
+The fiber line has been repaired, and **Hyperdrive is once again online**. Plex, Overseerr, and all the usual tools are ready for action.
+
+Thanks again for your patience during the outage. If anything seems wonky or you're having trouble connecting, feel free to reach out.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

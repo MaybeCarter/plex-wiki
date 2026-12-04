@@ -1,0 +1,26 @@
+---
+date: Apr 2025
+theme: outage
+subtitle: Severance: Brought to You by ~~Lumon Industries~~ Quantum Fiber
+preheader: Our fiber line was cut, so Hyperdrive will be offline for about two days.
+closing:
+signature: — Carter
+---
+
+Hey everyone, quick update!
+
+Unfortunately, our fiber line got cut last night (check the photo below: literally severed). As a result, **Hyperdrive will be offline for roughly the next two days** while we wait on a tech to come out and fix it. This includes Overseerr, so you won't be able to request media either.
+
+[img] https://i.imgur.com/6DWJKul.jpeg | | Cut Fiber Line
+
+As you can imagine, this is less than ideal for me. I'm working with Quantum Fiber to get things sorted ASAP, and I'll let you know as soon as it's back online.
+
+Thanks a ton for your patience in the meantime. If you need anything or have any questions, just let me know!
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

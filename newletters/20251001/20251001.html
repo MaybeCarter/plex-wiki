@@ -1,161 +1,133 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>
   <style>
-    body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
+    @media only screen and (max-width: 480px) {
+      td.stack-col { display: block !important; width: auto !important; }
+      td.stack-col-next { border-left: 0 !important; border-top: 1px solid #FBE6B3 !important; }
     }
-    .email-container {
-      /*max-width: 600px;*/
-      margin: 20px auto;
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {
+      td.stack-col-next { border-top-color: #4A3D23 !important; }
     }
-    .header {
-      background: linear-gradient(90deg, #DBA33A, #F2C14E); /* Add a gradient effect */
-      color: #282A2D;
-      padding: 20px 10px; /* Adjust padding for better spacing */
-      text-align: center;
-      border-bottom: 4px solid #F2C14E; /* Add a bold decorative line */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 28px; /* Increase font size for more emphasis */
-      font-weight: bold; /* Make the title stand out */
-      letter-spacing: 1px; /* Add slight letter spacing */
-    }
-    .header h2 {
-      font-size: 14px; /* Slightly increase subtitle size */
-      color: #ffffff; /* Keep contrast for subtitle text */
-      margin-top: 5px; /* Add space between the title and subtitle */
-    }
-    .content h3 {
-      font-size: 18px;           /* comfortable heading size */
-      color: #282A2D;            /* your dark header colour */
-      margin: 24px 0 12px;       /* space above and below */
-      font-weight: 600;          /* semi-bold to stand out */
-      border-bottom: 1px solid #DDD;  /* subtle separator */
-      padding-bottom: 4px;
-    }
-    .content {
-      padding: 20px;
-    }
-    .content h2 {
-      font-size: 20px;
-      color: #333;
-    }
-    .content p {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-    }
-    .content li {
-      font-size: 16px; /* Match the font size of <p> */
-      color: #666; /* Match the text color of <p> */
-      line-height: 1.5; /* Match the line spacing of <p> */
-      margin-bottom: 10px; /* Optional: Add spacing between list items */
-    }
-    /* Added blockquote styling */
-    blockquote {
-      margin: 20px 0;
-      padding: 10px 20px;
-      border-left: 4px solid #DBA33A;
-      background-color: #f9f9f9;
-      color: #666;
-      border-radius: 8px;
-    }
-    .inline-image {
-      display: block !important;
-      margin: 20px auto !important;
-      max-width: 100% !important;
-      height: auto !important;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    .inline-image.plain {
-      border:none !important;
-      border-radius:0 !important;
-      box-shadow:none !important;
-    }
-    sup {
-      text-decoration: none;          /* kill underline */
-      font-size: 0.5em;              /* smaller than body text */
-      vertical-align: super;
-      color: inherit;                 /* keep body colour */
-    }
-    .footer {
-      background-color: #f4f4f4;
-      text-align: center;
-      padding: 10px;
-      font-size: 14px;
-      color: #999;
-    }
-    .footnotes {
-      margin-top: 2rem;
-      padding-left: 1.25rem;
-      font-size: 0.9em;
-      line-height: 1.4;
-      border-top: 1px solid #ddd;     /* separator line like print books */
-    }
-    .footer a {
-      color: #0073e6;
-      text-decoration: none;
+  </style>
+
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .dm1 { background-color:#181614 !important; }
+      .dm2 { color:#F4F0EA !important; }
+      .dm3 { color:#D8D2C9 !important; }
+      .dm4 { color:#F2C35E !important; }
+      .dm5 { border-bottom:1px solid #2F2B27 !important; }
+      .dm6 { border-top:1px solid #2F2B27 !important; }
+      .dm7 { color:#9C948A !important; }
+      .burst-light { display: none !important; }
+      .burst-dark { display: block !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <h1>Hyperdrive Newsletter</h1>
-      <h2>Recent Updates to Your Favorite Plex Server</h2>
-    </div>
-    <div class="content">
-      <p>Greetings all!</p>
+<body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
 
-      <p>After about a month of experimenting with poster overlays, I’ve landed on a combination I find to be helpful but not overwhelming. A few changes to highlight since last time:</p>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">The poster overlays are settled, plus September's most-watched.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
 
-      <ul>
-        <li><strong>Removed Recently Added:</strong> There’s already a “Recently Added” section on both the Home page and the Recommended page of each library, making them  redundant at best and distracting at worst.</li>
-        <li><strong>Added Emmy Winners:</strong> Easily identify shows that won a Primetime Emmy Award.</li>
-        <li><strong>Added Streaming-Service Original:</strong> A small streaming service logo now shows which platform originally made or branded the title — e.g., a Netflix Original, an Apple TV+ drama, or a Prime action flick. To browse everything from a service (original or not), use Collections.</li>
-        <li><strong>Moved Trending:</strong> The addition of the streaming service banners meant that a trending streaming service original would have overlapping overlays. Centering the trending icon resolves that issue.</li>
-        <li><strong>Simplified TV Show Status:</strong> While I find it extremely useful to know at a glance if a show is current or cancelled, the previous overlays were too visually heavy for my taste. I’ve removed the words, leaving only a colored strip at the bottom of the poster: blue is airing, green is returning, grey is ended, and red is cancelled.</li>
-        <li><strong>Improved New Season:</strong> I made a new “New Season” overlay that I prefer the look of and no longer interferes with the show’s status overlay.</li>
-      </ul>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
+    <tbody><tr>
+      <td align="center" style="padding:0;">
 
-      <img src="https://i.imgur.com/0SatSMH.png" class="inline-image plain">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;width:100%;max-width:640px;background-color:#FFFFFF;">
 
-      <p>I also made a change to how posters are managed. You shouldn’t notice any difference, but it ensures that my curated posters stick around even if the video file is upgraded. Don’t worry, though: I’m still choosing posters for every title to ensure the library remains clean and consistent.</p>
+          <tr>
+            <td style="padding:36px 28px 0;">
+                <img class="burst-light" src="hyperdrive-default.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;">
+                <div class="burst-dark" style="display:none;mso-hide:all;max-height:0;overflow:hidden;"><img src="hyperdrive-default-dark.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr><td class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:#24211D;padding-top:24px;">Hyperdrive</td></tr>
+                <tr><td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:#3D3933;padding-top:14px;">Recent updates to your favorite Plex server</td></tr>
+                <tr><td class="dm4" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#94650A;padding-top:10px;">Oct 2025</td></tr>
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div class="dm5" style="font-size:0;line-height:0;border-bottom:1px solid #ECE7DF;">&nbsp;</div></td></tr>
 
-      <p>The most-watched titles on Hyperdrive in September were…</p>
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:32px 28px 8px;">
 
-      <img src="https://i.imgur.com/BezdQIy.png" class="inline-image plain">
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Greetings all!</p>
 
-      <p><strong>Movies:</strong> <em>Weapons</em>, <em>The Fantastic Four: First Steps</em>, and <em>Elio</em></p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">After about a month of experimenting with poster overlays, I’ve landed on a combination I find to be helpful but not overwhelming. A few changes to highlight since last time:</p>
 
-      <img src="https://i.imgur.com/3u0NLsw.png" class="inline-image plain">
+              <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Removed Recently Added:</strong> There’s already a “Recently Added” section on both the Home page and the Recommended page of each library, making them redundant at best and distracting at worst.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Added Emmy Winners:</strong> Easily identify shows that won a Primetime Emmy Award.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Added Streaming-Service Original:</strong> A small streaming service logo now shows which platform originally made or branded the title — e.g., a Netflix Original, an Apple TV+ drama, or a Prime action flick. To browse everything from a service (original or not), use Collections.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Moved Trending:</strong> The addition of the streaming service banners meant that a trending streaming service original would have overlapping overlays. Centering the trending icon resolves that issue.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Simplified TV Show Status:</strong> While I find it extremely useful to know at a glance if a show is current or cancelled, the previous overlays were too visually heavy for my taste. I’ve removed the words, leaving only a colored strip at the bottom of the poster: blue is airing, green is returning, grey is ended, and red is cancelled.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Improved New Season:</strong> I made a new “New Season” overlay that I prefer the look of and no longer interferes with the show’s status overlay.</li>
+              </ul>
 
-      <p><strong>TV Shows:</strong> <em>South Park</em> (in first place for the third month in a row!), <em>The Summer I Turned Pretty</em> (for the second month in a row), and <em>Alien: Earth</em></p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/0SatSMH.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
 
-      <p>That’s it for this month! Nothing huge, but some nice refinements to improve your experience and make it easier for me to manage. Oh, and keep an eye out for a spooky season collection on your Home page later this month!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I also made a change to how posters are managed. You shouldn’t notice any difference, but it ensures that my curated posters stick around even if the video file is upgraded. Don’t worry, though: I’m still choosing posters for every title to ensure the library remains clean and consistent.</p>
 
-      <p>As always, I’d love your feedback, and happy streaming!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">The most-watched titles on Hyperdrive in September were…</p>
 
-      <p>— Carter </p>
-    </div>
-    <div class="footer">
-      <p>&copy; 2025 Hyperdrive. All rights reserved.</p>
-      <p><a href="https://app.plex.tv">Visit Hyperdrive on Plex</a>, <a href="https://jellyseerr.cartersanderson.com">request a movie or TV show</a>, or <a href="https://github.com/MaybeCarter/plex-wiki">check out the wiki!</a></p>
-    </div>
-  </div>
-</body>
-</html>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/BezdQIy.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;"><strong style="font-weight:600;">Movies:</strong> <em>Weapons</em>, <em>The Fantastic Four: First Steps</em>, and <em>Elio</em></p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/3u0NLsw.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;"><strong style="font-weight:600;">TV Shows:</strong> <em>South Park</em> (in first place for the third month in a row!), <em>The Summer I Turned Pretty</em> (for the second month in a row), and <em>Alien: Earth</em></p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">That’s it for this month! Nothing huge, but some nice refinements to improve your experience and make it easier for me to manage. Oh, and keep an eye out for a spooky season collection on your Home page later this month!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 4px;font-size:17px;line-height:1.6;color:#3D3933;">As always, I’d love your feedback, and happy streaming!</p>
+              <p class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;margin:0 0 44px;font-size:20px;font-weight:500;color:#24211D;">— Carter</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:0 28px 34px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm6" style="border-collapse:collapse;border-top:1px solid #ECE7DF;">
+                <tbody><tr>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm7" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#77706A;padding-top:8px;">You're getting this because you stream from Hyperdrive. © 2025</td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>

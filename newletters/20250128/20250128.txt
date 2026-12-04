@@ -1,0 +1,42 @@
+---
+date: Jan 2025
+subtitle: Recent updates to your favorite Plex server
+preheader: A new server, more storage, higher-quality releases, and a lot more to watch.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hi all!
+
+I've been hard at work over the past several weeks improving virtually every aspect of my Plex server to provide a better, faster, and more enjoyable streaming experience. I'm thrilled to share some of the highlights with you! Here's what's new:
+
+1. **Hardware Upgrades**
+   * **New server:** Hyperdrive has been successfully migrated from a 2014 Intel i5 Mac mini to a brand-new **M4 Mac mini**. You can expect even smoother playback and much faster transcoding.
+   * **Expandable storage:** I've added a **four-bay HDD enclosure**, capable of housing up to 96&nbsp;TB of data (for the curious, there's currently about 18&nbsp;TB of data). This expandable solution ensures there's plenty of room for all the movies and shows you love — and then some!
+   * **Network improvements:** Optimized connections enable _significantly_ faster downloads and seamless streaming.
+1. **Content Additions & Improvements**
+   * **Higher-Quality Releases:** I have spent considerable time creating and fine-tuning **Custom Formats** to prioritize the highest-quality releases available. This ensures that:
+     * Movies and shows are sourced from the best release groups.
+     * Preferences for resolution, audio quality, and other factors are automatically applied.
+     * You get a consistently excellent viewing experience.
+
+     All movies and TV shows have been upgraded to the highest quality releases available (within my preexisting parameters), and both existing and new media will continue to be upgraded as higher quality media becomes available. While it may seem like a small change, this is actually the upgrade that I'm most excited about and will likely be the biggest improvement you see in the available content.
+   * **New Movies & Shows:** There are now over 1,300 movies and nearly 8,000 episodes of TV available, including:
+     * Nearly every Oscar-nominated film from 2024, and every Oscar winner from 2019 and later.
+     * All of IMDb's Top 250 movies.
+     * Most items on IMDb's Popular lists, such as _Moana 2_, _Severance_, _Nosferatu_, _Star Wars: Skeleton Crew_, and many, many others.
+1. **Ongoing Efforts**
+
+   I'm always working behind the scenes to make the experience as polished, intuitive, and enjoyable as possible. This includes choosing **custom posters** for every movie, TV show, and season, providing **subtitles** for as much content as possible, and creating **automated collections and playlists** to make browsing my ever-growing library a little less intimidating.
+
+With these upgrades, Hyperdrive should be faster and more stable, but if you run into any issues, check [the wiki](https://github.com/MaybeCarter/plex-wiki/) or reach out to me directly. I’m always happy to hear your feedback and suggestions.
+
+Thank you for being a part of this community and for making the server such a joy to maintain. Enjoy exploring the new and improved library!
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

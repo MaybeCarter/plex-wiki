@@ -1,0 +1,57 @@
+---
+date: Aug 2025
+subtitle: Recent updates to your favorite Plex server
+preheader: A new status dashboard, how to set your default audio and subtitle language, and July's most-watched.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hi everyone!
+
+Another month, another newsletter! This one should be short — I’ve added an additional tool and have a tip to make your streaming lives a bit easier.
+
+## New Uptime Dashboard
+
+If you experience any issues with Plex or Jellyseerr, take a quick peek at the new [Hyperdrive Status Dashboard](https://status.cartersanderson.com). It shows real-time statuses for Hyperdrive (Server), Hyperdrive (Remote Access), and Jellyseerr, so you can identify if the issue you’re experiencing is impacting everyone or just you. It also alerts me if anything goes down, so I don't have to wait for one of y'all to tell me there's a problem.
+
+[img] https://i.imgur.com/PzBsSE8.png
+
+## Changing Audio & Subtitle Defaults
+
+Some releases have multiple audio tracks (different languages, commentary, etc). By default, Plex will always play the _first_ track, which isn’t always English. Luckily, there’s a setting that allows you to choose your preferred audio (and subtitle) language, so it’ll always play in English, even if it’s not the first audio track.
+
+1. On Plex Web, go to [Settings > Account](https://app.plex.tv/desktop/#!/settings/account)
+1. Scroll down to Audio & Subtitle Settings
+1. Choose your preference for preferred audio language, subtitle language, and additional subtitle settings (if you like)
+
+[img] https://i.imgur.com/R0yrU1T.png
+
+## Popular Media This Month
+
+Here’s what everyone’s been streaming lately:
+
+[img] https://i.imgur.com/DcTt7KC.png
+
+**Movies:** _How to Train Your Dragon_, _Sinners_, and _Lilo & Stitch_
+
+[img] https://i.imgur.com/GHxEPsx.png
+
+**TV Shows:** _Love Island (USA)_, _South Park_, and _The Sandman_
+
+## Supporting Hyperdrive
+
+Hyperdrive thrives thanks to this incredible community. If you’re enjoying the service and feel inclined to help offset the costs of storage and upgrades, you can support the project via [BuyMeACoffee](https://coff.ee/hyperrdrive). I’ve set up both one-time tips and recurring support tiers so you can chip in at whatever level feels right for you.
+
+[note]
+I should note that supporting Hyperdrive does not grant _any_ additional benefit or access to content; that would violate Plex's Terms of Service. It's just a thank-you!
+[/note]
+
+As always, thanks for being part of this community. Your enthusiasm and feedback keep me going.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

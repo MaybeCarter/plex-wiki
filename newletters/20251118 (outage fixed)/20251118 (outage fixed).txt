@@ -1,0 +1,20 @@
+---
+date: Nov 2025
+theme: resolved
+subtitle: We Are So Back
+preheader: Cloudflare is fixed, and access to Jellyseerr has been restored.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Good news!
+
+Cloudflare has finished untangling whatever cables they tripped over, and external access to [Jellyseerr](https://jellyseerr.cartersanderson.com) has been fully restored. Everything should be back to normal.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

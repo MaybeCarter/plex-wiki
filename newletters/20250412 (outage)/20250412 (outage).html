@@ -1,112 +1,105 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
+    @media only screen and (max-width: 480px) {
+      td.stack-col { display: block !important; width: auto !important; }
+      td.stack-col-next { border-left: 0 !important; border-top: 1px solid #F8C9C4 !important; }
     }
-    .email-container {
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {
+      td.stack-col-next { border-top-color: #4C2925 !important; }
     }
-    .header {
-      background: linear-gradient(90deg, #C0392B, #D72631);
-      color: #ffffff; /* white text for maximum readability */
-      padding: 20px 10px;
-      text-align: center;
-      border-bottom: 4px solid #A93226; /* darker border to complement the red header */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 28px; /* Increase font size for more emphasis */
-      font-weight: bold; /* Make the title stand out */
-      letter-spacing: 1px; /* Add slight letter spacing */
-    }
-    .header h2 {
-      font-size: 14px; /* Slightly increase subtitle size */
-      color: #ffffff; /* Keep contrast for subtitle text */
-      margin-top: 5px; /* Add space between the title and subtitle */
-    }
-    .content {
-      padding: 20px;
-    }
-    .content h2 {
-      font-size: 20px;
-      color: #333;
-    }
-    .content p {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-    }
-    .content li {
-      font-size: 16px; /* Match the font size of <p> */
-      color: #666; /* Match the text color of <p> */
-      line-height: 1.5; /* Match the line spacing of <p> */
-      margin-bottom: 10px; /* Optional: Add spacing between list items */
-    }
-    /* Added blockquote styling */
-    blockquote {
-      margin: 20px 0;
-      padding: 10px 20px;
-      border-left: 4px solid #DBA33A;
-      background-color: #f9f9f9;
-      font-style: italic;
-      color: #666;
-      border-radius: 8px;
-    }
-    .inline-image {
-      display: block;
-      margin: 20px auto;
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-    }
-    .footer {
-      background-color: #f4f4f4;
-      text-align: center;
-      padding: 10px;
-      font-size: 14px;
-      color: #999;
-    }
-    .footer a {
-      color: #0073e6;
-      text-decoration: none;
+  </style>
+
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .dm1 { background-color:#181614 !important; }
+      .dm2 { color:#F4F0EA !important; }
+      .dm3 { color:#D8D2C9 !important; }
+      .dm4 { color:#FF8F82 !important; }
+      .dm5 { border-bottom:1px solid #2F2B27 !important; }
+      .dm6 { border-top:1px solid #2F2B27 !important; }
+      .dm7 { color:#9C948A !important; }
+      .burst-light { display: none !important; }
+      .burst-dark { display: block !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <h1>Hyperdrive Outage</h1>
-      <h2>Severance: Brought to You by <s>Lumon Industries</s> Quantum Fiber</h2>
-    </div>
-    <div class="content">
-      <p>Hey everyone, quick update!</p>
+<body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
 
-      <p>Unfortunately, our fiber line got cut last night (check the photo below: literally severed). As a result, <b>Hyperdrive will be offline for roughly the next two days</b> while we wait on a tech to come out and fix it. This includes Overseerr, so you won't be able to request media either. </p>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">Our fiber line was cut, so Hyperdrive will be offline for about two days.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
 
-      <img src="https://i.imgur.com/6DWJKul.jpeg" alt="Cut Fiber Line" class="inline-image">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
+    <tbody><tr>
+      <td align="center" style="padding:0;">
 
-      <p>As you can imagine, this is less than ideal for me. I'm working with Quantum Fiber to get things sorted ASAP, and I'll let you know as soon as it's back online.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;width:100%;max-width:640px;background-color:#FFFFFF;">
 
-      <p>Thanks a ton for your patience in the meantime. If you need anything or have any questions, just let me know!</p>
+          <tr>
+            <td style="padding:36px 28px 0;">
+                <img class="burst-light" src="hyperdrive-outage.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;">
+                <div class="burst-dark" style="display:none;mso-hide:all;max-height:0;overflow:hidden;"><img src="hyperdrive-outage-dark.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr><td class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:#24211D;padding-top:24px;">Hyperdrive</td></tr>
+                <tr><td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:#3D3933;padding-top:14px;">Severance: Brought to You by <s style="text-decoration:line-through;">&thinsp;Lumon Industries&thinsp;</s> Quantum Fiber</td></tr>
+                <tr><td class="dm4" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#B42318;padding-top:10px;">Apr 2025</td></tr>
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div class="dm5" style="font-size:0;line-height:0;border-bottom:1px solid #ECE7DF;">&nbsp;</div></td></tr>
 
-      <p>— Carter</p>
-    </div>
-    <div class="footer">
-      <p>&copy; 2025 Hyperdrive. All rights reserved.</p>
-    </div>
-  </div>
-</body>
-</html>
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:32px 28px 8px;">
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Hey everyone, quick update!</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Unfortunately, our fiber line got cut last night (check the photo below: literally severed). As a result, <strong style="font-weight:600;">Hyperdrive will be offline for roughly the next two days</strong> while we wait on a tech to come out and fix it. This includes Overseerr, so you won't be able to request media either.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/6DWJKul.jpeg" alt="Cut Fiber Line" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">As you can imagine, this is less than ideal for me. I'm working with Quantum Fiber to get things sorted ASAP, and I'll let you know as soon as it's back online.</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Thanks a ton for your patience in the meantime. If you need anything or have any questions, just let me know!</p>
+              <p class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;margin:0 0 44px;font-size:20px;font-weight:500;color:#24211D;">— Carter</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:0 28px 34px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm6" style="border-collapse:collapse;border-top:1px solid #ECE7DF;">
+                <tbody><tr>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#B42318;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#B42318;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#B42318;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#B42318;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm7" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#77706A;padding-top:8px;">You're getting this because you stream from Hyperdrive. © 2025</td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>

@@ -1,0 +1,25 @@
+---
+date: May 2025
+theme: resolved
+subtitle: Chewie, We're Home
+preheader: Hyperdrive is back online after the move and a switch to a new internet provider.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Good news! Hyperdrive is back online.
+
+It took longer than expected, and involved an emergency switch to a new internet service provider, but everything’s up and running again.
+
+> We're all fine here now, thank you. How are you?
+> — Han Solo, _A New Hope_
+
+Thanks again for your patience.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

@@ -1,0 +1,31 @@
+---
+date: May 2025
+theme: outage
+subtitle: A Brief Disturbance in ~~The Force~~ Streaming
+preheader: Hyperdrive will be offline from May 12 to May 14 while we move to a new apartment.
+closing:
+signature: — Carter
+---
+
+Hi everyone!
+
+**The good news:** Anna and I are moving to a new apartment! **The bad news:** Hyperdrive will be offline during the move.
+
+Our internet service will be shut off on **May 12th at 12:00 AM**. At that point, I'll carefully unplug everything, transport the gear safely, and reassure the server that it'll love its new home just as much as the old one.
+
+The internet is scheduled to be back online at our new place **before noon on May 14th**.
+
+In the meantime, some advice given to a particularly restless Padawan:
+
+> Patience.
+> — Obi-Wan Kenobi, _Attack of the Clones_
+
+Thanks again for hanging in there. I’ll let you know the moment we’re back online.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

@@ -1,0 +1,100 @@
+---
+date: Apr 2025
+subtitle: Recent updates to your favorite Plex server
+preheader: Plex's Remote Watch Pass doesn't apply to you, plus price changes, the app redesign, and how to clean it up.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hey all!
+
+Plex recently announced some big changes that start rolling out at the end of April. I wanted to get ahead of it and clear up what actually applies to Hyperdrive users — especially so you **don’t accidentally pay for something you don’t need**.
+
+---
+
+## Remote Watch Pass? You Don’t Need It.
+
+Starting **April 29, 2025**, Plex will require either a **Plex Pass** or a **Remote Watch Pass** to stream from a server when you’re not on the same Wi-Fi network.
+
+But here’s the good news: **you’re already covered.** Because I have a **Lifetime Plex Pass**, you can continue streaming remotely from Hyperdrive **just like always** — no extra subscription, no changes on your end.
+
+[Read more](https://www.plex.tv/blog/important-2025-plex-updates/)
+
+## Plex Pass Prices Are Going Up
+
+Plex is also raising the price of their subscription plans:
+
+* **Monthly:** $4.99 → $6.99
+* **Annual:** $39.99 → $69.99
+* **Lifetime:** $119.99 → $249.99
+
+Like I said, you don’t need a Plex Pass to use Hyperdrive, but if you’re interested in perks like:
+
+* Skip Intro + Skip Credits
+* Pass Out Protection (auto-pauses when you fall asleep)
+* Rewind on Resume
+* Download to Mobile
+* Trailers and Extras
+
+…it might be worth locking in the old price before April 29. Totally optional, but something to consider.
+
+[More on Plex Pass](https://www.plex.tv/plex-pass/)
+
+## Mobile Streaming Just Got Easier
+
+If you’ve ever been annoyed by the $5 mobile unlock fee Plex charges for watching content on your phone — good news: that fee is going away.
+
+You can now stream from the Plex app on iOS or Android without paying anything to unlock playback. So if you’ve been holding out, this is your sign to dive in.
+
+## Plex App Redesign and User Feedback
+
+Plex is rolling out a significant redesign of its mobile app for iOS and Android (with a TV app redesign coming soon). While the update introduces features like improved navigation and a dedicated media library tab, many users have reported issues and missing functionality, including:
+
+* Inability to connect to servers via manual IP address
+* App failing to load additional titles/posters in larger libraries
+* “Up Next” counter randomly skipping episodes during TV playback
+* Playback info overlay and menu missing
+* Inability to mark TV episodes as watched/unwatched or play from the Season screen
+* No ability to select which version to play when multiple are available
+* No option to pre-select audio tracks or quality before playback
+
+[...and much more](https://forums.plex.tv/t/current-missing-features-bugs-with-the-ios-app-experience-preview/896263).
+
+[note]
+Just a heads-up: these changes are made by Plex directly. I don’t have any control over how the app functions or looks — though I share your frustrations.
+[/note]
+
+In addition to personal media servers (like Hyperdrive), Plex also offers FAST (_**f**ree, **a**d-**s**upported **t**elevision_) content and discovery features. You're welcome to keep those enabled, but I find they add clutter and make browsing more confusing.
+
+If you'd prefer to keep the focus solely on Hyperdrive’s content, here’s how to remove the _On Demand_ and _Discover_ tabs from the app's bottom navigation:
+
+## How to Clean Up Your Plex App
+
+1. Go into your **server settings** (this must be done via the Plex web interface — not the app)
+1. Click on **Online Media Sources**
+1. Set **Movies & Shows** to **Disabled** — this removes the _On Demand_ tab
+1. Set **Discover Source** to **Disabled** — this removes the _Discover_ tab
+
+Doing this should streamline your app and make browsing Hyperdrive feel a lot cleaner.
+
+---
+
+I hope this helps you navigate the upcoming changes. As always, if you have any questions or need help, feel free to reach out.
+
+[ps]
+**P.S.** We recently passed **20TB** of content on the server — wild!
+
+That means it’s time for me to pick up another hard drive (the last one ran $239.99). I’m going to buy it either way, so no pressure at all — but if you’ve been enjoying Hyperdrive and feel like tossing a few bucks my way to help offset the cost, it’d definitely be appreciated.
+
+This next drive should last us another **12 to 18 months**, assuming current media trends keep up.
+
+If you'd like to pitch in, you can send me Apple Cash or [Venmo me](https://venmo.com/u/Carter-Sanderson).
+[/ps]
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

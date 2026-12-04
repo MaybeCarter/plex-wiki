@@ -1,0 +1,24 @@
+---
+date: Nov 2025
+theme: outage
+subtitle: It's Not My Fault, I Swear
+preheader: Today's Cloudflare outage has knocked out access to Jellyseerr and the status page.
+closing:
+signature: — Carter
+---
+
+Hi all,
+
+Along with much of the internet, today’s Cloudflare outage has knocked out access to [Jellyseerr](https://jellyseerr.cartersanderson.com). The service is still up and running on Hyperdrive, but until Cloudflare Tunnels are fixed, it’ll remain inaccessible.
+
+If you experience any issues with Hyperdrive, I usually recommend checking the Status Page at [status.cartersanderson.com](https://status.cartersanderson.com). However, since that page _also_ relies on Cloudflare Tunnels for public access, we’re going back to old-school email communication for now.
+
+Cloudflare says they’re working on deploying a fix, so hopefully the outage doesn’t last long. As far as I can tell, streaming ability remains unaffected.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

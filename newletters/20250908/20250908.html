@@ -1,191 +1,168 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>
   <style>
-    body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
+    @media only screen and (max-width: 480px) {
+      td.stack-col { display: block !important; width: auto !important; }
+      td.stack-col-next { border-left: 0 !important; border-top: 1px solid #FBE6B3 !important; }
     }
-    .email-container {
-      /*max-width: 600px;*/
-      margin: 20px auto;
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {
+      td.stack-col-next { border-top-color: #4A3D23 !important; }
     }
-    .header {
-      background: linear-gradient(90deg, #DBA33A, #F2C14E); /* Add a gradient effect */
-      color: #282A2D;
-      padding: 20px 10px; /* Adjust padding for better spacing */
-      text-align: center;
-      border-bottom: 4px solid #F2C14E; /* Add a bold decorative line */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 28px; /* Increase font size for more emphasis */
-      font-weight: bold; /* Make the title stand out */
-      letter-spacing: 1px; /* Add slight letter spacing */
-    }
-    .header h2 {
-      font-size: 14px; /* Slightly increase subtitle size */
-      color: #ffffff; /* Keep contrast for subtitle text */
-      margin-top: 5px; /* Add space between the title and subtitle */
-    }
-    .content h3 {
-      font-size: 18px;           /* comfortable heading size */
-      color: #282A2D;            /* your dark header colour */
-      margin: 24px 0 12px;       /* space above and below */
-      font-weight: 600;          /* semi-bold to stand out */
-      border-bottom: 1px solid #DDD;  /* subtle separator */
-      padding-bottom: 4px;
-    }
-    .content {
-      padding: 20px;
-    }
-    .content h2 {
-      font-size: 20px;
-      color: #333;
-    }
-    .content p {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-    }
-    .content li {
-      font-size: 16px; /* Match the font size of <p> */
-      color: #666; /* Match the text color of <p> */
-      line-height: 1.5; /* Match the line spacing of <p> */
-      margin-bottom: 10px; /* Optional: Add spacing between list items */
-    }
-    /* Added blockquote styling */
-    blockquote {
-      margin: 20px 0;
-      padding: 10px 20px;
-      border-left: 4px solid #DBA33A;
-      background-color: #f9f9f9;
-      color: #666;
-      border-radius: 8px;
-    }
-    .inline-image {
-      display: block !important;
-      margin: 20px auto !important;
-      max-width: 100% !important;
-      height: auto !important;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    .inline-image.plain {
-      border:none !important;
-      border-radius:0 !important;
-      box-shadow:none !important;
-    }
-    sup {
-      text-decoration: none;          /* kill underline */
-      font-size: 0.5em;              /* smaller than body text */
-      vertical-align: super;
-      color: inherit;                 /* keep body colour */
-    }
-    .footer {
-      background-color: #f4f4f4;
-      text-align: center;
-      padding: 10px;
-      font-size: 14px;
-      color: #999;
-    }
-    .footnotes {
-      margin-top: 2rem;
-      padding-left: 1.25rem;
-      font-size: 0.9em;
-      line-height: 1.4;
-      border-top: 1px solid #ddd;     /* separator line like print books */
-    }
-    .footer a {
-      color: #0073e6;
-      text-decoration: none;
+  </style>
+
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .dm1 { background-color:#181614 !important; }
+      .dm2 { color:#F4F0EA !important; }
+      .dm3 { color:#D8D2C9 !important; }
+      .dm4 { color:#F2C35E !important; }
+      .dm5 { border-bottom:1px solid #2F2B27 !important; }
+      .dm6 { border-left:3px solid #F5BC3A !important; }
+      .dm7 { border-top:1px solid #2F2B27 !important; }
+      .dm8 { color:#9C948A !important; }
+      .burst-light { display: none !important; }
+      .burst-dark { display: block !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <h1>Hyperdrive Newsletter</h1>
-      <h2>Recent Updates to Your Favorite Plex Server</h2>
-    </div>
-    <div class="content">
-      <p>Hi all,</p>
+<body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
 
-      <p>First and foremost, I want to bring attention to an email Plex sent out earlier today regarding a security incident:  </p>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">Plex had a security incident, so reset your password. Plus new poster overlays and August's most-watched.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
 
-      <blockquote>
-      <p>An unauthorized third party accessed a limited subset of customer data from one of our databases. While we quickly contained the incident, information that was accessed included emails, usernames, and securely hashed passwords.</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
+    <tbody><tr>
+      <td align="center" style="padding:0;">
 
-      <p>Any account passwords that may have been accessed were securely hashed, in accordance with best practices, meaning they cannot be read by a third party.
-      <br>
-      …
-      <br>
-      <p>We kindly request that you reset your Plex account password immediately by visiting <a href="https://plex.tv/reset">https://plex.tv/reset</a>. When doing so, there's a checkbox to &quot;Sign out connected devices after password change,&quot; which we recommend you enable. This will sign you out of all your devices (including any Plex Media Server you own) for your security, and you will then need to sign back in with your new password.</p>
-      </blockquote>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;width:100%;max-width:640px;background-color:#FFFFFF;">
 
-      <p>If for some reason you didn’t receive the email from Plex, you can find a copy of it <a href="https://forums.plex.tv/t/important-notice-of-security-incident/930523">here</a>. Feel free to reach out to me if you have any further questions or concerns.</p>
+          <tr>
+            <td style="padding:36px 28px 0;">
+                <img class="burst-light" src="hyperdrive-default.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;">
+                <div class="burst-dark" style="display:none;mso-hide:all;max-height:0;overflow:hidden;"><img src="hyperdrive-default-dark.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr><td class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:#24211D;padding-top:24px;">Hyperdrive</td></tr>
+                <tr><td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:#3D3933;padding-top:14px;">Recent updates to your favorite Plex server</td></tr>
+                <tr><td class="dm4" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#94650A;padding-top:10px;">Sep 2025</td></tr>
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div class="dm5" style="font-size:0;line-height:0;border-bottom:1px solid #ECE7DF;">&nbsp;</div></td></tr>
 
-      <p>With the bad news out of the way, let’s move on to something a little more fun.</p>
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:32px 28px 8px;">
 
-      <p>You have likely noticed that Hyperdrive’s library has looked a little different over the past few weeks. I’ve started testing a system of adding overlays to movies and TV show posters to provide helpful, at-a-glance information when browsing the library:</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Hi all,</p>
 
-      <p><strong>Movies:</strong></p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">First and foremost, I want to bring attention to an email Plex sent out earlier today regarding a security incident:</p>
 
-      <img src="https://i.imgur.com/Y4EwmhL.png" alt="" class="inline-image plain">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 26px;">
+                <tbody><tr><td class="dm6" style="border-left:3px solid #F2B632;padding:2px 0 2px 20px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:20px;line-height:1.45;font-style:italic;letter-spacing:-0.2px;color:#24211D;">An unauthorized third party accessed a limited subset of customer data from one of our databases. While we quickly contained the incident, information that was accessed included emails, usernames, and securely hashed passwords. Any account passwords that may have been accessed were securely hashed, in accordance with best practices, meaning they cannot be read by a third party. … We kindly request that you reset your Plex account password immediately by visiting <a href="https://plex.tv/reset" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;text-decoration:underline;">https://plex.tv/reset</a>. When doing so, there's a checkbox to "Sign out connected devices after password change," which we recommend you enable. This will sign you out of all your devices (including any Plex Media Server you own) for your security, and you will then need to sign back in with your new password.</div>
+                </td></tr>
+              </tbody></table>
 
-      <ul>
-      <li><strong>Recently Added:</strong> The movie was added to Hyperdrive within the last seven days.</li>
-      <li><strong>Trending on Hyperdrive:</strong> Popular with other users on the server right now.</li>
-      <li><strong>Oscars Best Picture:</strong> The film won the Academy Award for Best Picture.</li>
-      <li><strong>Cannes Winner:</strong> The film won at the Cannes Film Festival.</li>
-      </ul>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">If for some reason you didn’t receive the email from Plex, you can find a copy of it <a href="https://forums.plex.tv/t/important-notice-of-security-incident/930523" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;text-decoration:underline;">here</a>. Feel free to reach out to me if you have any further questions or concerns.</p>
 
-      <p><strong>TV Shows:</strong></p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">With the bad news out of the way, let’s move on to something a little more fun.</p>
 
-      <img src="https://i.imgur.com/tNmO37O.png" alt="" class="inline-image plain">
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">You have likely noticed that Hyperdrive’s library has looked a little different over the past few weeks. I’ve started testing a system of adding overlays to movies and TV show posters to provide helpful, at-a-glance information when browsing the library:</p>
 
-      <ul>
-      <li><strong>Recently Added (not pictured):</strong> The show was added to Hyperdrive within the last seven days.</li>
-      <li><strong>New Season (not pictured):</strong> A brand-new season has just been released (or added to Hyperdrive).</li>
-      <li><strong>Status</strong>: Shows are tagged as <strong>Airing</strong>, <strong>Returning</strong>, <strong>Ended</strong>, or <strong>Canceled</strong>, so you know what’s current and what’s finished.</li>
-      </ul>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;"><strong style="font-weight:600;">Movies:</strong></p>
 
-      <p>Now, it’s possible to go overboard with these overlays and make something that’s information-dense, but visually cluttered:</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/Y4EwmhL.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
 
-      <img src="https://i.imgur.com/r9u6Sdk.png" alt="" class="inline-image plain">
+              <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Recently Added:</strong> The movie was added to Hyperdrive within the last seven days.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Trending on Hyperdrive:</strong> Popular with other users on the server right now.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Oscars Best Picture:</strong> The film won the Academy Award for Best Picture.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Cannes Winner:</strong> The film won at the Cannes Film Festival.</li>
+              </ul>
 
-      <p>I don’t think I’ve gone too far down that road, but the aesthetics of my library are important so I’d love your feedback: do the new overlays feel helpful, distracting, or somewhere in between? Let me know what you think!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;"><strong style="font-weight:600;">TV Shows:</strong></p>
 
-      <p>Lastly, here’s what y’all enjoyed most on Hyperdrive in August:</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/tNmO37O.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
 
-      <img src="https://i.imgur.com/DOKqJ8C.png" alt="" class="inline-image plain">
+              <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Recently Added (not pictured):</strong> The show was added to Hyperdrive within the last seven days.</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">New Season (not pictured):</strong> A brand-new season has just been released (or added to Hyperdrive).</li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Status</strong>: Shows are tagged as <strong style="font-weight:600;">Airing</strong>, <strong style="font-weight:600;">Returning</strong>, <strong style="font-weight:600;">Ended</strong>, or <strong style="font-weight:600;">Canceled</strong>, so you know what’s current and what’s finished.</li>
+              </ul>
 
-      <p><strong>Movies:</strong> <em>Superman</em>, <em>Jurassic World: Rebirth</em>, and <em>F1</em></p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Now, it’s possible to go overboard with these overlays and make something that’s information-dense, but visually cluttered:</p>
 
-      <img src="https://i.imgur.com/cNUPd41.png" alt="" class="inline-image plain">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/r9u6Sdk.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
 
-      <p><strong>TV Shows:</strong> <em>South Park</em>, <em>The Summer I Turned Pretty</em>, and <em>Wednesday</em></p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I don’t think I’ve gone too far down that road, but the aesthetics of my library are important so I’d love your feedback: do the new overlays feel helpful, distracting, or somewhere in between? Let me know what you think!</p>
 
-      <p>Thanks for making this community such a fun one to run.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Lastly, here’s what y’all enjoyed most on Hyperdrive in August:</p>
 
-      <p>Happy streaming!</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/DOKqJ8C.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
 
-      <p>— Carter</p>
-    </div>
-    <div class="footer">
-      <p>&copy; 2025 Hyperdrive. All rights reserved.</p>
-      <p><a href="https://app.plex.tv">Visit Hyperdrive on Plex</a>, <a href="https://jellyseerr.cartersanderson.com">request a movie or TV show</a>, or <a href="https://github.com/MaybeCarter/plex-wiki">check out the wiki!</a></p>
-    </div>
-  </div>
-</body>
-</html>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;"><strong style="font-weight:600;">Movies:</strong> <em>Superman</em>, <em>Jurassic World: Rebirth</em>, and <em>F1</em></p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/cNUPd41.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;"><strong style="font-weight:600;">TV Shows:</strong> <em>South Park</em>, <em>The Summer I Turned Pretty</em>, and <em>Wednesday</em></p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Thanks for making this community such a fun one to run.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 4px;font-size:17px;line-height:1.6;color:#3D3933;">Happy streaming!</p>
+              <p class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;margin:0 0 44px;font-size:20px;font-weight:500;color:#24211D;">— Carter</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:0 28px 34px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;border-top:1px solid #ECE7DF;">
+                <tbody><tr>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm8" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#77706A;padding-top:8px;">You're getting this because you stream from Hyperdrive. © 2025</td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>

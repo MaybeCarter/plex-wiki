@@ -1,164 +1,139 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>
   <style>
-    body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
+    @media only screen and (max-width: 480px) {
+      td.stack-col { display: block !important; width: auto !important; }
+      td.stack-col-next { border-left: 0 !important; border-top: 1px solid #FBE6B3 !important; }
     }
-    .email-container {
-      /*max-width: 600px;*/
-      margin: 20px auto;
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {
+      td.stack-col-next { border-top-color: #4A3D23 !important; }
     }
-    .header {
-      background: linear-gradient(90deg, #DBA33A, #F2C14E); /* Add a gradient effect */
-      color: #282A2D;
-      padding: 20px 10px; /* Adjust padding for better spacing */
-      text-align: center;
-      border-bottom: 4px solid #F2C14E; /* Add a bold decorative line */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 28px; /* Increase font size for more emphasis */
-      font-weight: bold; /* Make the title stand out */
-      letter-spacing: 1px; /* Add slight letter spacing */
-    }
-    .header h2 {
-      font-size: 14px; /* Slightly increase subtitle size */
-      color: #ffffff; /* Keep contrast for subtitle text */
-      margin-top: 5px; /* Add space between the title and subtitle */
-    }
-    .content h3 {
-      font-size: 18px;           /* comfortable heading size */
-      color: #282A2D;            /* your dark header colour */
-      margin: 24px 0 12px;       /* space above and below */
-      font-weight: 600;          /* semi-bold to stand out */
-      border-bottom: 1px solid #DDD;  /* subtle separator */
-      padding-bottom: 4px;
-    }
-    .content {
-      padding: 20px;
-    }
-    .content h2 {
-      font-size: 20px;
-      color: #333;
-    }
-    .content p {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-    }
-    .content li {
-      font-size: 16px; /* Match the font size of <p> */
-      color: #666; /* Match the text color of <p> */
-      line-height: 1.5; /* Match the line spacing of <p> */
-      margin-bottom: 10px; /* Optional: Add spacing between list items */
-    }
-    /* Added blockquote styling */
-    blockquote {
-      margin: 20px 0;
-      padding: 10px 20px;
-      border-left: 4px solid #DBA33A;
-      background-color: #f9f9f9;
-      color: #666;
-      border-radius: 8px;
-    }
-    .inline-image {
-      display: block !important;
-      margin: 20px auto !important;
-      max-width: 100% !important;
-      height: auto !important;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    .inline-image.plain {
-      border:none !important;
-      border-radius:0 !important;
-      box-shadow:none !important;
-    }
-    sup {
-      text-decoration: none;          /* kill underline */
-      font-size: 0.5em;              /* smaller than body text */
-      vertical-align: super;
-      color: inherit;                 /* keep body colour */
-    }
-    .footer {
-      background-color: #f4f4f4;
-      text-align: center;
-      padding: 10px;
-      font-size: 14px;
-      color: #999;
-    }
-    .footnotes {
-      margin-top: 2rem;
-      padding-left: 1.25rem;
-      font-size: 0.9em;
-      line-height: 1.4;
-      border-top: 1px solid #ddd;     /* separator line like print books */
-    }
-    .footer a {
-      color: #0073e6;
-      text-decoration: none;
+  </style>
+
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .dm1 { background-color:#181614 !important; }
+      .dm2 { color:#F4F0EA !important; }
+      .dm3 { color:#D8D2C9 !important; }
+      .dm4 { color:#F2C35E !important; }
+      .dm5 { border-bottom:1px solid #2F2B27 !important; }
+      .dm6 { border-top:1px solid #2F2B27 !important; }
+      .dm7 { color:#9C948A !important; }
+      .burst-light { display: none !important; }
+      .burst-dark { display: block !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <h1>Hyperdrive Newsletter</h1>
-      <h2>Recent Updates to Your Favorite Plex Server</h2>
-    </div>
-    <div class="content">
-      <p>Hi everyone!</p>
+<body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
 
-      <p>I have a feeling these newsletters might become fewer and farther between. Not because I don't enjoy writing them, but because Hyperdrive has reached a point where it runs reliably without much input from me. Over the past month I've been really happy with the features I've built out, and things just haven't needed the same level of tinkering.</p>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">A personal Unwatched Requests collection, Jellyseerr becoming Seerr, and October's most-watched.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
 
-      <p>I'll continue sending updates when I roll out new features or make structural changes, but most of the systems and automations have stabilized. At this point, most of my work is quiet backend upkeep rather than big, visible updates.</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
+    <tbody><tr>
+      <td align="center" style="padding:0;">
 
-      <p>That said, I do want to highlight the newest addition to the server: <strong>the Unwatched Requests collection</strong>. These have been live for a little while, but you may not have noticed them yet. When you open a library (either Movies or TV Shows) and switch to the <strong>Collections</strong> tab, you'll see a personalized collection at the front called <strong>{Name}'s Unwatched Requests</strong>.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;width:100%;max-width:640px;background-color:#FFFFFF;">
 
-      <p>The name is based on whatever you've set in Plex:</p>
-      <ul>
-        <li>If you have a <strong>Full Name</strong> saved in Plex settings, the collection will use that (e.g., <em>Carter Sanderson's Unwatched Requests</em>).</li>
-        <li>If you don't, it will fall back to your Plex username (e.g., <em>carters123's Unwatched Requests</em>).</li>
-      </ul>
+          <tr>
+            <td style="padding:36px 28px 0;">
+                <img class="burst-light" src="hyperdrive-default.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;">
+                <div class="burst-dark" style="display:none;mso-hide:all;max-height:0;overflow:hidden;"><img src="hyperdrive-default-dark.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr><td class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:#24211D;padding-top:24px;">Hyperdrive</td></tr>
+                <tr><td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:#3D3933;padding-top:14px;">Recent updates to your favorite Plex server</td></tr>
+                <tr><td class="dm4" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#94650A;padding-top:10px;">Nov 2025</td></tr>
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div class="dm5" style="font-size:0;line-height:0;border-bottom:1px solid #ECE7DF;">&nbsp;</div></td></tr>
 
-      <p>If you'd prefer the collection to display your actual name instead of your username, just go to <strong>Plex Settings → Account → Full Name</strong>, add your name, and save. The collection title won't change instantly, as these collections sync every 12 hours.</p>
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:32px 28px 8px;">
 
-      <p>As you can probably guess, the Unwatched Requests collection shows everything you've requested on Jellyseerr, minus anything you've already watched. It should make it easier to find that movie you asked for a few days ago, or to resurface a show you requested a while back and never got around to watching. I've been mulling over this idea for a while, and it was fun to see it come to life.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Hi everyone!</p>
 
-      <img src="https://i.imgur.com/0SatSMH.png" class="inline-image">
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I have a feeling these newsletters might become fewer and farther between. Not because I don't enjoy writing them, but because Hyperdrive has reached a point where it runs reliably without much input from me. Over the past month I've been really happy with the features I've built out, and things just haven't needed the same level of tinkering.</p>
 
-      <p>Speaking of Jellyseerr, the teams behind Jellyseerr and Overseerr are officially merging their projects into a new unified app called Seerr. This will bring everything under one codebase, which should mean faster development, better stability, and quicker access to new features going forward. This doesn't require any action from you! I'll handle the transition once Seerr reaches a stable release, but I wanted to give you a heads-up about some exciting changes on the horizon.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I'll continue sending updates when I roll out new features or make structural changes, but most of the systems and automations have stabilized. At this point, most of my work is quiet backend upkeep rather than big, visible updates.</p>
 
-      <p>Finally, the most popular media from October:</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">That said, I do want to highlight the newest addition to the server: <strong style="font-weight:600;">the Unwatched Requests collection</strong>. These have been live for a little while, but you may not have noticed them yet. When you open a library (either Movies or TV Shows) and switch to the <strong style="font-weight:600;">Collections</strong> tab, you'll see a personalized collection at the front called <strong style="font-weight:600;">{Name}'s Unwatched Requests</strong>.</p>
 
-      <img src="https://i.imgur.com/hewpWkq.png" class="inline-image plain">
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">The name is based on whatever you've set in Plex:</p>
 
-      <p>Movies: <em>Him</em>, <em>Vicious</em>, and <em>The Long Walk</em></p>
+              <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                <li style="margin:0 0 6px;">If you have a <strong style="font-weight:600;">Full Name</strong> saved in Plex settings, the collection will use that (e.g., <em>Carter Sanderson's Unwatched Requests</em>).</li>
+                <li style="margin:0 0 6px;">If you don't, it will fall back to your Plex username (e.g., <em>carters123's Unwatched Requests</em>).</li>
+              </ul>
 
-      <img src="https://i.imgur.com/FbW9NE9.png" class="inline-image plain">
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">If you'd prefer the collection to display your actual name instead of your username, just go to <strong style="font-weight:600;">Plex Settings → Account → Full Name</strong>, add your name, and save. The collection title won't change instantly, as these collections sync every 12 hours.</p>
 
-      <p>TV Shows: <em>South Park</em> (again), <em>Monster</em>, and <em>IT: Welcome to Derry</em></p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">As you can probably guess, the Unwatched Requests collection shows everything you've requested on Jellyseerr, minus anything you've already watched. It should make it easier to find that movie you asked for a few days ago, or to resurface a show you requested a while back and never got around to watching. I've been mulling over this idea for a while, and it was fun to see it come to life.</p>
 
-      <p>Please let me know if there's anything you'd like to see from future newsletters, or any features you'd like added to Hyperdrive. As always, thanks for the support, and happy streaming!</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/0SatSMH.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
 
-      <p>— Carter </p>
-    </div>
-    <div class="footer">
-      <p>&copy; 2025 Hyperdrive. All rights reserved.</p>
-      <p><a href="https://app.plex.tv">Visit Hyperdrive on Plex</a>, <a href="https://jellyseerr.cartersanderson.com">request a movie or TV show</a>, or <a href="https://github.com/MaybeCarter/plex-wiki">check out the wiki!</a></p>
-    </div>
-  </div>
-</body>
-</html>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Speaking of Jellyseerr, the teams behind Jellyseerr and Overseerr are officially merging their projects into a new unified app called Seerr. This will bring everything under one codebase, which should mean faster development, better stability, and quicker access to new features going forward. This doesn't require any action from you! I'll handle the transition once Seerr reaches a stable release, but I wanted to give you a heads-up about some exciting changes on the horizon.</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Finally, the most popular media from October:</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/hewpWkq.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Movies: <em>Him</em>, <em>Vicious</em>, and <em>The Long Walk</em></p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="https://i.imgur.com/FbW9NE9.png" alt="image" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">TV Shows: <em>South Park</em> (again), <em>Monster</em>, and <em>IT: Welcome to Derry</em></p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Please let me know if there's anything you'd like to see from future newsletters, or any features you'd like added to Hyperdrive. As always, thanks for the support!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 4px;font-size:17px;line-height:1.6;color:#3D3933;">Happy streaming!</p>
+              <p class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;margin:0 0 44px;font-size:20px;font-weight:500;color:#24211D;">— Carter</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:0 28px 34px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm6" style="border-collapse:collapse;border-top:1px solid #ECE7DF;">
+                <tbody><tr>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm7" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#77706A;padding-top:8px;">You're getting this because you stream from Hyperdrive. © 2025</td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>

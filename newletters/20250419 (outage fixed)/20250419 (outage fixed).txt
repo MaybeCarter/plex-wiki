@@ -1,0 +1,27 @@
+---
+date: Apr 2025
+theme: resolved
+subtitle: Until Next Week! (Kidding. Hopefully.)
+preheader: The fiber line is patched up again, and Hyperdrive is back in action.
+closing: Happy streaming!
+signature: — Carter
+---
+
+If you're experiencing a bit of déjà vu, you're not alone. For the second time _this week_, the fiber optic line has been patched up, and Hyperdrive is officially back in action.
+
+> It's working! It's working!
+> — Anakin Skywalker, _The Phantom Menace_
+
+Plex and Overseerr are online once more. Hopefully, we've met our quota of cable-severing incidents for the foreseeable future.
+
+Thanks for hanging in there (again). If you're still experiencing any issues, please let me know.
+
+Here's hoping I won't need to send another email like this anytime soon.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

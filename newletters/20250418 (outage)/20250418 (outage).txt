@@ -1,0 +1,26 @@
+---
+date: Apr 2025
+theme: outage
+subtitle: Just when you thought it was safe to stream again...
+preheader: Our fiber line was cut again, less than a week after the last time.
+closing: I'll keep you posted. Thanks for bearing with me (again).
+signature: — Carter
+---
+
+Y'all are not going to believe this.
+
+[img] https://i.imgur.com/5UFzFiG.jpg | | Cut Fiber Line
+
+If you're thinking, "_didn't this just happen?_" you're absolutely right. Our fiber optic cable was cut once again last night, less than seven days after last time.
+
+The drill is the same as last week: no Hyperdrive, no Overseerr. On the bright side, I was able to schedule a technician to come out tomorrow, instead of having to wait for Monday.
+
+If this becomes a weekly tradition, I'll consider switching careers to Professional Fiber Cable Security Guard. Clearly, somebody has to do it.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

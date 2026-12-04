@@ -1,0 +1,69 @@
+---
+date: Jul 2025
+subtitle: Recent updates to your favorite Plex server
+preheader: A year of Hyperdrive in charts: watch time, rush hour, transcoding by device, and requests.
+closing: Happy streaming!
+signature: — Carter
+---
+
+Hello all!
+
+Things have been mostly[^1] smooth sailing since my last email!
+
+---
+
+By itself, that would be a pretty boring update. However, I recently realized that it’s been a little over a year since I started expanding Hyperdrive to users outside my home. As is my wont, I did some data analysis as a little treat to myself. That’s how everybody celebrates, right?
+
+Plex and ~~Overseerr~~ Jellyseerr both keep data in a SQLite database, so I ran some queries[^2] and pulled out some statistics about the past year-ish that we can all enjoy together.
+
+## Total Play-Time vs. User Count
+
+[img] https://i.imgur.com/BDeD3jH.png | | A line and area chart showing cumulative streaming time in days (yellow line) and total number of users (blue area) from December 2023 to July 2025. The number of users grows in steps from 1 to 33, while total streaming time rises steadily and accelerates, reaching over 150 days by July 2025. The chart demonstrates both user growth and increasing engagement over time.
+
+Since launch we’ve streamed the equivalent of **≈150 days of media**, and the curve is not only increasing, it’s accelerating. Even during stretches when I added no new users, the slope kept steepening, which means the existing crowd is watching more per household. Every new person who joins quickly boosts the curve. We added roughly one “watch-day” every eight days last spring; now it’s one every 1.7 days.
+
+## Heatmap of Playback (Time of Day × Day of Week)
+
+[img] https://i.imgur.com/0GqKQkZ.png | | A color-coded table (heat map) showing Plex play counts by hour and day of the week, with the highest activity in green and the lowest in red. Peak streaming occurs between 8:00 PM and 11:00 PM, especially on Sundays and Fridays, while very early morning hours (3:00 AM to 7:00 AM) have the least activity. Total play counts for each day are highest on Saturday and Sunday.
+
+A heatmap of 5,496 play events shows that Hyperdrive’s rush hour is **8:00 PM to 11:00 PM**. Not surprising, but fun to visualize. Weekdays **3:00 AM to 7:00 AM** remain almost unused, which is good to know if I need a maintenance window.
+
+## TV vs Movie Share (by Duration)
+
+[img] https://i.imgur.com/Rn0sPJ9.png | | A pie chart showing the breakdown of Plex viewing by content type, with TV shows making up 60% of total viewing and movies making up 39%. TV viewing is represented by a large yellow section, while movies are shown in blue.
+
+Measured by minutes, **60%** of all viewing time goes to episodic TV and **39%** goes to movies. The remaining **1%** belongs to a small library of high-quality music that I keep for myself.
+
+## Transcode Decision by Device
+
+Before the chart, a brief explanation: **Transcoding** is Hyperdrive’s real-time process of converting a video or audio stream into a format that the client (Apple TV, Roku, iOS, etc.) can play when it can’t handle the original file directly. At the time of playback, one of three **transcode decisions** can be made:
+
+* **Direct Play** means that the file is already in a format your device understands (video codec, audio codec, resolution). Hyperdrive just sends the bits as-is. Fastest, zero hardware effort, best quality.
+* **Direct Stream** means that the client can handle video track but something small (usually container or subtitle track) isn’t. Hyperdrive remuxes on-the-fly — swaps the wrapper or burns-in the subtitles — while leaving the video untouched. Light hardware use; quality unchanged.
+* **Transcode** means that the client can’t handle the original video or audio codec (or the bitrate or resolution is too high). Hyperdrive converts the stream into a compatible format in real time: shrinks resolution, re-encodes audio, etc. Highest hardware load; slight quality drop but ensures playback on any screen.
+
+[img] https://i.imgur.com/bE6zoLS.png | | A stacked bar chart comparing streaming methods by device, with each bar showing the proportion of Direct Play (green), Direct Stream (yellow), and Transcode (red) sessions. Apple TV, iOS, Xbox, macOS, and Windows mostly use Direct Play, while Roku, Safari, Chrome, and some smart TVs show high rates of Transcode sessions.
+
+**Apple TV and iOS** make up 75% of all streams (by play count), which is good news, because they only transcode 8% of the time. **Roku**, on the other hand, **transcodes 83% of its sessions**. Lastly, HTML5 players have stricter codec requirements, so **web browsers end up transcoding 88% of their sessions**. The numbers don’t lie: if you’re gonna stream from Hyperdrive, you’ll have the best experience doing so from an app, not a browser.
+
+## Cumulative Jellyseerr Requests
+
+[img] https://i.imgur.com/WtAmNZp.png | | A line chart showing the cumulative number of Jellyseerr requests from March 2024 to late June 2025, with the total rising steadily from zero to over 1,100 requests. The curve features several noticeable jumps, indicating days with large batches of requests, and shows an overall accelerating growth trend.
+
+We’re averaging **4.8 requests per day right now**, compared to just **1.2 a year ago**. Every month this year has set a new record number of requests: from 47 in January to 137 in June. **We hit 1,000 Jellyseerr requests** on June 18th. Before charting the data, I naively assumed that cumulative request growth was linear, and we’d hit 2,000 after another year or so. This is not the case. Based on current trends, we’re actually due to hit 2,000 requests as soon as December 19th of this year.
+
+[img] https://i.imgur.com/bdkadU7.jpeg | | A handwritten page showing the step-by-step calculation for predicting when the cumulative number of requests will reach 2,000, using a rate formula r(t) = 4.8 + 0.0069t. It includes the integration setup, resulting quadratic equation, application of the quadratic formula, and the final answer: t = 183.8 days. The solution is presented clearly in mathematical notation, illustrating each step from the original rate function to the computed number of days.
+
+Thanks to everyone for providing me with a hobby, and a _special_ thank you to anyone who has reported any issues with content. If the data above proves anything, it’s that I can’t QA every piece of media that comes in.
+
+[^1]: The only pain point over the last month is that Xfinity continues to insist on turning off Universal Plug and Play every so often, which is absolutely infuriating to me (when I choose a setting, it should _never_ change back without my direct input). If you’ve experienced a connection failure over the last month, that’s likely the culprit. However, I think I’ve finally figured out how to toggle UPnP even when I’m away from home, so downtime should be minimal going forward.
+
+[^2]: I ran a lot more than "some" queries, but I wanted to keep it short enough for one newsletter, while leaving some potential ideas for next month. I’ve got some user-level stats I can share, but only if folks are okay with seeing their names and viewing habits in the newsletter (nothing too personal, I swear). If you’re good with that (or not!), let me know so I can start putting together the next newsletter.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2025
+[/footer]

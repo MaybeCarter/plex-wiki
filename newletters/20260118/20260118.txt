@@ -6,7 +6,7 @@ closing: Happy streaming!
 signature: — Carter
 ---
 
-Hi everyone,
+Hi all,
 
 Hope you're settling into 2026 nicely! I have a few updates to share, one of which involves asking for a little help.
 
@@ -50,16 +50,16 @@ The new default limits will be:
 
 For the vast majority of you, this won't change anything. Looking back at 2025, about 70% of users never came close to these numbers. The goal isn't to restrict anyone, just to keep the library's growth sustainable.
 
-If you _do_ hit the limit, you can still submit requests — they'll just need manual approval until you're back under it.
+If you hit the limit, you'll need to wait until your rolling window resets before submitting more. If there's something you really want in the meantime, just reach out and I can submit it on your behalf. (I can also see exactly when your window resets, if you're ever curious.)
 
-For a little context: movies on Hyperdrive average around 6&nbsp;GB, while a season of TV averages nearly 15&nbsp;GB. And the library is big:
+For a little context: movies on Hyperdrive average around 6&nbsp;GB each, while a season of TV averages nearly 15&nbsp;GB. And the library is big:
 
 [data]
 2,285 | movies
 20,108 | TV episodes
 [/data]
 
-I've also turned off everyone's ability to auto-request media via Plex Watchlist. Now you can add things to your Watchlist without it counting against your Jellyseerr limit. If you'd like me to turn auto-requesting back on for you individually, just let me know.
+I've also turned off everyone's ability to auto-request media via Plex Watchlist. That means you can freely add content to your Watchlist without worrying about it counting against your Jellyseerr limit. If you'd like me to turn auto-requesting back on for you individually, just let me know.
 
 These limits are data-driven, but I'd love feedback. If they feel too restrictive, please reach out!
 

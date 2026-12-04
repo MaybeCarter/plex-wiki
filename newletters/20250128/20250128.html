@@ -1,121 +1,125 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
+    @media only screen and (max-width: 480px) {
+      td.stack-col { display: block !important; width: auto !important; }
+      td.stack-col-next { border-left: 0 !important; border-top: 1px solid #FBE6B3 !important; }
     }
-    .email-container {
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {
+      td.stack-col-next { border-top-color: #4A3D23 !important; }
     }
-    .header {
-      background: linear-gradient(90deg, #DBA33A, #F2C14E); /* Add a gradient effect */
-      color: #282A2D;
-      padding: 20px 10px; /* Adjust padding for better spacing */
-      text-align: center;
-      border-bottom: 4px solid #F2C14E; /* Add a bold decorative line */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
-    }
+  </style>
 
-    .header h1 {
-      margin: 0;
-      font-size: 28px; /* Increase font size for more emphasis */
-      font-weight: bold; /* Make the title stand out */
-      letter-spacing: 1px; /* Add slight letter spacing */
-    }
-
-    .header h2 {
-      font-size: 14px; /* Slightly increase subtitle size */
-      color: #ffffff; /* Keep contrast for subtitle text */
-      margin-top: 5px; /* Add space between the title and subtitle */
-    }
-    .content {
-      padding: 20px;
-    }
-    .content h2 {
-      font-size: 20px;
-      color: #333;
-    }
-    .content p {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-    }
-    .content li {
-      font-size: 16px; /* Match the font size of <p> */
-      color: #666; /* Match the text color of <p> */
-      line-height: 1.5; /* Match the line spacing of <p> */
-      margin-bottom: 10px; /* Optional: Add spacing between list items */
-    }
-    .footer {
-      background-color: #f4f4f4;
-      text-align: center;
-      padding: 10px;
-      font-size: 14px;
-      color: #999;
-    }
-    .footer a {
-      color: #0073e6;
-      text-decoration: none;
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .dm1 { background-color:#181614 !important; }
+      .dm2 { color:#F4F0EA !important; }
+      .dm3 { color:#D8D2C9 !important; }
+      .dm4 { color:#F2C35E !important; }
+      .dm5 { border-bottom:1px solid #2F2B27 !important; }
+      .dm6 { border-top:1px solid #2F2B27 !important; }
+      .dm7 { color:#9C948A !important; }
+      .burst-light { display: none !important; }
+      .burst-dark { display: block !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <h1>Hyperdrive Newsletter</h1>
-      <h2>Recent Updates to Your Favorite Plex Server</h2>
-    </div>
-    <div class="content">
-      <p>Hi all!</p>
-      <p>I've been hard at work over the past several weeks improving virtually every aspect of my Plex server to provide a better, faster, and more enjoyable streaming experience. I'm thrilled to share some of the highlights with you! Here's what's new:</p>
-      <ol>
-        <li><b>Hardware Upgrades</b></li>
-            <ul>
-                <li><b>New server:</b> Hyperdrive has been successfully migrated from a 2014 Intel i5 Mac mini to a brand-new <b>M4 Mac mini</b>. You can expect even smoother playback and much faster transcoding.</li>
-                <li><b>Expandable storage:</b> I've added a <b>four-bay HDD enclosure</b>, capable of housing up to 96TB of data (for the curious, there's currently about 18TB of data). This expandable solution ensures there’s plenty of room for all the movies and shows you love — and then some!</li>
-                <li><b>Network improvements:</b> Optimized connections enable <i>siginificantly</i> faster downloads and seamless streaming.</li>
-            </ul>
-            <br>
-        <li><b>Content Additions & Improvements</b></li>
-            <ul>
-                <li><b>Higher-Quality Releases:</b> I have spent considerable time creating and fine-tuning <b>Custom Formats</b> to prioritize the highest-quality releases available. This ensures that:</li>
-                    <ul>
-                        <li>Movies and shows are sourced from the best release groups.</li>
-                        <li>Preferences for resolution, audio quality, and other factors are automatically applied.</li>
-                        <li>You get a consistently excellent viewing experience.</li>
-                    </ul>
-                    <p>All movies and TV shows have been upgraded to the highest quality releases available (within my prexisiting parameters), and both exising and new media will continue to be upgraded as higher quality media becomes available. While it may seem like a small change, this is actually the upgrade that I'm most excited about and will likely be the biggest improvement you see in the available content.</p>
-                <li><b>New Movies & Shows:</b> There are now over 1,300 movies and nearly 8,000 episodes of TV available, including:
-                    <ul>
-                        <li>Nearly every Oscar-nominated film from 2024, and every Oscar winner from 2019 and later.</li>
-                        <li>All of IMDb's Top 250 movies.</li>
-                        <li>Most items on IMDb's Popular lists, such as <i>Moana 2</i>, <i>Severance</i>, <i>Nosferatu</i>, <i>Star Wars: Skeleton Crew</i>, and many, many others.</li>
-                    </ul>
-                </li>
-            </ul>
-            <br>
-        <li><b>Ongoing Efforts</b></li>
-            <p>I'm always working behind the scenes to make the experience as polished, intuitive, and enjoyable as possible. This includes choosing <b>custom posters</b> for every movie, TV show, and season, providing <b>subtitles</b> for as much content as possible, and creating <b>automated collections and playlists</b> to make browsing my ever-growing library a little less intimidating.</p>
-      </ol>
-      <p>With these upgrades, Hyperdrive should be faster and more stable, but if you run into any issues, check <a href="https://github.com/MaybeCarter/plex-wiki/">the wiki</a> or reach out to me directly. I’m always happy to hear your feedback and suggestions.
-      <p>Thank you for being a part of this community and for making the server such a joy to maintain. Enjoy exploring the new and improved library, and happy streaming!</p>
-      <p>— Carter</p>
-    </div>
-    <div class="footer">
-      <p>&copy; 2025 Hyperdrive. All rights reserved.</p>
-      <p><a href="https://app.plex.tv">Visit Hyperdrive on Plex</a> or <a href="https://overseerr.cartersanderson.com">request a movie or TV show</a></p>
-    </div>
-  </div>
-</body>
-</html>
+<body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">A new server, more storage, higher-quality releases, and a lot more to watch.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
+    <tbody><tr>
+      <td align="center" style="padding:0;">
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;width:100%;max-width:640px;background-color:#FFFFFF;">
+
+          <tr>
+            <td style="padding:36px 28px 0;">
+                <img class="burst-light" src="hyperdrive-default.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;">
+                <div class="burst-dark" style="display:none;mso-hide:all;max-height:0;overflow:hidden;"><img src="hyperdrive-default-dark.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr><td class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:#24211D;padding-top:24px;">Hyperdrive</td></tr>
+                <tr><td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:#3D3933;padding-top:14px;">Recent updates to your favorite Plex server</td></tr>
+                <tr><td class="dm4" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#94650A;padding-top:10px;">Jan 2025</td></tr>
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div class="dm5" style="font-size:0;line-height:0;border-bottom:1px solid #ECE7DF;">&nbsp;</div></td></tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:32px 28px 8px;">
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Hi all!</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I've been hard at work over the past several weeks improving virtually every aspect of my Plex server to provide a better, faster, and more enjoyable streaming experience. I'm thrilled to share some of the highlights with you! Here's what's new:</p>
+
+              <ol class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Hardware Upgrades</strong>
+                  <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                    <li style="margin:0 0 6px;"><strong style="font-weight:600;">New server:</strong> Hyperdrive has been successfully migrated from a 2014 Intel i5 Mac mini to a brand-new <strong style="font-weight:600;">M4 Mac mini</strong>. You can expect even smoother playback and much faster transcoding.</li>
+                    <li style="margin:0 0 6px;"><strong style="font-weight:600;">Expandable storage:</strong> I've added a <strong style="font-weight:600;">four-bay HDD enclosure</strong>, capable of housing up to 96&nbsp;TB of data (for the curious, there's currently about 18&nbsp;TB of data). This expandable solution ensures there's plenty of room for all the movies and shows you love — and then some!</li>
+                    <li style="margin:0 0 6px;"><strong style="font-weight:600;">Network improvements:</strong> Optimized connections enable <em>significantly</em> faster downloads and seamless streaming.</li>
+                  </ul></li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Content Additions & Improvements</strong>
+                  <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                    <li style="margin:0 0 6px;"><strong style="font-weight:600;">Higher-Quality Releases:</strong> I have spent considerable time creating and fine-tuning <strong style="font-weight:600;">Custom Formats</strong> to prioritize the highest-quality releases available. This ensures that:
+                  <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                    <li style="margin:0 0 6px;">Movies and shows are sourced from the best release groups.</li>
+                    <li style="margin:0 0 6px;">Preferences for resolution, audio quality, and other factors are automatically applied.</li>
+                    <li style="margin:0 0 6px;">You get a consistently excellent viewing experience.</li>
+                  </ul><p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:10px 0 0;font-size:17px;line-height:1.6;color:#3D3933;">All movies and TV shows have been upgraded to the highest quality releases available (within my preexisting parameters), and both existing and new media will continue to be upgraded as higher quality media becomes available. While it may seem like a small change, this is actually the upgrade that I'm most excited about and will likely be the biggest improvement you see in the available content.</p></li>
+                    <li style="margin:0 0 6px;"><strong style="font-weight:600;">New Movies & Shows:</strong> There are now over 1,300 movies and nearly 8,000 episodes of TV available, including:
+                  <ul class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.6;color:#3D3933;">
+                    <li style="margin:0 0 6px;">Nearly every Oscar-nominated film from 2024, and every Oscar winner from 2019 and later.</li>
+                    <li style="margin:0 0 6px;">All of IMDb's Top 250 movies.</li>
+                    <li style="margin:0 0 6px;">Most items on IMDb's Popular lists, such as <em>Moana 2</em>, <em>Severance</em>, <em>Nosferatu</em>, <em>Star Wars: Skeleton Crew</em>, and many, many others.</li>
+                  </ul></li>
+                  </ul></li>
+                <li style="margin:0 0 6px;"><strong style="font-weight:600;">Ongoing Efforts</strong><p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:10px 0 0;font-size:17px;line-height:1.6;color:#3D3933;">I'm always working behind the scenes to make the experience as polished, intuitive, and enjoyable as possible. This includes choosing <strong style="font-weight:600;">custom posters</strong> for every movie, TV show, and season, providing <strong style="font-weight:600;">subtitles</strong> for as much content as possible, and creating <strong style="font-weight:600;">automated collections and playlists</strong> to make browsing my ever-growing library a little less intimidating.</p></li>
+              </ol>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">With these upgrades, Hyperdrive should be faster and more stable, but if you run into any issues, check <a href="https://github.com/MaybeCarter/plex-wiki/" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;text-decoration:underline;">the wiki</a> or reach out to me directly. I’m always happy to hear your feedback and suggestions.</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Thank you for being a part of this community and for making the server such a joy to maintain. Enjoy exploring the new and improved library!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 4px;font-size:17px;line-height:1.6;color:#3D3933;">Happy streaming!</p>
+              <p class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;margin:0 0 44px;font-size:20px;font-weight:500;color:#24211D;">— Carter</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:0 28px 34px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm6" style="border-collapse:collapse;border-top:1px solid #ECE7DF;">
+                <tbody><tr>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm7" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#77706A;padding-top:8px;">You're getting this because you stream from Hyperdrive. © 2025</td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>

@@ -1,158 +1,240 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Hyperdrive</title>
   <style>
-    body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
+    @media only screen and (max-width: 480px) {
+      td.stack-col { display: block !important; width: auto !important; }
+      td.stack-col-next { border-left: 0 !important; border-top: 1px solid #FBE6B3 !important; }
     }
-    .email-container {
-      margin: 20px auto;
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
+    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {
+      td.stack-col-next { border-top-color: #4A3D23 !important; }
     }
-    .header {
-      background: linear-gradient(90deg, #DBA33A, #F2C14E);
-      color: #282A2D;
-      padding: 20px 10px;
-      text-align: center;
-      border-bottom: 4px solid #F2C14E;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 28px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-    .header h2 {
-      font-size: 14px;
-      color: #ffffff;
-      margin-top: 5px;
-    }
-    .content h3 {
-      font-size: 18px;
-      color: #282A2D;
-      margin: 24px 0 12px;
-      font-weight: 600;
-      border-bottom: 1px solid #DDD;
-      padding-bottom: 4px;
-    }
-    .content {
-      padding: 20px;
-    }
-    .content h2 {
-      font-size: 20px;
-      color: #333;
-    }
-    .content p {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-    }
-    .content li {
-      font-size: 16px;
-      color: #666;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-    blockquote {
-      margin: 20px 0;
-      padding: 10px 20px;
-      border-left: 4px solid #DBA33A;
-      background-color: #f9f9f9;
-      color: #666;
-      border-radius: 8px;
-    }
-    .inline-image {
-      display: block !important;
-      margin: 20px auto !important;
-      max-width: 100% !important;
-      height: auto !important;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    .inline-image.plain {
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-    }
-    .footer {
-      background-color: #f4f4f4;
-      text-align: center;
-      padding: 10px;
-      font-size: 14px;
-      color: #999;
-    }
-    .footer a {
-      color: #0073e6;
-      text-decoration: none;
+  </style>
+
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .dm1 { background-color:#181614 !important; }
+      .dm2 { color:#F4F0EA !important; }
+      .dm3 { color:#D8D2C9 !important; }
+      .dm4 { color:#F2C35E !important; }
+      .dm5 { border-bottom:1px solid #2F2B27 !important; }
+      .dm6 { border-top:1px solid #2F2B27 !important; }
+      .dm7 { background-color:#2A2316 !important; }
+      .dm8 { color:#FF8F82 !important; }
+      .dm9 { color:#9C948A !important; }
+      .dm10 { border:1px solid #3A3530 !important; }
+      .dm11 { border-bottom:1px solid #3A3530 !important;background-color:#2A2316 !important; }
+      .dm12 { border-bottom:1px solid #3A3530 !important; }
+      .dm13 { background-color:#24211E !important; }
+      .dm14 { border-left:1px solid #4A3D23 !important; }
+      .burst-light { display: none !important; }
+      .burst-dark { display: block !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <h1>Hyperdrive Newsletter</h1>
-      <h2>Recent Updates to Your Favorite Plex Server</h2>
-    </div>
-    <div class="content">
-      <p>Hi everyone,</p>
+<body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
 
-      <p>Hope you're settling into 2026 nicely! I have a few updates to share, one of which involves asking for a little help.</p>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">Storage update, hard-drive prices, and new request limits — a quick housekeeping note.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
 
-      <h3>Storage Update</h3>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
+    <tbody><tr>
+      <td align="center" style="padding:0;">
 
-      <p>The second 20TB hard drive I bought last April is now down to its last terabyte of free space. Given how quickly the library has been growing (a little more than 2TB each month), it's time to buy a third.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;width:100%;max-width:640px;background-color:#FFFFFF;">
 
-      <p>Unfortunately, the timing isn't ideal. If you've been following tech news, you may have seen that <a href="https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim">hard drive prices have jumped 46% on average since September</a>. AI data centers are gobbling up storage capacity, and the same 20TB drive I bought in April for $209 is now going for $339.</p>
+          <tr>
+            <td style="padding:36px 28px 0;">
+                <img class="burst-light" src="hyperdrive-default.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;">
+                <div class="burst-dark" style="display:none;mso-hide:all;max-height:0;overflow:hidden;"><img src="hyperdrive-default-dark.png" width="584" alt="" style="display:block;width:100%;max-width:584px;height:auto;border:0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr><td class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:#24211D;padding-top:24px;">Hyperdrive</td></tr>
+                <tr><td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:#3D3933;padding-top:14px;">Recent updates to your favorite Plex server</td></tr>
+                <tr><td class="dm4" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#94650A;padding-top:10px;">Jan 2026</td></tr>
+              </tbody></table>
+            </td>
+          </tr>
+          <tr><td style="padding:0 28px;"><div class="dm5" style="font-size:0;line-height:0;border-bottom:1px solid #ECE7DF;">&nbsp;</div></td></tr>
 
-      <p>If you've gotten value out of Hyperdrive and want to help offset the cost, here are a few ways to chip in:</p>
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:32px 28px 8px;">
 
-      <ul>
-        <li><strong>Apple Cash (preferred):</strong> you probably already have my number!</li>
-        <li><strong>Venmo:</strong> <a href="https://venmo.com/u/Carter-Sanderson">@Carter-Sanderson</a></li>
-        <li><strong>BuyMeACoffee:</strong> <a href="https://coff.ee/hyperrdrive">coff.ee/hyperrdrive</a> (That link is accurate. "/hyperdrive" was already taken!)</li>
-      </ul>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Hi all,</p>
 
-      <p>If even half of you tossed in $20-25, the new drive would be covered. If that's not in the cards for you, that's totally fine! I just want to be transparent: once the drive fills up, I won't be able to add new content until there's somewhere to put it.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Hope you're settling into 2026 nicely! I have a few updates to share, one of which involves asking for a little help.</p>
 
-      <blockquote>
-        <p>As a reminder, supporting Hyperdrive does not grant any additional benefits or access to content; that would violate Plex's Terms of Service. It's just a thank-you!</p>
-      </blockquote>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #ECE7DF;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#24211D;">Storage Update</h2>
+                  </td>
+                </tr>
+              </tbody></table>
 
-      <p>To those of you already supporting Hyperdrive monthly, thank you. It genuinely helps.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">The second 20&nbsp;TB hard drive I bought last April is now down to its last terabyte of free space. Given how quickly the library has been growing (a little more than 2&nbsp;TB each month), it's time to buy a third.</p>
 
-      <h3>Introducing Request Limits</h3>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">Unfortunately, the timing isn't ideal. If you've been following tech news, you may have seen that <a href="https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;text-decoration:underline;">hard drive prices have jumped 46% on average since September</a>. AI data centers are gobbling up storage capacity, and the same 20&nbsp;TB drive I bought in April for $209 is now going for $339.</p>
 
-      <p>On a related note, I'm rolling out request limits in Jellyseerr starting this month. Not because I want to be stingy, but because our storage growth has been outpacing my ability to keep up with it.</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#FCF5E3;border-radius:18px;">
+                <tbody><tr>
+                  <td style="padding:22px 24px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                      <tbody><tr>
+                        <td class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#24211D;">Same 20&nbsp;TB drive</td>
+                        <td align="right" class="dm8" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#B42318;">▲&nbsp;+46% since Sept</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding-top:18px;">
+                          <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                            <tbody><tr>
+                              <td valign="bottom" style="padding-right:4px;">
+                                <div class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;color:#77706A;padding-bottom:4px;">April</div>
+                                <div class="dm9" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:24px;font-weight:500;color:#77706A;text-decoration:line-through;line-height:1;">$209</div>
+                              </td>
+                              <td valign="bottom" style="padding:0 16px 2px;"><span class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:20px;color:#77706A;">→</span></td>
+                              <td valign="bottom">
+                                <div class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;color:#77706A;padding-bottom:4px;">Today</div>
+                                <div class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:34px;font-weight:700;color:#24211D;line-height:1;">$339</div>
+                              </td>
+                            </tr>
+                          </tbody></table>
+                        </td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>
+              </tbody></table>
 
-      <p>The new default limits will be:</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">If you've gotten value out of Hyperdrive and want to help offset the cost, here are a few ways to chip in:</p>
 
-      <ul>
-        <li><strong>10 movies</strong> per 30-day rolling window</li>
-        <li><strong>5 TV seasons</strong> per 30-day rolling window</li>
-      </ul>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm10" style="border-collapse:collapse;margin:6px 0 26px;border:1px solid #E2DBD0;border-radius:16px;overflow:hidden;">
+                <tbody><tr>
+                  <td class="dm11" style="border-bottom:1px solid #E2DBD0;background-color:#FCF5E3;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                      <tbody><tr>
+                        <td width="120" valign="top" class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 0 16px 20px;font-size:15px;font-weight:600;color:#24211D;">Apple&nbsp;Cash</td>
+                        <td valign="top" class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 20px 16px 0;color:#3D3933;font-size:15px;line-height:1.5;"><strong class="dm4" style="color:#94650A;font-weight:600;">Preferred</strong> — you probably already have my number!</td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm12" style="border-bottom:1px solid #E2DBD0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                      <tbody><tr>
+                        <td width="120" valign="top" class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 0 16px 20px;font-size:15px;font-weight:600;color:#24211D;">Venmo</td>
+                        <td valign="top" class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 20px 16px 0;color:#3D3933;font-size:15px;line-height:1.5;"><a href="https://venmo.com/u/Carter-Sanderson" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:600;text-decoration:none;">@Carter-Sanderson</a></td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                      <tbody><tr>
+                        <td width="120" valign="top" class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 0 16px 20px;font-size:15px;font-weight:600;color:#24211D;">Coffee</td>
+                        <td valign="top" class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 20px 16px 0;color:#3D3933;font-size:15px;line-height:1.5;"><a href="https://coff.ee/hyperrdrive" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:600;text-decoration:none;">coff.ee/hyperrdrive</a> <span style="color:#8A8F96;font-size:13px;">&nbsp;(yes, that's right — "/hyperdrive" was taken!)</span></td>
+                      </tr>
+                    </tbody></table>
+                  </td>
+                </tr>
+              </tbody></table>
 
-      <p>For the vast majority of you, this won't change anything. Looking back at 2025, about 70% of users never came close to these numbers. The goal isn't to restrict anyone, just to keep the library's growth sustainable. If you <em>do</em> hit the limit, you can still submit requests, they'll just need manual approval until you're back under it. To provide a little bit of context: movies on Hyperdrive average around 6GB, while a season of TV averages nearly 15GB. And with 2,285 movies and 20,108 episodes of TV, storage adds up fast. I've also turned off everyone's ability to auto-request media via Plex Watchlist. Now you can add things to your Watchlist without it counting against your Jellyseerr limit. If you'd like me to turn auto-requesting back on for you individually, just let me know. These limits are data-driven, but I'd love feedback. If they feel too restrictive, please reach out!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">If even half of you tossed in $20–25, the new drive would be covered. If that's not in the cards for you, that's totally fine! I just want to be transparent: once the drive fills up, I won't be able to add new content until there's somewhere to put it.</p>
 
-      <p>I appreciate you all bearing with me through the occasional housekeeping newsletter. If you've made it this far, thank you. It means a lot that you take the time to read these.</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm13" style="border-collapse:collapse;margin:6px 0 22px;background-color:#F6F4F0;border-radius:12px;">
+                <tbody><tr><td class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:16px 20px;font-size:15px;line-height:1.55;color:#77706A;">As a reminder, supporting Hyperdrive does not grant any additional benefits or access to content; that would violate Plex's Terms of Service. It's just a thank-you!</td></tr>
+              </tbody></table>
 
-      <p>Happy streaming!</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">To those of you already supporting Hyperdrive monthly, thank you. It genuinely helps.</p>
 
-      <p>— Carter</p>
-    </div>
-    <div class="footer">
-      <p>&copy; 2026 Hyperdrive. All rights reserved.</p>
-      <p><a href="https://app.plex.tv">Visit Hyperdrive on Plex</a>, <a href="https://jellyseerr.cartersanderson.com">request a movie or TV show</a>, or <a href="https://github.com/MaybeCarter/plex-wiki">check out the wiki!</a></p>
-    </div>
-  </div>
-</body>
-</html>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #ECE7DF;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#24211D;">Introducing Request Limits</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">On a related note, I'm rolling out request limits in Jellyseerr starting this month. Not because I want to be stingy, but because our storage growth has been outpacing my ability to keep up with it.</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">The new default limits will be:</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#FCF5E3;border-radius:18px;">
+                <tbody><tr>
+                  <td width="50%" valign="top" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:44px;font-weight:700;color:#24211D;line-height:1;">10</div>
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#24211D;padding-top:10px;">movies</div>
+                    <div class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#77706A;padding-top:2px;">per 30-day rolling window</div>
+                  </td>
+                  <td width="50%" valign="top" class="dm14" style="padding:22px 24px;border-left:1px solid #FBE6B3;">
+                    <div class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:44px;font-weight:700;color:#24211D;line-height:1;">5</div>
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#24211D;padding-top:10px;">TV seasons</div>
+                    <div class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#77706A;padding-top:2px;">per 30-day rolling window</div>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">For the vast majority of you, this won't change anything. Looking back at 2025, about 70% of users never came close to these numbers. The goal isn't to restrict anyone, just to keep the library's growth sustainable.</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">If you hit the limit, you'll need to wait until your rolling window resets before submitting more. If there's something you really want in the meantime, just reach out and I can submit it on your behalf. (I can also see exactly when your window resets, if you're ever curious.)</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">For a little context: movies on Hyperdrive average around 6&nbsp;GB each, while a season of TV averages nearly 15&nbsp;GB. And the library is big:</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#FCF5E3;border-radius:18px;">
+                <tbody><tr>
+                  <td width="50%" valign="top" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:32px;font-weight:700;color:#24211D;line-height:1.15;">2,285</div>
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:19px;font-weight:600;color:#24211D;padding-top:6px;">movies</div>
+                  </td>
+                  <td width="50%" valign="top" class="dm14" style="padding:22px 24px;border-left:1px solid #FBE6B3;">
+                    <div class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;font-size:32px;font-weight:700;color:#24211D;line-height:1.15;">20,108</div>
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:19px;font-weight:600;color:#24211D;padding-top:6px;">TV episodes</div>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I've also turned off everyone's ability to auto-request media via Plex Watchlist. That means you can freely add content to your Watchlist without worrying about it counting against your Jellyseerr limit. If you'd like me to turn auto-requesting back on for you individually, just let me know.</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">These limits are data-driven, but I'd love feedback. If they feel too restrictive, please reach out!</p>
+
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3D3933;">I appreciate you all bearing with me through the occasional housekeeping newsletter. If you've made it this far, thank you — it means a lot that you take the time to read these.</p>
+              <p class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 4px;font-size:17px;line-height:1.6;color:#3D3933;">Happy streaming!</p>
+              <p class="dm2" style="font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;margin:0 0 44px;font-size:20px;font-weight:500;color:#24211D;">— Carter</p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;padding:0 28px 34px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm6" style="border-collapse:collapse;border-top:1px solid #ECE7DF;">
+                <tbody><tr>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm4" style="color:#94650A;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="dm9" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#77706A;padding-top:8px;">You're getting this because you stream from Hyperdrive, my Plex server. © 2026</td>
+                </tr>
+              </tbody></table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </tbody></table>
+
+</body></html>

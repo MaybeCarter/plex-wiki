@@ -1,0 +1,71 @@
+---
+date: Jan 2026
+subtitle: 2025: A Year in Review
+preheader: Hyperdrive's 2025 in numbers, plus awards for the year's most impressive (and concerning) viewing habits.
+closing: Happy 2026!
+signature: — Carter
+---
+
+Happy New Year, everyone!
+
+Before we dive headfirst into 2026, I wanted to take a moment to look back at what we accomplished together on Hyperdrive in 2025. I ran some queries and put together some stats from the last year, and the results are kind of staggering.
+
+## The Big Picture
+
+[stats]
+6,211 | hours streamed | in 2025
+[/stats]
+
+That's **259 days** of continuous playback, over 70% of the entire year spent streaming. If one person had been responsible for all of it, they'd have had just 106 days left for sleeping, eating, and everything else.
+
+[data]
+8,944 | plays
+5,279 | unique titles
+30 | active users
+1,573 | requests fulfilled
+[/data]
+
+Of those 1,573 requests, 844 were movies and 729 were TV seasons. 26 of you submitted at least one request last year. Thank you for keeping the library fresh and interesting!
+
+## The Awards
+
+I wanted to call out some individual achievements from 2025. Some of these are impressive. Some of these are… concerning. All of them are real.
+
+* **🏃 Marathon Runner: Charles Murphy.** 1,145.6 hours watched, or **47 straight days** of content. Runners-up Gage Passick (949 hours) and Alex Brinson (678 hours) weren't even close.
+* **📺 The Binger: Alex Brinson.** Watched **43 episodes in a single day** on November 29th. That date will come up again shortly.
+* **🔮 The Trendsetter: Jason Sutton.** **13.5%** of everything Jason watched went on to become popular with at least three other users. Reach out to him if you need a recommendation!
+* **🎸 The Hipster: Alix Theofiledes.** **83.3%** of her watches were things nobody else on the server touched. Marching to the beat of her own drum.
+* **🏛️ The Archaeologist: Nik Geoly.** Spent **75%** of his viewing time on content from 2005 or earlier. Keeping the classics alive.
+* **💔 The Commitment-Phobe: Anna Sanderson.** Started 24 shows and abandoned **83.3%** of them within 3 episodes. To be fair, some shows deserve it.
+
+## What We Watched
+
+The most popular movies on Hyperdrive in 2025 (by unique viewers) were **Sinners** (8 viewers), followed by **Jurassic World: Rebirth**, **Superman**, **Weapons**, and **Black Phone 2**, all tied at 7 viewers each. A solid mix of horror, action, and superheroes.
+
+For TV, **South Park** took the crown with 8 unique viewers, consistent with its newsletter dominance throughout the year. **The Office (US)** came in second with 6 viewers but a whopping 544 episode plays, which tells you everything you need to know about comfort rewatches. Rounding out the top five: **Modern Family**, **Yellowstone**, and **Andor**.
+
+As for genres, we're a comedy-loving bunch: **Comedy** led at 15.6%, followed by **Drama** (13.8%), **Thriller** (6.5%), **Romance** (5.9%), and **Fantasy** (5.6%).
+
+## The Busiest Day
+
+Remember how Alex binged 43 episodes on November 29th? Turns out, he wasn't alone. **November 29th, 2025** was the single busiest day in Hyperdrive history:
+
+* **90 plays**
+* **9 simultaneous users**
+* **47 hours** of content streamed in a single day
+
+Post-Thanksgiving recovery mode was in full effect.
+
+## Thank You
+
+Running Hyperdrive continues to be one of my favorite hobbies, and that's entirely because of this community. Thanks for watching, requesting, reporting issues, and occasionally letting me nerd out about SQL queries in these newsletters.
+
+Here's to another year of questionable viewing decisions.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2026
+[/footer]
