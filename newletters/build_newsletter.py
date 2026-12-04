@@ -35,11 +35,22 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║    preheader:  ...               (inbox preview text; hidden in the body)  ║
 ║    theme:      outage            (optional: outage = red, resolved =       ║
 ║                                   green; leave it out for the usual amber) ║
-║    closing:    Happy streaming!  (second-to-last line; optional)           ║
+║    closing:    Happy streaming!  (second-to-last line; empty leaves it out)║
 ║    signature:  — Carter          (sign-off line; optional)                 ║
 ║                                                                            ║
 ║  SECTION HEADER:                                                           ║
 ║    ## Storage Update                                                       ║
+║                                                                            ║
+║  NESTED LISTS — indent a list line 2+ spaces (or a tab) under an item:     ║
+║    1. **Hardware**                                                         ║
+║       * New server                                                         ║
+║       More about it.   ← an indented plain line continues the item; after   ║
+║                          a blank line, it's a paragraph inside the item    ║
+║                                                                            ║
+║  P.S. — after the sign-off, wherever it's written in the source:           ║
+║    [ps]                                                                    ║
+║    **P.S.** We passed 20&nbsp;TB!   ← paragraphs, lists, links all work    ║
+║    [/ps]                                                                   ║
 ║                                                                            ║
 ║  SECTION BREAK — the line above a section, without a new heading:          ║
 ║    ---                                                                     ║
@@ -72,6 +83,7 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║    [/data]               ← number | label | optional change-line (green)   ║
 ║                                                                            ║
 ║    [img] images/screenshot.png | Optional caption beneath it               ║
+║    [img] chart.png | | What the chart shows, for screen readers            ║
 ║                          ← one line; the caption part is optional. Path is ║
 ║                            relative to the .html file (so ../images/x.png  ║
 ║                            points at plex-wiki/images), OR a full https URL.║
@@ -251,6 +263,12 @@ STYLES = {
     'signoff': "margin:0 0 44px;font-size:20px;font-weight:500;color:{ink};",
     'link':    "color:{deep};text-decoration:underline;",
     'list':    "margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:{text};",
+    # A list inside a list item, and a paragraph after it in the same item.
+    'list-nested': "margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.6;color:{text};",
+    'list-more': "margin:10px 0 0;font-size:17px;line-height:1.6;color:{text};",
+    # The [ps] after the sign-off; its last paragraph's margin plus this
+    # matches the space under a sign-off with no P.S.
+    'ps':      "padding-bottom:26px;",
     # a link on its own line
     'button':      "margin:4px 0 26px;",
     'button-cell': "border-radius:999px;background-color:{deep};",
@@ -669,7 +687,9 @@ def render_img(arg):
     parts = [p.strip() for p in arg.split('|')]
     src = parts[0]
     caption = parts[1] if len(parts) > 1 and parts[1] else ''
-    alt = caption or 'image'
+    # An optional third column describes the image for screen readers, for
+    # pictures like charts whose caption doesn't say what's in them.
+    alt = parts[2] if len(parts) > 2 and parts[2] else caption or 'image'
     caption_div = (f'\n                    <div style="{S("px","caption")}">{inline(caption)}</div>'
                    if caption else '')
     return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('figure'))}">
@@ -679,13 +699,25 @@ def render_img(arg):
               </tbody></table>'''
 
 
-def render_list(items, ordered=False):
+def render_list(items, ordered=False, nested=False):
+    """items are strings, or {'text', 'children', 'ordered', 'more'} for an item
+    with a list inside it (children, numbered if ordered) and more paragraphs
+    after that list."""
     tag = 'ol' if ordered else 'ul'
-    lis = '\n'.join(
-        f'                <li style="margin:0 0 6px;">{inline(it)}</li>' for it in items)
-    return f'''              <{tag} style="{S('px','list')}">
-{lis}
-              </{tag}>'''
+    pad = '    ' if nested else ''
+    lis = []
+    for it in items:
+        if isinstance(it, str):
+            it = {'text': it, 'children': [], 'ordered': False, 'more': []}
+        inner = inline(it['text'])
+        if it['children']:
+            inner += '\n' + render_list(it['children'], it['ordered'], nested=True)
+        inner += ''.join(f'<p style="{S("px","list-more")}">{inline(more)}</p>' for more in it['more'])
+        lis.append(f'{pad}                <li style="margin:0 0 6px;">{inner}</li>')
+    style = S('px', 'list-nested' if nested else 'list')
+    return f'''{pad}              <{tag} style="{style}">
+{chr(10).join(lis)}
+{pad}              </{tag}>'''
 
 
 def render_button(label, url):
@@ -815,6 +847,9 @@ MORE_EXAMPLES = {
     'button': ('Button', 'capsule', '[Read more](https://)', 'Read more'),
     # Nothing to fill in; the cursor goes to the line after it.
     'break': ('Section Break', 'minus', '---', ''),
+    # Collected from wherever it's written and put after the sign-off.
+    'ps': ('P.S.', 'text.append', '[ps]\n**P.S.** Something to add after the sign-off.\n[/ps]',
+           'Something to add after the sign-off.'),
 }
 
 
@@ -843,8 +878,12 @@ def parse_body(body, first_line=1, warnings=None):
     lines = body.splitlines()
     i = 0
     para = []
+    # The list being built: its top-level items, and the open items with the
+    # indent each started at, outermost first, for nesting by indentation.
     lst = []
     lst_ordered = False
+    lst_open = []
+    after_blank = False
     quote = []
     para_line = lst_line = quote_line = first_line
 
@@ -864,6 +903,13 @@ def parse_body(body, first_line=1, warnings=None):
         if lst:
             fragments.append((lst_line, render_list(list(lst), lst_ordered)))
             lst.clear()
+            lst_open.clear()
+
+    def indent_of(line):
+        return len(line.expandtabs(4)) - len(line.expandtabs(4).lstrip())
+
+    def next_text_line(start):
+        return next((line for line in lines[start:] if line.strip()), '')
 
     def flush_quote():
         if quote:
@@ -917,12 +963,38 @@ def parse_body(body, first_line=1, warnings=None):
         elif item or step:
             flush_para()
             flush_quote()
-            if lst and lst_ordered != bool(step):
-                flush_lst()
-            if not lst:
-                lst_line = first_line + i
-                lst_ordered = bool(step)
-            lst.append((item or step).group(1).strip())
+            indent = indent_of(lines[i])
+            # An item belongs to the last open item it's indented further than.
+            while lst_open and lst_open[-1][0] >= indent:
+                lst_open.pop()
+            new = {'text': (item or step).group(1).strip(), 'children': [], 'ordered': False, 'more': []}
+            if lst_open:
+                parent = lst_open[-1][1]
+                if not parent['children']:
+                    parent['ordered'] = bool(step)
+                parent['children'].append(new)
+            else:
+                if lst and lst_ordered != bool(step):
+                    flush_lst()
+                if not lst:
+                    lst_line = first_line + i
+                    lst_ordered = bool(step)
+                lst.append(new)
+            lst_open.append((indent, new))
+            after_blank = False
+            i += 1
+        elif lst_open and stripped and indent_of(lines[i]) > lst_open[0][0] and not (quoted or block or closing):
+            # An indented line under a list item continues that item: joined
+            # onto it, or after a blank line, a paragraph of its own.
+            indent = indent_of(lines[i])
+            owner = next(entry for entry in reversed(lst_open) if entry[0] < indent)[1]
+            if after_blank or (owner['children'] and not owner['more']):
+                owner['more'].append(stripped)
+            elif owner['more']:
+                owner['more'][-1] += ' ' + stripped
+            else:
+                owner['text'] += ' ' + stripped
+            after_blank = False
             i += 1
         elif quoted:
             flush_para()
@@ -932,7 +1004,13 @@ def parse_body(body, first_line=1, warnings=None):
             quote.append(quoted.group(1).strip())
             i += 1
         elif stripped == '':
-            flush_all()
+            # A blank line ends a list, unless what follows is indented under it.
+            if lst_open and indent_of(next_text_line(i)) > lst_open[0][0]:
+                flush_para()
+                flush_quote()
+                after_blank = True
+            else:
+                flush_all()
             i += 1
         else:
             # Lines that look like a block but aren't one show up as plain text.
@@ -1051,7 +1129,33 @@ def collect_footer(body, first_line, warnings):
     return '\n'.join(lines), footer
 
 
-def build_tail(meta, footer=None, preview=False):
+def collect_ps(body, first_line, warnings):
+    """Takes a [ps] block out of the body (leaving blank lines, so line numbers
+    stay put), wherever it's written, since it always goes after the sign-off.
+    Returns the body and (the source line its contents start on, its contents),
+    or None if there isn't one."""
+    lines = body.splitlines()
+    starts = [n for n, line in enumerate(lines) if line.strip() == '[ps]']
+    if not starts:
+        return body, None
+    if len(starts) > 1 and warnings is not None:
+        for start in starts[:-1]:
+            warnings.append({'line': first_line + start, 'message': 'There\'s more than one [ps], so only the last one '
+                                                                    'is used. Put everything in one.'})
+    ps = None
+    for start in starts:
+        end = next((n for n in range(start + 1, len(lines)) if lines[n].strip() == '[/ps]'), None)
+        if end is None and warnings is not None:
+            warnings.append({'line': first_line + start, 'message': '[ps] is never closed, so everything after it is '
+                                                                    'in the P.S. Add [/ps] where the P.S. should end.'})
+        stop = len(lines) if end is None else end + 1
+        ps = (first_line + start + 1, '\n'.join(lines[start + 1:stop if end is None else end]))
+        for n in range(start, stop):
+            lines[n] = ''
+    return '\n'.join(lines), ps
+
+
+def build_tail(meta, footer=None, preview=False, ps_html=''):
     closing = inline(meta.get('closing', 'Happy streaming!'))
     signature = inline(meta.get('signature', '— Carter'))
     links = footer['links'] if footer else FOOTER_LINKS
@@ -1070,9 +1174,17 @@ def build_tail(meta, footer=None, preview=False):
     note_row = f'''<tr>
                   <td style="{S('px','footer-copy')}{'' if links else 'padding-top:22px;'}">{note}</td>
                 </tr>''' if note else ''
-    return f'''
-              <p style="{S('px','closing')}">{closing}</p>
-              <p style="{S('dp','signoff')}">{signature}</p>
+    # An empty `closing:` leaves the line out, for emails that end on the body.
+    closing_p = f'''
+              <p style="{S('px','closing')}">{closing}</p>''' if closing else ''
+    # A P.S. goes under the sign-off, with the sign-off's space below it instead.
+    signoff_style = S('dp', 'signoff') + ('margin-bottom:28px;' if ps_html else '')
+    ps_block = f'''
+              <div style="{S('ps')}">
+{ps_html}
+              </div>''' if ps_html else ''
+    return f'''{closing_p}
+              <p style="{signoff_style}">{signature}</p>{ps_block}
 
             </td>
           </tr>
@@ -1165,8 +1277,10 @@ def render(src, preview=False, warnings=None, folder=None, local_headers=False):
     first_line = src[:len(src) - len(body)].count('\n') + 1
     body, footnotes = collect_footnotes(body, first_line, warnings)
     body, footer = collect_footer(body, first_line, warnings)
+    body, ps = collect_ps(body, first_line, warnings)
     FOOTNOTE_NUMBERS.clear()
     fragments = parse_body(body, first_line, warnings)
+    ps_fragments = parse_body(ps[1], ps[0], warnings) if ps else []
     if FOOTNOTE_NUMBERS:
         missing = [name for name in FOOTNOTE_NUMBERS if name not in footnotes]
         if missing and warnings is not None:
@@ -1182,9 +1296,12 @@ def render(src, preview=False, warnings=None, folder=None, local_headers=False):
     if preview:
         # Marks each fragment with the source line it came from, so the preview
         # app can scroll to whatever is being edited. Never in the real email.
-        fragments = [(line, re.sub(r'^(\s*<\w+)', rf'\1 data-line="{line}"', html_, count=1))
-                     for line, html_ in fragments]
-    return add_dark_mode(build_head(meta) + '\n\n'.join(html_ for _, html_ in fragments) + build_tail(meta, footer, preview))
+        mark = lambda pieces: [(line, re.sub(r'^(\s*<\w+)', rf'\1 data-line="{line}"', html_, count=1))
+                               for line, html_ in pieces]
+        fragments, ps_fragments = mark(fragments), mark(ps_fragments)
+    ps_html = '\n\n'.join(html_ for _, html_ in ps_fragments)
+    return add_dark_mode(build_head(meta) + '\n\n'.join(html_ for _, html_ in fragments)
+                         + build_tail(meta, footer, preview, ps_html))
 
 
 def build(src, folder=None):

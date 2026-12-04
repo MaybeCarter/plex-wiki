@@ -29,8 +29,8 @@ enum Highlighter {
         (regex(#"~~[^~\n]+~~"#), [.strikethroughStyle: NSUnderlineStyle.single.rawValue]),
         // > quote lines
         (regex(#"^>.*$"#), [.foregroundColor: NSColor.secondaryLabelColor]),
-        // list markers: * - 1.
-        (regex(#"^(\*|-|\d+[.)])(?=\s)"#), [.font: boldFont, .foregroundColor: NSColor.systemPurple]),
+        // list markers: * - 1. (indented ones too, for lists inside lists)
+        (regex(#"(?<=^[ \t]{0,16})(\*|-|\d+[.)])(?=\s)"#), [.font: boldFont, .foregroundColor: NSColor.systemPurple]),
         // [^1] footnote references and [^1]: definitions
         (regex(#"\[\^[^\]\s]+\]:?"#), [.foregroundColor: NSColor.systemPurple]),
         // the (url) half of [text](url)

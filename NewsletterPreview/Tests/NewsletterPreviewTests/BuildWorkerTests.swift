@@ -83,6 +83,17 @@ struct BuildWorkerTests {
         #expect(syntax.blocks.contains { $0.name == "status" })
         #expect(syntax.blocks.contains { $0.name == "footer" && $0.example.contains("Open Plex | https://app.plex.tv") })
         #expect(syntax.templates?.map(\.theme) == ["default", "outage", "resolved"])
+        #expect(syntax.blocks.contains { $0.name == "ps" })
+
+        // Indented items go in a list inside the item above; [ps] goes after the sign-off.
+        let extras = try await worker.build("Hi\n\n1. One\n   * Inside\n1. Two\n\n[ps]\nP.S. Later\n[/ps]\n\nLast\n")
+        let html = extras.html
+        #expect(extras.warnings.isEmpty)
+        #expect(html.contains("One\n") && html.range(of: #"One\s*<ul[^>]*>\s*<li[^>]*>Inside</li>"#, options: .regularExpression) != nil)
+        let signoff = try #require(html.range(of: "— Carter"))
+        let ps = try #require(html.range(of: "P.S. Later"))
+        let last = try #require(html.range(of: "Last"))
+        #expect(last.lowerBound < signoff.lowerBound && signoff.lowerBound < ps.lowerBound)
 
         let output = try await worker.build("---\ndate: Jun 2026\n---\n\nHi all!\n\n[note]\nUnclosed\n")
         #expect(output.html.contains(#"data-line="5""#))
