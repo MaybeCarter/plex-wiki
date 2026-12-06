@@ -31,12 +31,12 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║                                                                            ║
 ║  FRONT MATTER — the block between the --- lines at the very top:           ║
 ║    date:       Jan 2026          (the dateline under the subtitle)         ║
-║    subtitle:   ...               (the line under Hyperdrive)               ║
+║    subtitle:   ...               (the title under the header)              ║
 ║    preheader:  ...               (inbox preview text; hidden in the body)  ║
 ║    theme:      outage            (optional: outage = red, resolved =       ║
-║                                   green; leave it out for the usual amber) ║
+║                                   green; leave it out for the usual blue)  ║
 ║    closing:    Happy streaming!  (second-to-last line; empty leaves it out)║
-║    signature:  — Carter          (sign-off line; optional)                 ║
+║    signature:  Carter          (sign-off line; optional)                   ║
 ║                                                                            ║
 ║  SECTION HEADER:                                                           ║
 ║    ## Storage Update                                                       ║
@@ -128,10 +128,10 @@ import sys
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# THE LOOK. Quiet system type and lots of white, with Hyperdrive's amber kept
-# for the brand moments: the lightspeed burst in the header, links, and the
-# panels that hold numbers. Futura (the wordmark face since the first issue)
-# is reserved for the wordmark, big numerals, and the signature.
+# THE LOOK. Quiet system type and lots of white under one bold header: the
+# jump to lightspeed in deep navy with the wordmark across it (an image, see
+# headers/). Blue is for things you can tap; cards are one flat color. SF Pro
+# throughout; the wide SF Expanded cut is only in the header's wordmark.
 #
 # STYLES is the component library — every declaration that used to live in a
 # <style> block. The compiler welds these onto elements as inline style="..."
@@ -139,58 +139,59 @@ from pathlib import Path
 # tokens are filled from the active theme in PALETTES.
 # ---------------------------------------------------------------------------
 FONT_BODY = "font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;"
-FONT_DISP = "font-family:'Futura', 'Futura PT', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;"
+FONT_DISP = "font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;"
 
 # Neutrals are shared by every theme; only the accent family changes.
 NEUTRALS = {
     'page':      '#FFFFFF',   # background
-    'ink':       '#24211D',   # headlines, numbers
-    'text':      '#3D3933',   # body copy
-    'muted':     '#77706A',   # captions, secondary lines
-    'hairline':  '#ECE7DF',   # rules
-    'outline':   '#E2DBD0',   # [pay] outline, a step darker so it reads on white
-    'aside':     '#F6F4F0',   # [note] background
-    'up':        '#1B7A45',   # "+396 since January" change-lines
+    'ink':       '#0E1B3D',   # headlines, numbers: navy rather than black
+    'text':      '#3A4560',   # body copy
+    'muted':     '#5F6986',   # dateline, captions, secondary lines
+    'hairline':  '#E3E7F0',   # rules
+    'outline':   '#E3E7F0',   # [pay] outline
+    'aside':     '#EEF2FB',   # [note] background
+    'up':        '#1B7A45',   # "up" in [status]
     'warn':      '#B42318',   # price-increase badge, "down" in [status]
     'caution':   '#A35F00',   # "slow" in [status]
 }
 
 PALETTES = {
-    # accent = bright accent; deep = text-safe accent (links, dateline) and
-    # the header burst; mid = the burst in dark mode, where deep is too bright;
-    # light = panel dividers; tint = panel backgrounds
-    'default':  {'accent': '#F2B632', 'deep': '#94650A', 'mid': '#F7D27A', 'light': '#FBE6B3', 'tint': '#FCF5E3'},
-    'outage':   {'accent': '#E5483B', 'deep': '#B42318', 'mid': '#F1958C', 'light': '#F8C9C4', 'tint': '#FDEEEC'},
-    'resolved': {'accent': '#2EA864', 'deep': '#1B7A45', 'mid': '#8ED3AC', 'light': '#C4E9D4', 'tint': '#EAF6EF'},
+    # accent = button fill and other filled shapes (white text sits on it);
+    # deep = text-safe accent for links; mid = unused since the header became
+    # one image; light = the storage bar's track; tint = panel backgrounds.
+    # Outage and resolved keep their red and green; the header is the same.
+    'default':  {'accent': '#1F5FE0', 'deep': '#1A56D6', 'mid': '#4C86FF', 'light': '#D6E2FA', 'tint': '#EEF2FB'},
+    'outage':   {'accent': '#D92D20', 'deep': '#B42318', 'mid': '#F1958C', 'light': '#F8C9C4', 'tint': '#FDEEEC'},
+    'resolved': {'accent': '#1F8A4C', 'deep': '#1B7A45', 'mid': '#8ED3AC', 'light': '#C4E9D4', 'tint': '#EAF6EF'},
 }
 
-# The same tokens for dark mode: warm charcoal instead of white, and brighter
-# accents so links and change-lines still read. Mail apps that support dark
-# mode (Apple Mail) use these instead of inverting the light design. A color
-# shared by two light tokens (warn is the outage deep red; up is the resolved
-# deep green) needs the same dark color for both.
+# The same tokens for dark mode: true black instead of white, and brighter
+# links so they still read. Mail apps that support dark mode (Apple Mail) use
+# these instead of inverting the light design. A color shared by two light
+# tokens (warn is the outage deep red; up is the resolved deep green; aside is
+# the default tint) needs the same dark color for both.
 NEUTRALS_DARK = {
-    'page':      '#181614',
-    'ink':       '#F4F0EA',
-    'text':      '#D8D2C9',
-    'muted':     '#9C948A',
-    'hairline':  '#2F2B27',
-    'outline':   '#3A3530',
-    'aside':     '#24211E',
+    'page':      '#000000',
+    'ink':       '#F5F7FF',
+    'text':      '#C3CADB',
+    'muted':     '#8A93AB',
+    'hairline':  '#1E2638',
+    'outline':   '#1E2638',
+    'aside':     '#0F1729',
     'up':        '#72D49E',
     'warn':      '#FF8F82',
     'caution':   '#F2B24E',
 }
 
 PALETTES_DARK = {
-    'default':  {'accent': '#F5BC3A', 'deep': '#F2C35E', 'mid': '#A9822F', 'light': '#4A3D23', 'tint': '#2A2316'},
-    'outage':   {'accent': '#F0574A', 'deep': '#FF8F82', 'mid': '#9E443D', 'light': '#4C2925', 'tint': '#2C1B19'},
-    'resolved': {'accent': '#38B870', 'deep': '#72D49E', 'mid': '#2E7A50', 'light': '#21432F', 'tint': '#16271D'},
+    'default':  {'accent': '#2560EE', 'deep': '#6E9BFF', 'mid': '#4C86FF', 'light': '#1E2A48', 'tint': '#0F1729'},
+    'outage':   {'accent': '#D92D20', 'deep': '#FF8F82', 'mid': '#9E443D', 'light': '#4C2925', 'tint': '#2C1B19'},
+    'resolved': {'accent': '#1F8A4C', 'deep': '#72D49E', 'mid': '#2E7A50', 'light': '#21432F', 'tint': '#16271D'},
 }
 
 # Friendlier names people might type in the front matter.
 THEME_ALIASES = {
-    'yellow': 'default', 'amber': 'default',
+    'blue': 'default', 'yellow': 'default', 'amber': 'default',
     'red': 'outage', 'down': 'outage',
     'green': 'resolved', 'fixed': 'resolved', 'outage fixed': 'resolved', 'back': 'resolved',
 }
@@ -250,17 +251,18 @@ STYLES = {
     'wrap-cell': "padding:0;",
     'card':      "width:100%;max-width:640px;background-color:{page};",
     # header
-    'burst': "padding:36px 28px 0;",
-    'header':    "padding:0 28px 30px;",
-    'wordmark':  "font-size:48px;line-height:1;font-weight:700;letter-spacing:-0.5px;color:{ink};padding-top:24px;",
-    'subtitle':  "font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-0.2px;color:{text};padding-top:14px;",
-    'dateline':  "font-size:15px;font-weight:600;color:{deep};padding-top:10px;",
+    'burst': "padding:24px 28px 0;",
+    'burst-img': "display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:22px;",
+    'header':    "padding:28px 28px 30px;",
+    # The wordmark is in the header image, so the subtitle is the issue's title.
+    'subtitle':  "font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-0.4px;color:{ink};",
+    'dateline':  "font-size:15px;line-height:1.4;color:{muted};padding-top:8px;",
     'header-rule': "font-size:0;line-height:0;border-bottom:1px solid {hairline};",
     # body + paragraphs
     'body':    "padding:32px 28px 8px;",
     'para':    "margin:0 0 18px;font-size:17px;line-height:1.6;color:{text};",
-    'closing': "margin:28px 0 4px;font-size:17px;line-height:1.6;color:{text};",
-    'signoff': "margin:0 0 44px;font-size:20px;font-weight:500;color:{ink};",
+    'closing': "margin:28px 0 2px;font-size:17px;line-height:1.6;color:{text};",
+    'signoff': "margin:0 0 44px;font-size:17px;line-height:1.6;font-weight:600;color:{ink};",
     'link':    "color:{deep};text-decoration:underline;",
     'list':    "margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:{text};",
     # A list inside a list item, and a paragraph after it in the same item.
@@ -271,8 +273,9 @@ STYLES = {
     'ps':      "padding-bottom:26px;",
     # a link on its own line
     'button':      "margin:4px 0 26px;",
-    'button-cell': "border-radius:999px;background-color:{deep};",
-    'button-link': "display:inline-block;padding:12px 24px;font-size:16px;font-weight:600;line-height:1.2;color:{page};text-decoration:none;border-radius:999px;",
+    'button-cell': "border-radius:999px;background-color:{accent};",
+    # White written as #fff, not a token, so dark mode keeps it white on the blue.
+    'button-link': "display:inline-block;padding:12px 22px;font-size:17px;font-weight:600;line-height:1.2;color:#fff;text-decoration:none;border-radius:999px;",
     # > quote, with an optional — attribution
     'quote':      "margin:8px 0 26px;",
     'quote-bar':  "border-left:3px solid {accent};padding:2px 0 2px 20px;",
@@ -291,16 +294,17 @@ STYLES = {
     # panels that hold numbers ([price], [stats], [data])
     'panel':        "margin:6px 0 26px;background-color:{tint};border-radius:18px;",
     'panel-pad':    "padding:22px 24px;",
-    'panel-divide': "border-left:1px solid {light};",
+    # One flat color, no rules between the columns.
+    'panel-divide': "",
     # price callout
     'price-label': "font-size:15px;font-weight:600;color:{ink};",
     'price-badge': "font-size:14px;font-weight:600;color:{warn};",
     'price-when':  "font-size:13px;color:{muted};padding-bottom:4px;",
     'price-old':   "font-size:24px;font-weight:500;color:{muted};text-decoration:line-through;line-height:1;",
     'price-arrow': "font-size:20px;color:{muted};",
-    'price-new':   "font-size:34px;font-weight:700;color:{ink};line-height:1;",
+    'price-new':   "font-size:34px;font-weight:600;color:{ink};line-height:1;",
     # storage bar: how full the server is
-    'storage-used':  "font-size:34px;font-weight:700;color:{ink};line-height:1;",
+    'storage-used':  "font-size:34px;font-weight:600;color:{ink};line-height:1;",
     'storage-of':    "font-size:20px;font-weight:500;color:{muted};line-height:1;",
     'storage-label': "font-size:15px;font-weight:600;color:{ink};white-space:nowrap;",
     'storage-note':  "font-size:14px;line-height:1.35;color:{muted};padding-left:16px;",
@@ -324,13 +328,14 @@ STYLES = {
     'note':      "margin:6px 0 22px;background-color:{aside};border-radius:12px;",
     'note-text': "padding:16px 20px;font-size:15px;line-height:1.55;color:{muted};",
     # stat columns
-    'stat-num':       "font-size:44px;font-weight:700;color:{ink};line-height:1;",
+    'stat-num':       "font-size:44px;font-weight:600;letter-spacing:-0.8px;color:{ink};line-height:1;",
     'stat-label':     "font-size:15px;font-weight:600;color:{ink};padding-top:10px;",
     'stat-sub':       "font-size:13px;line-height:1.4;color:{muted};padding-top:2px;",
     # data strip
-    'data-num':   "font-size:32px;font-weight:700;color:{ink};line-height:1.15;",
-    'data-label': "font-size:19px;font-weight:600;color:{ink};padding-top:6px;",
-    'data-delta': "font-size:14px;font-weight:600;color:{up};padding-top:8px;",
+    'data-num':   "font-size:34px;font-weight:600;letter-spacing:-0.6px;color:{ink};line-height:1.1;",
+    'data-label': "font-size:15px;line-height:1.4;color:{text};padding-top:6px;",
+    # The change line ("up 56% from 2025") is plain gray, not a green badge.
+    'data-delta': "font-size:15px;line-height:1.4;color:{muted};",
     # image (block figure + optional caption)
     'figure':  "margin:6px 0 26px;",
     'img':     "display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;",
@@ -397,12 +402,14 @@ def nbsp(text):
 # ---------------------------------------------------------------------------
 # Component renderers. Each returns finished, fully-inlined HTML.
 # ---------------------------------------------------------------------------
-def header_name(theme, dark=False):
-    return f'hyperdrive-{theme}{"-dark" if dark else ""}.png'
+def header_name(theme=None, dark=False):
+    """The header image. One image serves every theme in light and dark mode
+    (its field is dark either way); headers/render_header.sh draws it."""
+    return 'hyperdrive-header.png'
 
 
 def header_image(theme, dark=False, folder=None):
-    """Where make_header.py saves a theme's burst, relative to `folder` (this
+    """Where the header image is, relative to `folder` (this
     script's folder when None), so each newsletter in its own folder still finds it.
     The finished email links a copy next to it instead (see copy_headers): Safari
     only lets a local file read its own folder, and sending the email then needs
@@ -414,23 +421,17 @@ def header_image(theme, dark=False, folder=None):
 
 
 def copy_headers(folder):
-    """Saves the current theme's two header images in `folder`, for the finished email."""
-    for dark in (False, True):
-        source, target = HEADERS / header_name(THEME_NAME, dark), Path(folder) / header_name(THEME_NAME, dark)
-        if source.exists() and (not target.exists() or target.read_bytes() != source.read_bytes()):
-            shutil.copy2(source, target)
+    """Saves the header image in `folder`, for the finished email."""
+    source, target = HEADERS / header_name(), Path(folder) / header_name()
+    if source.exists() and (not target.exists() or target.read_bytes() != source.read_bytes()):
+        shutil.copy2(source, target)
 
 
 def render_burst():
-    """The jump to lightspeed across the top: an image make_header.py draws,
-    since no mail app can draw it in HTML. The dark version is hidden until
-    the dark-mode styles swap the two; mail apps without them keep the light
-    one, which is transparent and reads on most backgrounds."""
-    image = "display:block;width:100%;max-width:584px;height:auto;border:0;"
-    hidden = "display:none;mso-hide:all;max-height:0;overflow:hidden;"
-    return (f'<img class="burst-light" src="{header_image(THEME_NAME, folder=FOLDER)}" width="584" alt="" style="{image}">\n'
-            f'                <div class="burst-dark" style="{hidden}">'
-            f'<img src="{header_image(THEME_NAME, dark=True, folder=FOLDER)}" width="584" alt="" style="{image}"></div>')
+    """The jump to lightspeed across the top, with the wordmark: an image, since
+    no mail app can draw it in HTML. The same image works in light and dark mode;
+    its corners are rounded here so the page color shows through either way."""
+    return f'<img src="{header_image(THEME_NAME, folder=FOLDER)}" width="584" alt="Hyperdrive" style="{S('burst-img')}">'
 
 
 def render_section(title):
@@ -628,23 +629,20 @@ def render_note(args, lines):
 
 
 # Three or more big numbers side by side don't fit a phone, so on narrow screens
-# those panels stack their columns, with the rule between them moving to the
-# top. This is the one rule that can't be inline: it needs a media query. Mail
-# apps that ignore <style> (desktop Outlook) are wide anyway and keep the columns.
+# those panels stack their columns. This is the one rule that can't be inline:
+# it needs a media query. Mail apps that ignore <style> (desktop Outlook) are
+# wide anyway and keep the columns.
 PHONE_STYLES = """
   <style>
     @media only screen and (max-width: 480px) {{
       td.stack-col {{ display: block !important; width: auto !important; }}
-      td.stack-col-next {{ border-left: 0 !important; border-top: 1px solid {light} !important; }}
-    }}
-    @media only screen and (max-width: 480px) and (prefers-color-scheme: dark) {{
-      td.stack-col-next {{ border-top-color: {dark_light} !important; }}
+      td.stack-col-next {{ padding-top: 0 !important; }}
     }}
   </style>"""
 
 
 def render_columns(cells):
-    """Side-by-side columns inside a tinted panel, split by thin rules."""
+    """Side-by-side columns inside a tinted panel."""
     n = len(cells)
     tds = []
     for i, content in enumerate(cells):
@@ -1066,8 +1064,7 @@ def build_head(meta):
           <tr>
             <td style="{S('header')}">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
-                <tbody><tr><td style="{S('dp','wordmark')}">Hyperdrive</td></tr>
-                <tr><td style="{S('px','subtitle')}">{inline(meta.get('subtitle', ''))}</td></tr>{dateline}
+                <tbody><tr><td style="{S('dp','subtitle')}">{inline(meta.get('subtitle', ''))}</td></tr>{dateline}
               </tbody></table>
             </td>
           </tr>
@@ -1157,7 +1154,7 @@ def collect_ps(body, first_line, warnings):
 
 def build_tail(meta, footer=None, preview=False, ps_html=''):
     closing = inline(meta.get('closing', 'Happy streaming!'))
-    signature = inline(meta.get('signature', '— Carter'))
+    signature = inline(meta.get('signature', 'Carter'))
     links = footer['links'] if footer else FOOTER_LINKS
     note = inline(footer['note'] if footer else FOOTER_NOTE)
     # In the preview, editing the [footer] block scrolls to the footer.
@@ -1249,8 +1246,6 @@ def add_dark_mode(page):
     :root {{ color-scheme: light dark; supported-color-schemes: light dark; }}
     @media (prefers-color-scheme: dark) {{
 {rules}
-      .burst-light {{ display: none !important; }}
-      .burst-dark {{ display: block !important; max-height: none !important; overflow: visible !important; }}
     }}
   </style>"""
     return page.replace('</head>', css + '\n</head>', 1)

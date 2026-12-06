@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hyperdrive header</title>
+<!--
+  Source for the newsletter's header image. It isn't sent in the email:
+  render_header.sh captures it to hyperdrive-header.png and the email links that. The field is
+  dark in both light and dark mode, so one image serves both; the email rounds
+  its corners with CSS so the page color shows through either way.
+
+  Set window.HEADER before this loads to pick a layout:
+    size    wordmark size in px
+    word    [x, y] where the wordmark's center sits, as fractions of the frame
+    left    if set, the wordmark's left edge in px instead of centering it on word[0]
+    burst   [x, y] the vanishing point, as fractions of the frame
+    clear   how far the streaks are cleared from around the wordmark (0 = not at all)
+    even    a color for a flat field with no glow toward the center (e.g. "#0B2275")
+-->
+<style>
+  :root {
+    --void: #040A22;      /* the field at the edges */
+    --deep: #0B2275;      /* the field around the vanishing point */
+  }
+  html, body { margin: 0; background: var(--void); }
+  .frame { position: relative; width: 584px; height: 220px; overflow: hidden; }
+  .glow { position: absolute; inset: 0; }
+  canvas { position: absolute; inset: 0; width: 584px; height: 220px; }
+  .mark {
+    position: absolute; white-space: nowrap; transform: translate(-50%, -50%);
+    font-family: -apple-system, "SF Pro", sans-serif; font-variation-settings: "wdth" 150;
+    font-weight: 600; letter-spacing: -0.01em; line-height: 1; color: #fff;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="glow" id="glow"></div>
+  <canvas id="field" width="1752" height="660"></canvas>
+  <div class="mark" id="mark">Hyperdrive</div>
+</div>
+<script>
+const CFG = Object.assign({ size: 56, word: [.5, .5], burst: [.5, .5], clear: 1, seed: 11, shadow: 0 },
+                          window.HEADER || {});
+const W = 584, H = 220, K = 3;               // drawn at 3x, captured at 2x
+const cx = W * CFG.burst[0], cy = H * CFG.burst[1];
+
+// The field: deep blue around the vanishing point, falling off to the void.
+// With even set, the field is one flat blue instead.
+document.getElementById("glow").style.background = CFG.even ? CFG.even :
+  `radial-gradient(ellipse 40% 58% at ${cx}px ${cy}px, rgba(70,120,255,.34), rgba(30,70,220,.10) 55%, transparent 80%),` +
+  `radial-gradient(ellipse 90% 120% at ${cx}px ${cy}px, var(--deep), var(--void) 78%)`;
+
+const mark = document.getElementById("mark");
+mark.style.fontSize = CFG.size + "px";
+mark.style.left = (CFG.left ?? W * CFG.word[0]) + "px";
+if (CFG.left != null) mark.style.transform = "translateY(-50%)";
+mark.style.top = H * CFG.word[1] + "px";
+if (CFG.shadow) mark.style.textShadow = "0 0 24px rgba(4,10,34,.9), 0 0 8px rgba(4,10,34,.8)";
+
+// Same seeded scatter each run, so a re-render draws the same burst.
+let s = CFG.seed >>> 0;
+const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+const pick = (pairs) => { let r = rnd(), a = 0; for (const [v, w] of pairs) { a += w; if (r < a) return v; } return pairs[0][0]; };
+
+const ctx = document.getElementById("field").getContext("2d");
+ctx.setTransform(K, 0, 0, K, 0, 0);
+const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
+const colors = [["#2459F0", .34], ["#3F78FF", .28], ["#6E9BFF", .2], ["#A9C3FF", .12], ["#E3ECFF", .06]];
+for (let i = 0; i < 190; i++) {
+  const a = rnd() * Math.PI * 2, ux = Math.cos(a), uy = Math.sin(a);
+  // Distance from the vanishing point to the frame's edge along this direction.
+  const edge = Math.min(ux > 0 ? (W - cx) / ux : ux < 0 ? -cx / ux : 1e9,
+                        uy > 0 ? (H - cy) / uy : uy < 0 ? -cy / uy : 1e9);
+  const color = pick(colors);
+  const depth = Math.pow(edge / far, .6);
+  const start = edge * (0.22 + Math.pow(rnd(), 1.2) * 0.68);
+  const end = edge * 1.15;
+  const w0 = .2, w1 = (.35 + 1.9 * depth) * (0.5 + rnd() * .7);
+  const g = ctx.createLinearGradient(cx + ux * start, cy + uy * start, cx + ux * end, cy + uy * end);
+  g.addColorStop(0, color + "00"); g.addColorStop(.35, color + "99"); g.addColorStop(1, color);
+  const nx = -uy, ny = ux;
+  ctx.beginPath();
+  ctx.moveTo(cx + ux * start + nx * w0, cy + uy * start + ny * w0);
+  ctx.lineTo(cx + ux * end + nx * w1, cy + uy * end + ny * w1);
+  ctx.lineTo(cx + ux * end - nx * w1, cy + uy * end - ny * w1);
+  ctx.lineTo(cx + ux * start - nx * w0, cy + uy * start - ny * w0);
+  ctx.closePath(); ctx.fillStyle = g; ctx.globalAlpha = .35 + rnd() * .5; ctx.fill();
+}
+ctx.globalAlpha = 1;
+
+// Clear the streaks from around the wordmark with a soft-edged ellipse, so the
+// word sits in open space without a shape behind it.
+if (CFG.clear > 0) {
+  const range = document.createRange(); range.selectNodeContents(mark);
+  const b = range.getBoundingClientRect();
+  const rx = (b.width / 2 + 22) * CFG.clear, ry = (b.height / 2 + 18) * CFG.clear;
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.translate(b.left + b.width / 2, b.top + b.height / 2);
+  ctx.scale(rx, ry);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1.25);
+  g.addColorStop(0, "#000"); g.addColorStop(0.62, "#000"); g.addColorStop(1, "#0000");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1.25, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+</script>
+</body>
+</html>
