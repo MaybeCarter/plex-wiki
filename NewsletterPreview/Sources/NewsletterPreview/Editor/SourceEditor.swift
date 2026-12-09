@@ -135,6 +135,8 @@ struct SourceEditor: NSViewRepresentable {
         var observers: [NSObjectProtocol] = []
         /// Where each source line starts, kept until the text or its width changes.
         var lineTops: [Double]?
+        /// A selection change waiting for its edit to finish.
+        var isSelectionReportPending = false
         /// The document registers an undo step for every write to its binding,
         /// one per keystroke. Giving the text view its own undo manager keeps
         /// ⌘Z on the text view's usual word-sized steps instead.
@@ -157,21 +159,40 @@ struct SourceEditor: NSViewRepresentable {
                                                   lineTops: lineTops ?? [], smoothing: target.smoothing))
         }
 
-        /// The top of the insertion point's line, in points from the top of the text.
+        /// The top of the insertion point's line, in points from the top of the
+        /// text. Read from the layout, which lineTops has just completed, rather
+        /// than the screen, which can lag behind an edit.
         static func caretY(in textView: NSTextView) -> Double? {
-            guard let window = textView.window else { return nil }
-            let range = NSRange(location: textView.selectedRange().location, length: 0)
-            let onScreen = textView.firstRect(forCharacterRange: range, actualRange: nil)
-            guard onScreen != .zero else { return nil }
-            return textView.convert(window.convertFromScreen(onScreen), from: nil).minY
+            guard let layout = textView.textLayoutManager, let content = layout.textContentManager else { return nil }
+            let offset = textView.selectedRange().location
+            guard let location = content.location(content.documentRange.location, offsetBy: offset) else { return nil }
+            layout.ensureLayout(for: NSTextRange(location: location))
+            // At the very end of the text the insertion point is on the line after the last paragraph.
+            guard let fragment = layout.textLayoutFragment(for: location)
+                    ?? layout.textLayoutFragment(for: content.location(location, offsetBy: -1) ?? location) else { return nil }
+            let paragraphStart = content.offset(from: content.documentRange.location, to: fragment.rangeInElement.location)
+            let inParagraph = offset - paragraphStart
+            let lines = fragment.textLineFragments
+            // The last line whose characters start at or before the insertion point.
+            let line = lines.last { $0.characterRange.location <= inParagraph } ?? lines.first
+            let lineTop = line.map { inParagraph > NSMaxRange($0.characterRange) ? $0.typographicBounds.maxY : $0.typographicBounds.minY } ?? 0
+            return fragment.layoutFragmentFrame.minY + lineTop + textView.textContainerOrigin.y
         }
 
         /// Clicking or arrowing to another line moves the insertion point,
-        /// which the preview follows when the text barely scrolls.
+        /// which the preview follows when the text barely scrolls. Typing moves
+        /// it too, but then this runs partway through the edit, before the new
+        /// text is laid out, when the insertion point's position is wrong; the
+        /// preview would jump there and back on every keystroke. So it waits
+        /// until the edit is done, by which time textDidChange has reported.
         func textViewDidChangeSelection(_ notification: Notification) {
-            guard let textView = notification.object as? NSTextView,
-                  let scrollView = textView.enclosingScrollView else { return }
-            reportScroll(of: scrollView)
+            guard let textView = notification.object as? NSTextView, !isSelectionReportPending else { return }
+            isSelectionReportPending = true
+            DispatchQueue.main.async { [weak self, weak textView] in
+                guard let self else { return }
+                self.isSelectionReportPending = false
+                if let scrollView = textView?.enclosingScrollView { self.reportScroll(of: scrollView) }
+            }
         }
 
         /// Where each source line starts in the text view. TextKit 2 lays text out

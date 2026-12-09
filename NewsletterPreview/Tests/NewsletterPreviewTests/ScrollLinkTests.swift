@@ -1,5 +1,6 @@
 import AppKit
 import JavaScriptCore
+import SwiftUI
 import Testing
 @testable import NewsletterPreview
 
@@ -93,6 +94,54 @@ struct EditorLineTopsTests {
         #expect(zip(tops, tops.dropFirst()).allSatisfy { $0 < $1 })
         // The wrapped paragraph (line 3) is taller than a one-line line.
         #expect(tops[3] - tops[2] > 2 * (tops[5] - tops[4]))
+    }
+}
+
+/// A real editor in a window, the way the app sets one up.
+@MainActor
+struct EditorCaretTests {
+    let text = "---\ndate: Jan 2027\n---\n\nHappy New Year!\n\n[img] chart.png | A caption\n\nHowever, \n\n"
+        + "A paragraph long enough to wrap onto several lines in a narrow editor, so the insertion point "
+        + "can sit on a line that isn't its paragraph's first.\n\nThe end.\n"
+
+    private func makeEditor(link: ScrollLink) -> (NSTextView, SourceEditor.Coordinator, NSWindow) {
+        var source = text
+        let editor = SourceEditor(text: Binding(get: { source }, set: { source = $0 }), controller: EditorController(),
+                                  ignoredWords: [], scrollLink: link)
+        let coordinator = editor.makeCoordinator()
+        let textView = EditorTextView(usingTextLayoutManager: true)
+        textView.isVerticallyResizable = true
+        textView.textContainer?.widthTracksTextView = true
+        textView.maxSize = NSSize(width: 1e7, height: 1e7)
+        textView.textContainerInset = NSSize(width: 14, height: 16)
+        textView.font = Highlighter.font
+        let scrollView = NSScrollView(frame: NSRect(x: 0, y: 0, width: 300, height: 1200))
+        scrollView.documentView = textView
+        textView.frame = NSRect(x: 0, y: 0, width: 300, height: 1200)
+        textView.string = text
+        let window = NSWindow(contentRect: scrollView.frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.contentView = scrollView
+        textView.delegate = coordinator
+        textView.textStorage?.delegate = coordinator
+        if let storage = textView.textStorage { Highlighter.apply(to: storage) }
+        return (textView, coordinator, window)
+    }
+
+    @Test func insertionPointLineMatchesTheLineStarts() throws {
+        let (textView, _, window) = makeEditor(link: ScrollLink())
+        let tops = SourceEditor.Coordinator.lineTops(in: textView)
+        var offset = 0
+        for (index, line) in text.split(separator: "\n", omittingEmptySubsequences: false).dropLast().enumerated() {
+            textView.setSelectedRange(NSRange(location: offset, length: 0))
+            #expect(SourceEditor.Coordinator.caretY(in: textView) == tops[index])
+            offset += (line as Substring).utf16.count + 1
+        }
+        // Partway into the wrapped paragraph, the insertion point is below its first line.
+        let wrapped = (text as NSString).range(of: "isn't")
+        textView.setSelectedRange(NSRange(location: wrapped.location, length: 0))
+        let paragraph = text.split(separator: "\n", omittingEmptySubsequences: false).firstIndex { $0.hasPrefix("A paragraph") }!
+        #expect(try #require(SourceEditor.Coordinator.caretY(in: textView)) > tops[paragraph] + 10)
+        _ = window
     }
 }
 
