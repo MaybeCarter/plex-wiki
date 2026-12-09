@@ -16,7 +16,7 @@ struct NewsletterDocument: FileDocument {
         subtitle: Recent updates to your favorite Plex server
         preheader:
         closing: Happy streaming!
-        signature: — Carter
+        signature: Carter
         ---
 
         """

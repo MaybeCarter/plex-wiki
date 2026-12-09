@@ -81,6 +81,7 @@ struct BuildWorkerTests {
         #expect(syntax.subject(forFrontMatterTheme: nil, date: "Dec 2026") == "Hyperdrive Newsletter: Dec 2026")
         #expect(syntax.blocks.contains { $0.name == "note" && $0.wrapsSelection })
         #expect(syntax.blocks.contains { $0.name == "status" })
+        #expect(syntax.blocks.contains { $0.name == "awards" && $0.symbol == "medal" })
         #expect(syntax.blocks.contains { $0.name == "footer" && $0.example.contains("Open Plex | https://app.plex.tv") })
         #expect(syntax.templates?.map(\.theme) == ["default", "outage", "resolved"])
         #expect(syntax.blocks.contains { $0.name == "ps" })
@@ -90,7 +91,7 @@ struct BuildWorkerTests {
         let html = extras.html
         #expect(extras.warnings.isEmpty)
         #expect(html.contains("One\n") && html.range(of: #"One\s*<ul[^>]*>\s*<li[^>]*>Inside</li>"#, options: .regularExpression) != nil)
-        let signoff = try #require(html.range(of: "— Carter"))
+        let signoff = try #require(html.range(of: ">Carter</p>"))
         let ps = try #require(html.range(of: "P.S. Later"))
         let last = try #require(html.range(of: "Last"))
         #expect(last.lowerBound < signoff.lowerBound && signoff.lowerBound < ps.lowerBound)
@@ -100,9 +101,9 @@ struct BuildWorkerTests {
         #expect(output.html.contains("prefers-color-scheme: dark"))
         #expect(output.warnings == [BuildWarning(line: 7, message: "[note] is never closed, so everything after it is inside the block. Add [/note] where the block should end.")])
 
-        // A newsletter in its own folder reaches the header images in the script's folder.
+        // A newsletter in its own folder reaches the header image in the script's folder.
         let issue = url.deletingLastPathComponent().appending(path: "20260617")
-        #expect(try await worker.build("Hi", folder: issue).html.contains(#"src="../headers/hyperdrive-default.png""#))
+        #expect(try await worker.build("Hi", folder: issue).html.contains(#"src="../headers/hyperdrive-header.png""#))
         await worker.stop()
     }
 }

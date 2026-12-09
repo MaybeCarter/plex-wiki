@@ -3,7 +3,7 @@ date: Oct 2026
 subtitle: Recent updates to your favorite Plex server
 preheader: A sampler of every piece of the newsletter format, for checking the design.
 closing: Happy streaming!
-signature: — Carter
+signature: Carter
 ---
 
 Hi all!
@@ -79,6 +79,14 @@ PayPal | A third row, without the preferred highlight
 24,549 | episodes | +4,441 since January
 112 | playlists
 [/data]
+
+## Awards
+
+[awards]
+🏃 | Marathon Runner | Charles Murphy | **1,249 hours**, or 52 straight days of content.
+🔁 | Repeat Offender | Ed Edell | Watched _Project Hail Mary_ **23 times**. Ed, are you okay?
+ | An award without an emoji | | Every part of a line is optional.
+[/awards]
 
 ## Pictures
 

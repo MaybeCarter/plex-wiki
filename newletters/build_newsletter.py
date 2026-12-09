@@ -95,6 +95,10 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║    [/status]             ← up/online, down/offline and slow/degraded       ║
 ║                            get a colored dot; anything else shows as-is    ║
 ║                                                                            ║
+║    [awards]              ← one tinted row per award                        ║
+║    🏃 | Marathon Runner | Charles Murphy | **1,249 hours** of content      ║
+║    [/awards]             ← emoji | award | winner | why (any can be empty) ║
+║                                                                            ║
 ║    [footer]              ← replaces the footer for this issue; anywhere    ║
 ║    Open Plex | https://app.plex.tv         ← text | url lines are links    ║
 ║    You're getting this because…            ← other lines are the note     ║
@@ -324,6 +328,16 @@ STYLES = {
     'status-up':       "color:{up};",
     'status-warn':     "color:{warn};",
     'status-caution':  "color:{caution};",
+    # [awards]: one tinted row per award, the emoji in its own column
+    'awards':       "margin:6px 0 26px;",
+    'award':        "background-color:{tint};border-radius:16px;",
+    'award-gap':    "height:8px;font-size:0;line-height:0;",
+    'award-icon':   "padding:17px 0 17px 20px;font-size:26px;line-height:1.2;",
+    'award-text':   "padding:18px 22px 18px 14px;",
+    'award-text-solo': "padding:18px 22px;",
+    'award-name':   "font-size:17px;line-height:1.35;font-weight:600;color:{ink};",
+    'award-winner': "font-size:15px;line-height:1.4;font-weight:500;color:{text};padding-top:1px;",
+    'award-detail': "font-size:15px;line-height:1.5;color:{muted};padding-top:6px;",
     # note aside
     'note':      "margin:6px 0 22px;background-color:{aside};border-radius:12px;",
     'note-text': "padding:16px 20px;font-size:15px;line-height:1.55;color:{muted};",
@@ -628,30 +642,118 @@ def render_note(args, lines):
               </tbody></table>'''
 
 
-# Three or more big numbers side by side don't fit a phone, so on narrow screens
-# those panels stack their columns. This is the one rule that can't be inline:
-# it needs a media query. Mail apps that ignore <style> (desktop Outlook) are
-# wide anyway and keep the columns.
-PHONE_STYLES = """
-  <style>
-    @media only screen and (max-width: 480px) {{
-      td.stack-col {{ display: block !important; width: auto !important; }}
-      td.stack-col-next {{ padding-top: 0 !important; }}
-    }}
-  </style>"""
+def render_awards(args, lines):
+    """Awards, each in its own tinted row: the emoji in a column of its own,
+    then the award, who won it and why. Lines are emoji | award | winner |
+    detail; any part can be left empty, and the detail can hold a | of its own."""
+    rows = []
+    for line in lines:
+        emoji, award, winner, detail = ([part.strip() for part in line.split('|', 3)] + [''] * 4)[:4]
+        # Bold in the detail (usually the number) is in the headline color.
+        strong = f"font-weight:600;color:{THEME['ink']};"
+        text = ''.join([
+            f'<div style="{S("px","award-name")}">{inline(award)}</div>' if award else '',
+            f'<div style="{S("px","award-winner")}">{inline(winner, strong_style=strong)}</div>' if winner else '',
+            f'<div style="{S("px","award-detail")}">{inline(detail, strong_style=strong)}</div>' if detail else '',
+        ])
+        icon = f'<td width="46" valign="top" style="{S("award-icon")}">{emoji}</td>' if emoji else ''
+        pad = S('award-text') if emoji else S('award-text-solo')
+        rows.append(f'''                <tr><td>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('award'))}">
+                    <tbody><tr>{icon}<td valign="top" style="{pad}">{text}</td></tr></tbody>
+                  </table>
+                </td></tr>''')
+    gap = f'\n                <tr><td style="{S("award-gap")}">&nbsp;</td></tr>\n'
+    return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('awards'))}">
+                <tbody>
+{gap.join(rows)}
+              </tbody></table>'''
+
+
+# Panels of big numbers ([stats], [data]) rearrange to fit the window: a row
+# of four goes two by two when the row won't fit, and any row goes down to one
+# column when it won't fit side by side. A number can't wrap, so where that
+# happens depends on the numbers, and each panel gets its own breakpoints,
+# worked out from an estimate of how wide its numbers and words are. These are
+# the one set of rules that can't be inline: they need media queries. Mail apps
+# that ignore <style> (desktop Outlook) are wide anyway and keep the row.
+PANELS, PANEL_RULES = [], []   # this newsletter's panels and their media queries; render() empties both
+CARD_WIDTH = 640   # the card's max-width
+PAGE_GUTTER = 56   # the body's padding, left and right
+CELL_PADDING = 48  # each column's panel-pad, left and right
+
+# Character widths in ems: the wider of SF Pro and Helvetica (the fallback),
+# measured in WebKit. Estimates err a little wide, so a panel rearranges a
+# touch early rather than overflowing the window.
+GLYPH_EMS = {'0': 0.64, '1': 0.56, '2': 0.59, '3': 0.62, '4': 0.63, '5': 0.61, '6': 0.64, '7': 0.56, '8': 0.63,
+             '9': 0.64, ',': 0.28, '.': 0.28, ':': 0.28, "'": 0.24, '%': 0.89, '+': 0.63, '$': 0.63, '#': 0.63,
+             '{': 0.39, '}': 0.39, '(': 0.36, ')': 0.36, '-': 0.44, '/': 0.29, ' ': 0.28,
+             **dict.fromkeys('fijlrt', 0.32), **dict.fromkeys('mw', 0.84), **dict.fromkeys('IJ', 0.3),
+             **dict.fromkeys('MW', 0.95)}
+
+
+def glyph_em(ch):
+    return GLYPH_EMS.get(ch, 0.68 if ch.isupper() else 0.54 if ch.islower() else 0.64)
+
+
+def unbreakable_width(fragment, style):
+    """About how wide, in px, the longest run of `fragment` that can't wrap is
+    when set in STYLES[style]. A no-break space keeps words in one run."""
+    size = int(re.search(r'font-size:(\d+)px', STYLES[style]).group(1))
+    text = html.unescape(re.sub(r'<[^>]+>', '', fragment))
+    return max((sum(map(glyph_em, word)) for word in text.split(' ')), default=0) * size * 1.04
+
+
+def panel_rule(needs, css):
+    """Applies `css` in windows narrower than `needs` px. A layout that needs
+    more than the card's full width never fits, so then it applies at any width."""
+    needs = round(needs)
+    query = 'only screen' if needs > CARD_WIDTH else f'only screen and (max-width: {needs - 1}px)'
+    PANEL_RULES.append(f'    @media {query} {{\n      {css}\n    }}')
+
+
+def panel_styles():
+    return '\n  <style>\n' + '\n'.join(PANEL_RULES) + '\n  </style>' if PANEL_RULES else ''
 
 
 def render_columns(cells):
-    """Side-by-side columns inside a tinted panel."""
-    n = len(cells)
-    tds = []
-    for i, content in enumerate(cells):
-        divide = S('panel-divide') if i > 0 else ''
-        stack = (' class="stack-col stack-col-next"' if i > 0 else ' class="stack-col"') if n >= 3 else ''
-        tds.append(f'''                  <td width="{100 // n}%" valign="top"{stack} style="{S('panel-pad')}{divide}">
+    """Side-by-side columns inside a tinted panel. `cells` are (html, width)
+    pairs, width being the widest thing in the cell that can't wrap. Four or
+    six columns are built as pairs, so they can go two by two."""
+    PANELS.append(f'panel{len(PANELS) + 1}')
+    name, n = PANELS[-1], len(cells)
+    widths = [width + CELL_PADDING for _, width in cells]
+
+    def td(content, percent, first):
+        classes = f'{name}-col' if first else f'{name}-col {name}-col2'
+        return f'''                  <td width="{percent}%" valign="top" class="{classes}" style="{S('panel-pad')}">
 {content}
+                  </td>'''
+
+    if n >= 4 and n % 2 == 0:
+        pairs = []
+        for j in range(0, n, 2):
+            classes = f'{name}-pair' if j == 0 else f'{name}-pair {name}-pair2'
+            pairs.append(f'''                  <td width="{100 // (n // 2)}%" valign="top" class="{classes}" style="padding:0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL()}">
+                <tbody><tr>
+{td(cells[j][0], 50, True)}
+{td(cells[j + 1][0], 50, False)}
+                </tr></tbody></table>
                   </td>''')
-    inner = '\n'.join(tds)
+        inner = '\n'.join(pairs)
+        panel_rule(PAGE_GUTTER + sum(widths),
+                   f'td.{name}-pair {{ display: block !important; width: auto !important; }}\n'
+                   f'      td.{name}-pair2 td.{name}-col {{ padding-top: 0 !important; }}')
+        panel_rule(PAGE_GUTTER + max(widths[j] + widths[j + 1] for j in range(0, n, 2)),
+                   f'td.{name}-col {{ display: block !important; width: auto !important; }}\n'
+                   f'      td.{name}-col2 {{ padding-top: 0 !important; }}')
+    else:
+        inner = '\n'.join(td(content, 100 // n, i == 0) for i, (content, _) in enumerate(cells))
+        if n > 1:
+            panel_rule(PAGE_GUTTER + sum(widths),
+                       f'td.{name}-col {{ display: block !important; width: auto !important; }}\n'
+                       f'      td.{name}-col2 {{ padding-top: 0 !important; }}')
     return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('panel'))}">
                 <tbody><tr>
 {inner}
@@ -663,9 +765,12 @@ def render_stats(args, lines):
     cells = []
     for line in lines:
         num, label, sub = [p.strip() for p in line.split('|', 2)]
-        cells.append(f'''                    <div style="{S('dp','stat-num')}">{inline(num)}</div>
-                    <div style="{S('px','stat-label')}">{inline(label)}</div>
-                    <div style="{S('px','stat-sub')}">{inline(sub)}</div>''')
+        num, label, sub = inline(num), inline(label), inline(sub)
+        cells.append((f'''                    <div style="{S('dp','stat-num')}">{num}</div>
+                    <div style="{S('px','stat-label')}">{label}</div>
+                    <div style="{S('px','stat-sub')}">{sub}</div>''',
+                      max(unbreakable_width(num, 'stat-num'), unbreakable_width(label, 'stat-label'),
+                          unbreakable_width(sub, 'stat-sub'))))
     return render_columns(cells)
 
 
@@ -675,9 +780,12 @@ def render_data(args, lines):
         parts = [p.strip() for p in line.split('|')]
         num, label = parts[0], parts[1]
         delta = parts[2] if len(parts) > 2 and parts[2] else ''
-        delta_div = f'\n                    <div style="{S("px","data-delta")}">{inline(delta)}</div>' if delta else ''
-        cells.append(f'''                    <div style="{S('dp','data-num')}">{inline(num)}</div>
-                    <div style="{S('px','data-label')}">{inline(label)}</div>{delta_div}''')
+        num, label, delta = inline(num), inline(label), inline(delta)
+        delta_div = f'\n                    <div style="{S("px","data-delta")}">{delta}</div>' if delta else ''
+        cells.append((f'''                    <div style="{S('dp','data-num')}">{num}</div>
+                    <div style="{S('px','data-label')}">{label}</div>{delta_div}''',
+                      max(unbreakable_width(num, 'data-num'), unbreakable_width(label, 'data-label'),
+                          unbreakable_width(delta, 'data-delta'))))
     return render_columns(cells)
 
 
@@ -758,6 +866,7 @@ BLOCKS = {
     'stats': render_stats,
     'data': render_data,
     'status': render_status,
+    'awards': render_awards,
 }
 
 # What the preview app's Insert Block menu offers for each block: a menu
@@ -776,6 +885,8 @@ BLOCK_EXAMPLES = {
              '[data]\n0 | movies | +0 since Month\n0 | episodes | +0 since Month\n[/data]', '0'),
     'status': ('Service Status', 'circle.dotted.circle',
                '[status]\nPlex | down\nSeerr | down\nBack online | When you expect it\n[/status]', 'When you expect it'),
+    'awards': ('Awards', 'medal',
+               '[awards]\n🏆 | Award name | Who won it | What they did, with the **number** in bold.\n[/awards]', 'Award name'),
 }
 
 # What a blank newsletter of each type starts with in the preview app: the
@@ -1044,7 +1155,7 @@ def build_head(meta):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
-  <title>Hyperdrive</title>{PHONE_STYLES.format_map({**THEME, 'dark_light': DARK_THEME['light']})}
+  <title>Hyperdrive</title>{panel_styles()}
 </head>
 <body style="margin:0;padding:0;background-color:{THEME['page']};-webkit-text-size-adjust:100%;{FONT_BODY}">
 
@@ -1274,6 +1385,8 @@ def render(src, preview=False, warnings=None, folder=None, local_headers=False):
     body, footer = collect_footer(body, first_line, warnings)
     body, ps = collect_ps(body, first_line, warnings)
     FOOTNOTE_NUMBERS.clear()
+    PANELS.clear()
+    PANEL_RULES.clear()
     fragments = parse_body(body, first_line, warnings)
     ps_fragments = parse_body(ps[1], ps[0], warnings) if ps else []
     if FOOTNOTE_NUMBERS:

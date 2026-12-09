@@ -29,13 +29,16 @@ your shell history:
 """
 import argparse
 import email.utils
+import functools
 import imaplib
 import json
 import mimetypes
 import re
 import smtplib
+import socket
 import subprocess
 import sys
+import threading
 import time
 from email.message import EmailMessage
 from html.parser import HTMLParser
@@ -54,7 +57,7 @@ KEYCHAIN_SERVICE = 'hyperdrive-newsletter'
 # Tautulli runs on Hyperdrive; its API is asked from there, so the key stays on the server.
 # On the home network first, then over Tailscale (away from home, or when the
 # home network isn't reachable).
-SSH_HOSTS = ['hyperdrive', 'hyperdrive-ts']
+SSH_HOSTS = ['hyperdrive', 'hyperdrive-ts']   # at home, then over Tailscale
 # Accounts that aren't real readers start unchecked. The admin (you) is always left out.
 SKIP_USERNAMES = {'HolocronTest'}
 # Who's checked and any replacement emails, by Tautulli user ID. The app's Send
@@ -203,10 +206,31 @@ curl -s -m 20 "http://127.0.0.1:${PORT:-8181}/api/v2?apikey=$KEY&cmd=get_users"
 '''
 
 
+@functools.cache
+def ssh_hosts():
+    """SSH_HOSTS in the order to try them, decided once per run like plexprog:
+    the home address first if it answers within 2 seconds, else Tailscale first."""
+    home, *others = SSH_HOSTS
+    answered = threading.Event()
+
+    def check():
+        config = subprocess.run(['ssh', '-G', home], capture_output=True, text=True).stdout
+        settings = dict(line.split(' ', 1) for line in config.splitlines() if ' ' in line)
+        try:
+            # A .local name that doesn't resolve can take 5 seconds to fail, hence the thread.
+            with socket.create_connection((settings.get('hostname', home), int(settings.get('port', 22))), timeout=2):
+                answered.set()
+        except OSError:
+            pass
+
+    threading.Thread(target=check, daemon=True).start()
+    return [home, *others] if answered.wait(2.5) else [*others, home]
+
+
 def tautulli_users():
     """Every active Tautulli user except the admin, as Tautulli has them."""
     problems = []
-    for host in SSH_HOSTS:
+    for host in ssh_hosts():
         result = subprocess.run(['ssh', '-o', 'ConnectTimeout=8', '-o', 'BatchMode=yes', host, 'sh', '-s'],
                                 input=REMOTE_USERS, capture_output=True, text=True)
         try:
@@ -361,8 +385,8 @@ def main():
         if input('Type "send" to send it: ').strip().lower() != 'send':
             sys.exit('Not sent.')
     # You get a copy the same way everyone else does: BCC'd, with nobody in To.
-    message = build_message(html_path, subject, bcc=[account] + [person for person in people
-                                                                  if email.utils.parseaddr(person)[1].lower() != account.lower()])
+    others = [person for person in people if email.utils.parseaddr(person)[1].lower() != account.lower()]
+    message = build_message(html_path, subject, bcc=[account] + others)
     send(message, account, password)
     print(f'Sent to {len(others)} people, and a copy to you.')
 
