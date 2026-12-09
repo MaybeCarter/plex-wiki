@@ -25,7 +25,7 @@ struct SourceEditor: NSViewRepresentable {
         textView.textContainer?.widthTracksTextView = true
         textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
 
-        let scrollView = NSScrollView()
+        let scrollView = EditorScrollView()
         scrollView.hasVerticalScroller = true
         scrollView.drawsBackground = false
         scrollView.documentView = textView
@@ -71,9 +71,20 @@ struct SourceEditor: NSViewRepresentable {
                     guard let coordinator, let scrollView else { return }
                     // A new height means lines moved; plain scrolling doesn't move them.
                     if name == NSView.frameDidChangeNotification { coordinator.lineTops = nil }
-                    coordinator.reportScroll(of: scrollView)
+                    coordinator.editorMoved(in: scrollView)
                 }
             })
+        }
+        // Dragging the scroll bar, which doesn't go through the scroll wheel.
+        coordinator.observers.append(NotificationCenter.default.addObserver(
+            forName: NSScrollView.willStartLiveScrollNotification, object: scrollView, queue: .main) { [weak coordinator] _ in
+                MainActor.assumeIsolated { coordinator?.followsCaret = false }
+            })
+        scrollView.onUserScroll = { [weak coordinator] in coordinator?.followsCaret = false }
+        scrollView.onScrollPastEdge = { [weak coordinator, weak scrollView] points in
+            guard let coordinator, let scrollView else { return }
+            coordinator.pastEdge += points
+            coordinator.report(from: scrollView)
         }
         return scrollView
     }
@@ -135,6 +146,13 @@ struct SourceEditor: NSViewRepresentable {
         var observers: [NSObjectProtocol] = []
         /// Where each source line starts, kept until the text or its width changes.
         var lineTops: [Double]?
+        /// Whether the preview holds the insertion point's line in place, rather
+        /// than following the scroll position. See ScrollLink.Position.
+        var followsCaret = false
+        private var caretTurns = 0
+        private var caret: ScrollLink.Point?
+        /// Points scrolled past the editor's top and bottom so far.
+        var pastEdge = 0.0
         /// A selection change waiting for its edit to finish.
         var isSelectionReportPending = false
         /// The document registers an undo step for every write to its binding,
@@ -147,16 +165,64 @@ struct SourceEditor: NSViewRepresentable {
             self.scrollLink = scrollLink
         }
 
-        /// Tells the preview where the editor is scrolled to.
-        func reportScroll(of scrollView: NSScrollView) {
+        /// Tells the preview where the editor is scrolled to and, while the
+        /// preview follows it, where the insertion point is.
+        func report(from scrollView: NSScrollView) {
             guard let textView = scrollView.documentView as? NSTextView else { return }
             if lineTops == nil { lineTops = Self.lineTops(in: textView) }
             let visible = scrollView.contentView.bounds
             let height = textView.frame.height
-            let target = ScrollLink.target(visibleTop: visible.minY, visibleHeight: visible.height, textHeight: height,
-                                           caretY: Self.caretY(in: textView))
-            scrollLink.update(ScrollLink.Position(y: target.y, anchor: target.anchor, height: height,
-                                                  lineTops: lineTops ?? [], smoothing: target.smoothing))
+            if followsCaret, let caretY = Self.caretY(in: textView) {
+                caret = ScrollLink.caretPoint(caretY: caretY, visibleTop: visible.minY, visibleHeight: visible.height)
+            }
+            scrollLink.update(ScrollLink.Position(
+                scroll: ScrollLink.scrollPoint(visibleTop: visible.minY, visibleHeight: visible.height, textHeight: height),
+                caret: caret, followsCaret: followsCaret, caretTurns: caretTurns, pastEdge: pastEdge,
+                height: height, lineTops: lineTops ?? [], smoothing: visible.height * ScrollLink.smoothingShare))
+        }
+
+        /// The insertion point moved or the text changed, so line the preview up
+        /// with it. Not when it's off screen, as after Select All: then there's
+        /// no line in the editor to line up with.
+        func caretMoved(in scrollView: NSScrollView) {
+            if isCaretOnScreen(in: scrollView) {
+                followsCaret = true
+                caretTurns += 1
+            }
+            report(from: scrollView)
+        }
+
+        /// The editor scrolled or its text reflowed. The text view scrolls by
+        /// itself to keep the insertion point in view, which shouldn't end
+        /// following it; scrolling it out of view, by whatever means, should.
+        func editorMoved(in scrollView: NSScrollView) {
+            if followsCaret, !isCaretOnScreen(in: scrollView) { followsCaret = false }
+            report(from: scrollView)
+        }
+
+        private func isCaretOnScreen(in scrollView: NSScrollView) -> Bool {
+            guard let textView = scrollView.documentView as? NSTextView, let y = Self.caretY(in: textView) else { return false }
+            let visible = scrollView.contentView.bounds
+            return y >= visible.minY && y < visible.maxY
+        }
+
+        /// Page Up, Page Down, Home and End scroll without moving the insertion
+        /// point. Like the scroll wheel, they scroll the preview once the editor
+        /// has no scrolling left.
+        func textView(_ textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+            guard let scrollView = textView.enclosingScrollView as? EditorScrollView else { return false }
+            let page = scrollView.contentView.bounds.height
+            let points: Double
+            switch selector {
+            case #selector(NSResponder.scrollPageUp(_:)): points = -page
+            case #selector(NSResponder.scrollPageDown(_:)): points = page
+            case #selector(NSResponder.scrollToBeginningOfDocument(_:)): points = -textView.frame.height
+            case #selector(NSResponder.scrollToEndOfDocument(_:)): points = textView.frame.height
+            default: return false
+            }
+            followsCaret = false
+            if scrollView.isAtEdge(scrollingBy: points) { scrollView.onScrollPastEdge?(points) }
+            return false
         }
 
         /// The top of the insertion point's line, in points from the top of the
@@ -179,19 +245,19 @@ struct SourceEditor: NSViewRepresentable {
             return fragment.layoutFragmentFrame.minY + lineTop + textView.textContainerOrigin.y
         }
 
-        /// Clicking or arrowing to another line moves the insertion point,
-        /// which the preview follows when the text barely scrolls. Typing moves
-        /// it too, but then this runs partway through the edit, before the new
-        /// text is laid out, when the insertion point's position is wrong; the
-        /// preview would jump there and back on every keystroke. So it waits
-        /// until the edit is done, by which time textDidChange has reported.
+        /// Clicking or arrowing to another line moves the insertion point, which
+        /// the preview follows. Typing moves it too, but then this runs partway
+        /// through the edit, before the new text is laid out, when the insertion
+        /// point's position is wrong; the preview would jump there and back on
+        /// every keystroke. So it waits until the edit is done, by which time
+        /// textDidChange has reported.
         func textViewDidChangeSelection(_ notification: Notification) {
             guard let textView = notification.object as? NSTextView, !isSelectionReportPending else { return }
             isSelectionReportPending = true
             DispatchQueue.main.async { [weak self, weak textView] in
                 guard let self else { return }
                 self.isSelectionReportPending = false
-                if let scrollView = textView?.enclosingScrollView { self.reportScroll(of: scrollView) }
+                if let scrollView = textView?.enclosingScrollView { self.caretMoved(in: scrollView) }
             }
         }
 
@@ -219,7 +285,7 @@ struct SourceEditor: NSViewRepresentable {
             text.wrappedValue = textView.string
             // An edit can move lines without changing the text's height.
             lineTops = nil
-            if let scrollView = textView.enclosingScrollView { reportScroll(of: scrollView) }
+            if let scrollView = textView.enclosingScrollView { caretMoved(in: scrollView) }
         }
 
         nonisolated func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions,

@@ -5,28 +5,43 @@ import Foundation
 /// would redraw the whole window each time.
 @MainActor
 final class ScrollLink {
-    struct Position: Equatable {
-        /// The point in the editor's text to match, in points from its top.
+    /// A place in the editor's text to line the preview up with.
+    struct Point: Equatable {
+        /// In points from the top of the text.
         var y: Double
-        /// Where that point sits in the editor's window: 0 is the top edge, 1 the bottom.
+        /// Where that sits in the editor's window: 0 is the top edge, 1 the bottom.
         var anchor: Double
+    }
+
+    struct Position: Equatable {
+        /// The point the scroll position picks.
+        var scroll = Point(y: 0, anchor: 0)
+        /// The insertion point's line, as of the last time the preview followed it.
+        var caret: Point?
+        /// Whether the preview holds the insertion point's line in place. Typing
+        /// and moving the insertion point start that; scrolling ends it.
+        var followsCaret = false
+        /// How many times the preview has started following the insertion point,
+        /// so it can tell when it missed one that a scroll quickly ended.
+        var caretTurns = 0
+        /// All the points scrolled past the editor's top (negative) and bottom
+        /// (positive) so far. These scroll the preview directly, so its ends can
+        /// be reached even when the editor has no scrolling left.
+        var pastEdge = 0.0
         /// The full height of the editor's text.
-        var height: Double
+        var height = 0.0
         /// Where each source line starts in the editor's text, for line 1 onward.
         /// The preview pairs these with where the same lines start on the page.
-        var lineTops: [Double]
+        var lineTops: [Double] = []
         /// How far, in editor points, the preview averages its position over,
         /// so it speeds up and slows down gradually between sections.
-        var smoothing: Double
+        var smoothing = 0.0
     }
 
     /// The averaging window, as a share of the editor's visible height.
     nonisolated static let smoothingShare = 0.3
-    /// How far the editor has to scroll, as a share of its visible height,
-    /// before its scroll position alone decides what the preview shows.
-    nonisolated static let caretFadeShare = 0.5
 
-    private(set) var position = Position(y: 0, anchor: 0, height: 0, lineTops: [], smoothing: 0)
+    private(set) var position = Position()
     /// The preview's hook for following along.
     var onChange: ((Position) -> Void)?
 
@@ -36,31 +51,19 @@ final class ScrollLink {
         onChange?(newPosition)
     }
 
-    /// What the preview matches. Usually that's a point the scroll position
-    /// picks. But text that fits in the editor, or nearly, barely scrolls, so
-    /// its scroll position says little about which part you're working on,
-    /// while the preview can be many screens long. There the insertion point
-    /// picks instead, so the preview shows the line you're editing. The switch
-    /// fades in over `caretFadeShare` of a screen of scrolling, so the preview
-    /// doesn't jump when an edit makes the text just too long to fit.
-    nonisolated static func target(visibleTop: Double, visibleHeight: Double, textHeight: Double,
-                                   caretY: Double?) -> (y: Double, anchor: Double, smoothing: Double) {
+    /// The point the scroll position picks. It depends on nothing else, so the
+    /// same scroll position always means the same place in the newsletter.
+    nonisolated static func scrollPoint(visibleTop: Double, visibleHeight: Double, textHeight: Double) -> Point {
         let scrollable = max(0, textHeight - visibleHeight)
-        let anchor = Self.anchor(scrolledFromTop: visibleTop, scrolledFromBottom: scrollable - visibleTop,
-                            visibleHeight: visibleHeight)
-        let scrolled = (y: visibleTop + anchor * visibleHeight, anchor: anchor,
-                        smoothing: visibleHeight * smoothingShare)
-        var blended = scrolled
-        if let caretY, visibleHeight > 0 {
-            let share = max(0, 1 - scrollable / (caretFadeShare * visibleHeight))
-            let caretAnchor = min(max(0, (caretY - visibleTop) / visibleHeight), 1)
-            // No averaging for the insertion point: it should land on its own line.
-            blended = (y: scrolled.y + share * (caretY - scrolled.y),
-                       anchor: scrolled.anchor + share * (caretAnchor - scrolled.anchor),
-                       smoothing: scrolled.smoothing * (1 - share))
-        }
-        blended.y = min(max(0, blended.y), textHeight)
-        return blended
+        // Ignore the bounce past either end.
+        let top = min(max(0, visibleTop), scrollable)
+        let anchor = Self.anchor(scrolledFromTop: top, scrolledFromBottom: scrollable - top, visibleHeight: visibleHeight)
+        return Point(y: min(top + anchor * visibleHeight, textHeight), anchor: anchor)
+    }
+
+    /// The insertion point's line, at the same height in the preview as in the editor.
+    nonisolated static func caretPoint(caretY: Double, visibleTop: Double, visibleHeight: Double) -> Point {
+        Point(y: caretY, anchor: visibleHeight > 0 ? min(max(0, (caretY - visibleTop) / visibleHeight), 1) : 0)
     }
 
     /// Where in the editor's height to match the preview: the middle, sliding

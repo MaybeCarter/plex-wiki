@@ -64,6 +64,23 @@ struct NewsletterWebView: NSViewRepresentable {
             const endError = average(last) - points[n - 1][1];
             return average(x) - (startError + (endError - startError) * (x - first) / (last - first));
         }
+
+        // Where the page goes when the editor's scroll position, which belongs at
+        // `from` on the page, moves to `to`. Usually the page is already in step
+        // and goes to `to`. After lining up with the insertion point it isn't, so
+        // it moves the same way at half or twice the speed until it's back in
+        // step: no jump, and never backward. It changes speed by more than that
+        // when it has to, so that the page and the editor reach their ends (0 and
+        // `end`) together wherever they started.
+        function followScroll(page, from, to, end) {
+            const moved = to - from;
+            if (moved === 0) return page;
+            const limit = moved > 0 ? end : 0;
+            const ratio = (limit - page) / (limit - from);
+            const speed = ratio < 1 ? Math.min(0.5, ratio) : Math.max(2, ratio);
+            const next = page + moved * speed;
+            return (page - from) * (next - to) <= 0 ? to : next;
+        }
         """
 
     /// Scrolls the page to match the editor. Each data-line marker pairs a
@@ -73,8 +90,10 @@ struct NewsletterWebView: NSViewRepresentable {
     /// positions are measured once and kept until something moves them (a
     /// rebuild, a resize, an image or font arriving), since scrolling asks for
     /// them on every frame.
-    private static let syncScript = mappingScript + """
+    static let syncScript = mappingScript + """
         window.syncPins = null;
+        // Where the last sync left the page, and the editor position it was for.
+        window.syncState = null;
         function measurePins() {
             const pins = [];
             for (const element of document.querySelectorAll("[data-line]")) {
@@ -85,8 +104,14 @@ struct NewsletterWebView: NSViewRepresentable {
             }
             return { pins, end: document.documentElement.scrollHeight };
         }
-        window.syncScroll = function (y, anchor, height, lineTops, smoothing) {
-            window.lastSync = [y, anchor, height, lineTops, smoothing];
+        // The preview can also be scrolled by hand; carry on from there.
+        function adoptHandScroll() {
+            const state = window.syncState;
+            if (state && Math.abs(window.scrollY - state.page) > 1) state.page = window.scrollY;
+        }
+        window.syncScroll = function (position) {
+            const { scroll, caret, followsCaret, caretTurns, pastEdge, height, lineTops, smoothing } = position;
+            if (window.syncPins) adoptHandScroll();
             window.syncPins ??= measurePins();
             // The first line, not the editor's top margin, pairs with the top of the page.
             const points = [[lineTops.length ? lineTops[0] : 0, 0]];
@@ -98,11 +123,32 @@ struct NewsletterWebView: NSViewRepresentable {
                 if (pin.line - 1 < lineTops.length) add(lineTops[pin.line - 1], pin.top);
             }
             add(height, window.syncPins.end);
-            window.scrollTo(0, smoothMap(points, y, smoothing) - anchor * window.innerHeight);
+            const end = Math.max(0, window.syncPins.end - window.innerHeight);
+            const clamp = y => Math.min(Math.max(0, y), end);
+            const pageFor = point => clamp(smoothMap(points, point.y, smoothing) - point.anchor * window.innerHeight);
+
+            const state = window.syncState;
+            const scrolled = pageFor(scroll);
+            let page = scrolled;
+            if (caret && (followsCaret || (state && caretTurns !== state.position.caretTurns))) {
+                page = pageFor(caret);
+            } else if (state) {
+                // Where the last scroll position belongs now, in case the page or the text has changed since.
+                const from = pageFor(state.position.scroll);
+                const inStep = Math.abs(state.page - state.scrolled) < 0.5;
+                page = followScroll(inStep ? from : clamp(state.page), from, scrolled, end);
+            }
+            if (state && !followsCaret) {
+                // As fast as the page moves, on average, when the editor does scroll.
+                const speed = height > 0 ? Math.max(1, window.syncPins.end / height) : 1;
+                page = clamp(page + (pastEdge - state.position.pastEdge) * speed);
+            }
+            window.syncState = { position, page, scrolled };
+            window.scrollTo(0, page);
         };
         function remeasure() {
             window.syncPins = null;
-            if (window.lastSync) window.syncScroll(...window.lastSync);
+            if (window.syncState) window.syncScroll(window.syncState.position);
         }
         window.addEventListener("resize", remeasure);
         window.addEventListener("load", remeasure);
@@ -122,13 +168,13 @@ struct NewsletterWebView: NSViewRepresentable {
                 if (styles[index].textContent !== style.textContent) styles[index].textContent = style.textContent;
             });
         }
+        adoptHandScroll();
         document.body.replaceWith(doc.body);
         window.syncPins = null;
-        window.syncScroll(y, anchor, height, lineTops, smoothing);
+        window.syncScroll(position);
         // Images can briefly have no height while they decode; line up again once they have one.
         await Promise.all(Array.from(document.images, image => image.decode().catch(() => {})));
-        window.syncPins = null;
-        window.syncScroll(...window.lastSync);
+        remeasure();
         """
 
     func makeCoordinator() -> Coordinator {
@@ -193,8 +239,12 @@ struct NewsletterWebView: NSViewRepresentable {
         }
 
         static func arguments(for position: ScrollLink.Position) -> [String: Any] {
-            ["y": position.y, "anchor": position.anchor, "height": position.height,
-             "lineTops": position.lineTops, "smoothing": position.smoothing]
+            func point(_ point: ScrollLink.Point) -> [String: Any] { ["y": point.y, "anchor": point.anchor] }
+            return ["position": [
+                "scroll": point(position.scroll), "caret": position.caret.map(point) ?? NSNull(),
+                "followsCaret": position.followsCaret, "caretTurns": position.caretTurns, "pastEdge": position.pastEdge,
+                "height": position.height, "lineTops": position.lineTops, "smoothing": position.smoothing,
+            ] as [String: Any]]
         }
 
         private func sync(_ webView: WKWebView) {
@@ -204,7 +254,7 @@ struct NewsletterWebView: NSViewRepresentable {
                 return
             }
             isSyncing = true
-            webView.callAsyncJavaScript("window.syncScroll(y, anchor, height, lineTops, smoothing)",
+            webView.callAsyncJavaScript("window.syncScroll(position)",
                                         arguments: Self.arguments(for: scrollLink.position), in: nil, in: .page) { _ in
                 self.isSyncing = false
                 if self.needsSync {
