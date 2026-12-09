@@ -82,30 +82,34 @@ Drama ({{14.5}}%) and Comedy ({{11.0}}%) led the genres again.
 
 Last year there were six awards. This year there are a lot more, and to keep it fair, I drew a line: you're in the running if you watched **100 hours** or more in 2026. That's {{21}} of you (I don't count), and every one of you gets an award. Some are impressive. Some are… concerning. All of them are real.
 
-* **🏃 Marathon Runner: Charles Murphy.** **{{1,249}} hours**, or {{52}} straight days of content. Charles actually led eight awards this year; the other seven are in the February newsletter.
-* **📅 Every Single Day: Gage Passick.** Pressed play on **{{310}} of {{365}} days** in 2026.
-* **😂 Comedy Champion: Dan Kurtz.** **{{451}} hours** of comedy, more than anyone. Gage was next at {{395}}.
-* **🏝️ The Islander: Shane Williamson.** **{{143}} hours** of reality TV, {{120}} of them on _Love Island_ (every version). Nobody else was close: next was {{92}} hours.
-* **📈 Most Improved: Luke Wescott.** From {{67}} hours in 2025 to **{{472}}** in 2026.
-* **🔁 Repeat Offender: Ed Edell.** Watched _Project Hail Mary_ **{{23}} times**. Ed, are you okay?
-* **🏕️ Superfan: Alex Brinson.** **{{40}} hours** of _Alone_. The next most anyone else watched was {{3}}.
-* **⏩ The Speedrun: Anthony Delgado.** All of _Friends_ in **{{27}} days**.
-* **🌆 Prime Timer: Alix Theofiledes.** **{{73}}%** of plays started between 7 and 11 PM. Appointment television lives on.
-* **📺 The Binger: Anna Sanderson.** **{{34}} episodes** in a single day, on {{February 21st}}.
-* **🦉 Night Owl: Maddie Nau.** **{{45}}%** of plays started between midnight and 5 AM.
-* **🚀 Breakout: Blake Driskell.** {{3}} hours in 2025, **{{237}}** in 2026. That's {{78}} times as much.
-* **🗾 Japanese-Language Champion: Gabby Marroquin.** **{{101}} hours** of Japanese-language TV and movies, more than anyone.
-* **📡 Day One: Scottie Cohen.** Watched **{{33}}%** of new episodes within a day of their airing.
-* **👯 Taste Twins: Elyzhaa Mitchell-Curtis and Luke Allison.** **{{20}} titles** in common, and the most similar taste of any two people on the server.
-* **💬 Subtitle Superfan: Andrew Appel.** Subtitles on **{{98}}%** of the time.
-* **🌺 Superfan: Ryan Warden.** **{{20}} hours** of _The White Lotus_. Nobody else watched more than one.
-* **⏳ The Long Game: Nik Geoly.** Requested _The Emperor's New Groove_ and pressed play **{{755}} days** later. Worth the wait?
-* **⚡ The Pouncer: Jason Sutton.** A median of **{{12}} minutes** from requesting a movie to pressing play.
-* **🛋️ The Freeloader: Hennessey Jones.** **{{107}} hours** watched, **zero** requests. Thanks for keeping the rest of us honest.
+[awards]
+🏃 | Marathon Runner | Charles Murphy | **{{1,249}} hours**, or {{52}} straight days of content. Charles actually led eight awards this year; the other seven are in the February newsletter.
+📅 | Every Single Day | Gage Passick | Pressed play on **{{310}} of {{365}} days** in 2026.
+😂 | Comedy Champion | Dan Kurtz | **{{451}} hours** of comedy, more than anyone. Gage was next at {{395}}.
+🏝️ | The Islander | Shane Williamson | **{{143}} hours** of reality TV, {{120}} of them on _Love Island_ (every version). Nobody else was close: next was {{92}} hours.
+📈 | Most Improved | Luke Wescott | From {{67}} hours in 2025 to **{{472}}** in 2026.
+🔁 | Repeat Offender | Ed Edell | Watched _Project Hail Mary_ **{{23}} times**. Ed, are you okay?
+🏕️ | Superfan | Alex Brinson | **{{40}} hours** of _Alone_. The next most anyone else watched was {{3}}.
+⏩ | The Speedrun | Anthony Delgado | All of _Friends_ in **{{27}} days**.
+🌆 | Prime Timer | Alix Theofiledes | **{{73}}%** of plays started between 7 and 11 PM. Appointment television lives on.
+📺 | The Binger | Anna Sanderson | **{{34}} episodes** in a single day, on {{February 21st}}.
+🦉 | Night Owl | Maddie Nau | **{{45}}%** of plays started between midnight and 5 AM.
+🚀 | Breakout | Blake Driskell | {{3}} hours in 2025, **{{237}}** in 2026. That's {{78}} times as much.
+🗾 | Japanese-Language Champion | Gabby Marroquin | **{{101}} hours** of Japanese-language TV and movies, more than anyone.
+📡 | Day One | Scottie Cohen | Watched **{{33}}%** of new episodes within a day of their airing.
+👯 | Taste Twins | Elyzhaa Mitchell-Curtis and Luke Allison | **{{20}} titles** in common, and the most similar taste of any two people on the server.
+💬 | Subtitle Superfan | Andrew Appel | Subtitles on **{{98}}%** of the time.
+🌺 | Superfan | Ryan Warden | **{{20}} hours** of _The White Lotus_. Nobody else watched more than one.
+⏳ | The Long Game | Nik Geoly | Requested _The Emperor's New Groove_ and pressed play **{{755}} days** later. Worth the wait?
+⚡ | The Pouncer | Jason Sutton | A median of **{{12}} minutes** from requesting a movie to pressing play.
+🛋️ | The Freeloader | Hennessey Jones | **{{107}} hours** watched, **zero** requests. Thanks for keeping the rest of us honest.
+[/awards]
 
 And one award that goes to a title instead of a person:
 
-* **🏆 Request of the Year: _Love Island USA_, requested by Gabby Nau.** **{{217}} hours** across {{7}} viewers, the most-watched show of the year.
+[awards]
+🏆 | Request of the Year | _Love Island USA_, requested by Gabby Nau | **{{217}} hours** across {{7}} viewers, the most-watched show of the year.
+[/awards]
 
 ## New: Picked for You
 
