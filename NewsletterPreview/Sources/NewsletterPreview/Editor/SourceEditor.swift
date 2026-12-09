@@ -151,12 +151,27 @@ struct SourceEditor: NSViewRepresentable {
             if lineTops == nil { lineTops = Self.lineTops(in: textView) }
             let visible = scrollView.contentView.bounds
             let height = textView.frame.height
-            let scrollable = max(0, height - visible.height)
-            let anchor = ScrollLink.anchor(scrolledFromTop: visible.minY, scrolledFromBottom: scrollable - visible.minY,
-                                           visibleHeight: visible.height)
-            let y = min(max(0, visible.minY + anchor * visible.height), height)
-            scrollLink.update(ScrollLink.Position(y: y, anchor: anchor, height: height, lineTops: lineTops ?? [],
-                                                  smoothing: visible.height * ScrollLink.smoothingShare))
+            let target = ScrollLink.target(visibleTop: visible.minY, visibleHeight: visible.height, textHeight: height,
+                                           caretY: Self.caretY(in: textView))
+            scrollLink.update(ScrollLink.Position(y: target.y, anchor: target.anchor, height: height,
+                                                  lineTops: lineTops ?? [], smoothing: target.smoothing))
+        }
+
+        /// The top of the insertion point's line, in points from the top of the text.
+        static func caretY(in textView: NSTextView) -> Double? {
+            guard let window = textView.window else { return nil }
+            let range = NSRange(location: textView.selectedRange().location, length: 0)
+            let onScreen = textView.firstRect(forCharacterRange: range, actualRange: nil)
+            guard onScreen != .zero else { return nil }
+            return textView.convert(window.convertFromScreen(onScreen), from: nil).minY
+        }
+
+        /// Clicking or arrowing to another line moves the insertion point,
+        /// which the preview follows when the text barely scrolls.
+        func textViewDidChangeSelection(_ notification: Notification) {
+            guard let textView = notification.object as? NSTextView,
+                  let scrollView = textView.enclosingScrollView else { return }
+            reportScroll(of: scrollView)
         }
 
         /// Where each source line starts in the text view. TextKit 2 lays text out

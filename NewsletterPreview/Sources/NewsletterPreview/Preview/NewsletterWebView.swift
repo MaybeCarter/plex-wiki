@@ -68,7 +68,7 @@ struct NewsletterWebView: NSViewRepresentable {
 
     /// Scrolls the page to match the editor. Each data-line marker pairs a
     /// source line's start in the editor with its start on the page; the top
-    /// of the editor pairs with the top of the page (the front matter is the
+    /// of the first line pairs with the top of the page (the front matter is the
     /// header) and the end with the end. Installed on every page load. The page
     /// positions are measured once and kept until something moves them (a
     /// rebuild, a resize, an image or font arriving), since scrolling asks for
@@ -88,7 +88,8 @@ struct NewsletterWebView: NSViewRepresentable {
         window.syncScroll = function (y, anchor, height, lineTops, smoothing) {
             window.lastSync = [y, anchor, height, lineTops, smoothing];
             window.syncPins ??= measurePins();
-            const points = [[0, 0]];
+            // The first line, not the editor's top margin, pairs with the top of the page.
+            const points = [[lineTops.length ? lineTops[0] : 0, 0]];
             function add(x, top) {
                 const [lastX, lastTop] = points[points.length - 1];
                 if (x > lastX && top > lastTop) points.push([x, top]);

@@ -21,7 +21,10 @@ final class ScrollLink {
     }
 
     /// The averaging window, as a share of the editor's visible height.
-    static let smoothingShare = 0.3
+    nonisolated static let smoothingShare = 0.3
+    /// How far the editor has to scroll, as a share of its visible height,
+    /// before its scroll position alone decides what the preview shows.
+    nonisolated static let caretFadeShare = 0.5
 
     private(set) var position = Position(y: 0, anchor: 0, height: 0, lineTops: [], smoothing: 0)
     /// The preview's hook for following along.
@@ -31,6 +34,33 @@ final class ScrollLink {
         guard newPosition != position else { return }
         position = newPosition
         onChange?(newPosition)
+    }
+
+    /// What the preview matches. Usually that's a point the scroll position
+    /// picks. But text that fits in the editor, or nearly, barely scrolls, so
+    /// its scroll position says little about which part you're working on,
+    /// while the preview can be many screens long. There the insertion point
+    /// picks instead, so the preview shows the line you're editing. The switch
+    /// fades in over `caretFadeShare` of a screen of scrolling, so the preview
+    /// doesn't jump when an edit makes the text just too long to fit.
+    nonisolated static func target(visibleTop: Double, visibleHeight: Double, textHeight: Double,
+                                   caretY: Double?) -> (y: Double, anchor: Double, smoothing: Double) {
+        let scrollable = max(0, textHeight - visibleHeight)
+        let anchor = Self.anchor(scrolledFromTop: visibleTop, scrolledFromBottom: scrollable - visibleTop,
+                            visibleHeight: visibleHeight)
+        let scrolled = (y: visibleTop + anchor * visibleHeight, anchor: anchor,
+                        smoothing: visibleHeight * smoothingShare)
+        var blended = scrolled
+        if let caretY, visibleHeight > 0 {
+            let share = max(0, 1 - scrollable / (caretFadeShare * visibleHeight))
+            let caretAnchor = min(max(0, (caretY - visibleTop) / visibleHeight), 1)
+            // No averaging for the insertion point: it should land on its own line.
+            blended = (y: scrolled.y + share * (caretY - scrolled.y),
+                       anchor: scrolled.anchor + share * (caretAnchor - scrolled.anchor),
+                       smoothing: scrolled.smoothing * (1 - share))
+        }
+        blended.y = min(max(0, blended.y), textHeight)
+        return blended
     }
 
     /// Where in the editor's height to match the preview: the middle, sliding

@@ -36,6 +36,37 @@ struct ScrollLinkTests {
         #expect(ScrollLink.anchor(scrolledFromTop: 0, scrolledFromBottom: 0, visibleHeight: 800) == 0)
     }
 
+    @Test func textThatFitsFollowsTheInsertionPoint() {
+        // 600 points of text in an 800-point editor: it can't scroll, so the
+        // line being edited, 400 points down, sits halfway down both windows.
+        let target = ScrollLink.target(visibleTop: 0, visibleHeight: 800, textHeight: 600, caretY: 400)
+        #expect(target.y == 400)
+        #expect(target.anchor == 0.5)
+        #expect(target.smoothing == 0)
+    }
+
+    @Test func longTextFollowsTheScrollPositionOnly() {
+        let withCaret = ScrollLink.target(visibleTop: 1000, visibleHeight: 800, textHeight: 5000, caretY: 1100)
+        let without = ScrollLink.target(visibleTop: 1000, visibleHeight: 800, textHeight: 5000, caretY: nil)
+        #expect(withCaret == without)
+        #expect(without.y == 1400)
+        #expect(without.anchor == 0.5)
+        #expect(without.smoothing == 240)
+    }
+
+    @Test func textGrowingPastTheWindowDoesNotJump() {
+        // Typing near the middle until the text no longer fits: the editor
+        // stays scrolled to the top, and the preview hands over gradually.
+        let targets = stride(from: 600.0, through: 1600, by: 1).map {
+            ScrollLink.target(visibleTop: 0, visibleHeight: 800, textHeight: $0, caretY: 400)
+        }
+        #expect(targets.first?.y == 400)
+        #expect(targets.last?.y == 0)
+        #expect(zip(targets, targets.dropFirst()).allSatisfy {
+            abs($1.y - $0.y) <= 1.000001 && abs($1.anchor - $0.anchor) < 0.01 && abs($1.smoothing - $0.smoothing) < 1
+        })
+    }
+
     @MainActor @Test func onlyRealChangesReachThePreview() {
         let link = ScrollLink()
         var received: [ScrollLink.Position] = []
