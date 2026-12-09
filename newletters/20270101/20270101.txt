@@ -1,0 +1,134 @@
+---
+date: Jan 2027
+subtitle: 2026: The Year in Review
+preheader: Hyperdrive streamed more hours in 2026 than there are hours in a year, plus awards for (almost) everyone and a new row made just for you.
+closing: Happy 2027!
+signature: — Carter
+---
+
+Happy New Year, everyone!
+
+Last January I said the numbers from 2025 were kind of staggering. I take it back. 2025 was the warm-up.
+
+## Every Hour of the Year
+
+There are 8,760 hours in a year. On **December 6th**, Hyperdrive passed 8,760 hours of playback for 2026, with three and a half weeks still to go. By New Year's Eve we'd reached:
+
+[stats]
+{{9,250}} | hours streamed | in 2026, up {{52}}% from 2025
+[/stats]
+
+If one TV had been playing Hyperdrive since midnight on January 1st and never stopped, it would have run out of year before it ran out of things we watched. Last year we made it about two-thirds of the way there.
+
+[img] hours-2025-vs-2026.png | | A bar chart of hours streamed: 2025 reached {{6,064}} hours, short of a dashed line at 8,760, the hours in a year. 2026 reached {{9,250}} hours, passing the line on December 6.
+
+But the part I'm proudest of isn't the total. It's _who_ watched. In past years, a handful of you did most of the heavy lifting. In 2026, the watching spread out:
+
+[stats]
+{{172}} h | the median viewer | up from {{67}} hours in 2025
+{{22}} | of you watched 100+ hours | up from {{12}}
+[/stats]
+
+The top three viewers went from {{45}}% of all watch time to {{35}}%, and {{29}} of the 30 people who streamed in 2025 came back in 2026.
+
+So what changed? **You started watching each other's requests.** Hours spent on something _someone else_ requested more than doubled, from {{1,589}} to {{3,708}} (+{{133}}%), while hours on your own requests grew {{38}}% and hours on everything else grew {{37}}%. That's {{62}}% of the year's growth coming from things other people asked for. And {{37}}% of everything we watched in 2026 was requested in an earlier year. The library you've all been building is paying off.
+
+## The Big Picture
+
+[data]
+{{13,100}} | plays
+{{7,350}} | titles played
+{{33}} | people streaming
+{{1,045}} | requests
+[/data]
+
+[data]
+{{785}} | movies watched
+{{415}} | shows watched
+{{5,950}} | episodes watched
+[/data]
+
+## The Year in Chapters
+
+Here's all of 2026, one square per day. The brighter the square, the more we watched that day.
+
+[img] calendar.png | The striped days are the move, when Hyperdrive was offline. | Every day of 2026 as a square, colored by hours watched, from none to {{49}} hours. Nearly every day is filled in; the only gap is a few striped days around the move in late November.
+
+**January** set the record for the biggest month in Hyperdrive history: **{{956}} hours**, and {{nothing since has topped it}}.
+
+[img] months-2025-vs-2026.png | | A line chart of hours streamed each month, 2026 in blue and 2025 in grey. 2026 starts at a record {{956}} hours in January and stays above 2025 until {{November}}.
+
+**Spring and summer** belonged to _Project Hail Mary_. {{13}} of you finished it, for {{99.6}} hours in all, and {{29}} of those plays were rewatches. (More on the person behind {{23}} of them in a minute.)
+
+**June 29th** was the _Obsession_ night. The file landed at 7:30 PM, and by 9:48 Charles, Dan and Luke Allison had all pressed play. Ten of you finished it within four days, and it reached eight viewers faster than anything else this year: **2.1 days**.
+
+**August 9th** was the busiest day Hyperdrive has ever had: **49.5 hours** of playback, **66 plays**, and **15 of you** streaming. Shane led the day with 11.8 hours. Charles, somehow, didn't press play once.
+
+**October 15th** was Hyperdrive's third birthday. The very first thing it ever played, back in 2023, was the unaired pilot of _The Selection_. The first thing anyone _else_ played was Clay's _Barbie_, eleven days later. We celebrated with the second-busiest day ever on October 16th: **48.2 hours**.
+
+**Late November** was the move. Hyperdrive went dark for about six and a half days, and the first thing anyone played once it was back was Ed's _Elemental_, for the 15th time this year.
+
+**December** was Christmas. {{We watched X hours of Christmas movies, against 92 in all of 2025. The most-watched was ___.}}
+
+## What We Watched
+
+The movie of the year was **_Project Hail Mary_**, which led both on viewers ({{13}}) and on hours. It was followed by **_Obsession_**, **_The Housemaid_** and **_Spider-Man: Brand New Day_**.
+
+For TV, **_Love Island USA_** led on hours, with **{{217}} hours** from {{7}} of you. But the show that reached the most people was **_Euphoria_**, with {{10}} viewers.
+
+Drama ({{14.5}}%) and Comedy ({{11.0}}%) led the genres again.
+
+## The Awards
+
+Last year there were six awards. This year there are a lot more, and to keep it fair, I drew a line: you're in the running if you watched **100 hours** or more in 2026. That's {{21}} of you (I don't count), and every one of you gets an award. Some are impressive. Some are… concerning. All of them are real.
+
+* **🏃 Marathon Runner: Charles Murphy.** **{{1,249}} hours**, or {{52}} straight days of content. Charles actually led eight awards this year; the other seven are in the February newsletter.
+* **📅 Every Single Day: Gage Passick.** Pressed play on **{{310}} of {{365}} days** in 2026.
+* **😂 Comedy Champion: Dan Kurtz.** **{{451}} hours** of comedy, more than anyone. Gage was next at {{395}}.
+* **🏝️ The Islander: Shane Williamson.** **{{143}} hours** of reality TV, {{120}} of them on _Love Island_ (every version). Nobody else was close: next was {{92}} hours.
+* **📈 Most Improved: Luke Wescott.** From {{67}} hours in 2025 to **{{472}}** in 2026.
+* **🔁 Repeat Offender: Ed Edell.** Watched _Project Hail Mary_ **{{23}} times**. Ed, are you okay?
+* **🏕️ Superfan: Alex Brinson.** **{{40}} hours** of _Alone_. The next most anyone else watched was {{3}}.
+* **⏩ The Speedrun: Anthony Delgado.** All of _Friends_ in **{{27}} days**.
+* **🌆 Prime Timer: Alix Theofiledes.** **{{73}}%** of plays started between 7 and 11 PM. Appointment television lives on.
+* **📺 The Binger: Anna Sanderson.** **{{34}} episodes** in a single day, on {{February 21st}}.
+* **🦉 Night Owl: Maddie Nau.** **{{45}}%** of plays started between midnight and 5 AM.
+* **🚀 Breakout: Blake Driskell.** {{3}} hours in 2025, **{{237}}** in 2026. That's {{78}} times as much.
+* **🗾 Japanese-Language Champion: Gabby Marroquin.** **{{101}} hours** of Japanese-language TV and movies, more than anyone.
+* **📡 Day One: Scottie Cohen.** Watched **{{33}}%** of new episodes within a day of their airing.
+* **👯 Taste Twins: Elyzhaa Mitchell-Curtis and Luke Allison.** **{{20}} titles** in common, and the most similar taste of any two people on the server.
+* **💬 Subtitle Superfan: Andrew Appel.** Subtitles on **{{98}}%** of the time.
+* **🌺 Superfan: Ryan Warden.** **{{20}} hours** of _The White Lotus_. Nobody else watched more than one.
+* **⏳ The Long Game: Nik Geoly.** Requested _The Emperor's New Groove_ and pressed play **{{755}} days** later. Worth the wait?
+* **⚡ The Pouncer: Jason Sutton.** A median of **{{12}} minutes** from requesting a movie to pressing play.
+* **🛋️ The Freeloader: Hennessey Jones.** **{{107}} hours** watched, **zero** requests. Thanks for keeping the rest of us honest.
+
+And one award that goes to a title instead of a person:
+
+* **🏆 Request of the Year: _Love Island USA_, requested by Gabby Nau.** **{{217}} hours** across {{7}} viewers, the most-watched show of the year.
+
+## New: Picked for You
+
+You might have noticed two new rows on your Plex home screen, just below Popular Movies: **Picked for You**, one for movies and one for TV. They're yours alone, built from what you've been watching, and they'll keep changing as you do.
+
+Here's why I set them up. When I dug into this year's numbers, I found that older titles almost never spread on their own. Once something has been on Hyperdrive for six months, one person finishing it hardly ever leads anyone else to it. It has to be put in front of you.
+
+And there's a lot worth putting in front of you. **{{1,123}} of the {{3,027}} movies** on Hyperdrive have never been played, and neither have **{{185}} of the {{864}} shows**. That includes _The Shawshank Redemption_, _GoodFellas_, _Saving Private Ryan_, _Seven Samurai_ and _City of God_, and on the TV side _The Wire_, _Seinfeld_, _Columbo_, _Dark_ and _Shōgun_. No pressure. They'll be there when you're ready.
+
+I'll check in on how the new rows are working in February.
+
+## Thank You
+
+Running Hyperdrive is still one of my favorite hobbies, and 2026 was its best year yet because so many of you made it part of yours. Thanks for watching, for requesting, for putting up with the move, and for watching each other's requests.
+
+There's more where this came from. February's newsletter will have the rest of the awards (Charles, brace yourself) and some deeper cuts from the year's numbers.
+
+Here's to another year of questionable viewing decisions.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2027
+[/footer]
