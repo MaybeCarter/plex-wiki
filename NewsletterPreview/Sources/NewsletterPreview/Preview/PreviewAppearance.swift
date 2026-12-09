@@ -15,6 +15,15 @@ enum PreviewAppearance: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The segment's tooltip.
+    var help: String {
+        switch self {
+        case .automatic: "Match your Mac's appearance"
+        case .light: "Preview in Light Mode"
+        case .dark: "Preview in Dark Mode"
+        }
+    }
+
     var systemImage: String {
         switch self {
         case .automatic: "circle.lefthalf.filled"

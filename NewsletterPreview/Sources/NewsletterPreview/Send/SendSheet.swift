@@ -41,7 +41,7 @@ struct SendSheet: View {
                 }
             }
         } message: {
-            Text("Everyone is BCC'd, so nobody sees anyone else's address.")
+            Text("Recipients are BCC'd, so they can't see each other's addresses.")
         }
     }
 
@@ -49,10 +49,10 @@ struct SendSheet: View {
     private var content: some View {
         switch send.phase {
         case .loading:
-            ProgressView("Getting your users from Tautulli…")
+            ProgressView("Loading users from Tautulli…")
         case .failed(let message):
             ContentUnavailableView {
-                Label("Couldn't Load Your Users", systemImage: "person.crop.circle.badge.exclamationmark")
+                Label("Couldn't Load Users", systemImage: "person.crop.circle.badge.exclamationmark")
             } description: {
                 Text(message)
             } actions: {
@@ -98,7 +98,7 @@ struct SendSheet: View {
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 Button("Select All") { send.setAll(true) }
-                Button("Select None") { send.setAll(false) }
+                Button("Deselect All") { send.setAll(false) }
             }
             Spacer()
             if send.isSending {
@@ -113,9 +113,9 @@ struct SendSheet: View {
             }
             Button("Cancel", role: .cancel) { dismiss() }
                 .keyboardShortcut(.cancelAction)
-            Button("Send Test to Me") { Task { await send.sendTest() } }
+            Button("Send Test") { Task { await send.sendTest() } }
                 .disabled(send.isSending || send.subject.trimmingCharacters(in: .whitespaces).isEmpty)
-                .help("Sends just to you, with \u{201C}Test:\u{201D} in front of the subject")
+                .help("Send only to yourself, with \u{201C}Test:\u{201D} before the subject")
             Button(sendTitle) { isConfirming = true }
                 .keyboardShortcut(.defaultAction)
                 .disabled(!send.canSend)
@@ -143,7 +143,7 @@ struct SendSheet: View {
         let missing = send.missingEmails
         if !missing.isEmpty {
             let names = missing.map(\.name).formatted(.list(type: .and))
-            return ("No valid email for \(names), so they'll be skipped.", true)
+            return ("No valid email address for \(names). They'll be skipped.", true)
         }
         return nil
     }
@@ -174,7 +174,7 @@ private struct EmailField: View {
     var body: some View {
         HStack(spacing: 6) {
             TextField("Email", text: $override,
-                      prompt: Text(recipient.plexEmail.isEmpty ? "No email in Plex" : recipient.plexEmail))
+                      prompt: Text(recipient.plexEmail.isEmpty ? "No Plex email" : recipient.plexEmail))
                 .labelsHidden()
                 .textFieldStyle(.plain)
                 .textContentType(.emailAddress)
@@ -185,12 +185,12 @@ private struct EmailField: View {
                     .buttonStyle(.borderless)
                     .foregroundStyle(.secondary)
                     .help(recipient.plexEmail.isEmpty
-                          ? "Clear this email"
-                          : "Go back to their Plex email, \(recipient.plexEmail)")
+                          ? "Clear the address"
+                          : "Use their Plex email, \(recipient.plexEmail)")
             }
         }
         .help(recipient.isOverridden
-              ? "Replaces their Plex email\(recipient.plexEmail.isEmpty ? "" : ", \(recipient.plexEmail)")"
-              : "Type an email here to send their newsletters there instead")
+              ? "Sends here instead of their Plex email\(recipient.plexEmail.isEmpty ? "" : ", \(recipient.plexEmail)")"
+              : "Type an address to send their newsletters there instead")
     }
 }

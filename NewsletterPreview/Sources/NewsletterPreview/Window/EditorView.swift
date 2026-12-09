@@ -26,7 +26,7 @@ struct EditorView: View {
     var body: some View {
         PersistentSplitView(autosaveName: "EditorPreviewSplit", minimumWidth: 320) {
             VStack(spacing: 0) {
-                FormatBar(editor: editor, blocks: model.syntax.blocks)
+                FormatBar(editor: editor, blocks: model.syntax.blocks) { model.isShowingTopThree = true }
                 SourceEditor(text: $document.text, controller: editor, ignoredWords: ignoredWords,
                              scrollLink: scrollLink)
             }
@@ -61,6 +61,11 @@ struct EditorView: View {
         }
         .sheet(isPresented: $model.isShowingSend) {
             SendSheet(preview: model, subject: defaultSubject)
+        }
+        .sheet(isPresented: $model.isShowingTopThree) {
+            TopThreeSheet(preview: model, folder: fileURL?.deletingLastPathComponent()) { snippet in
+                editor.insertSnippet(snippet)
+            }
         }
         .onDisappear {
             model.close()

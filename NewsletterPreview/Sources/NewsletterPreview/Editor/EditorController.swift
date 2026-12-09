@@ -197,6 +197,12 @@ final class EditorController {
         }
     }
 
+    /// Inserts finished lines (like the top three's images and captions) after
+    /// the current line, with the cursor after them.
+    func insertSnippet(_ snippet: String) {
+        insertOnOwnLines(snippet, placeholder: "")
+    }
+
     /// Inserts `[img] path | Caption` lines at `location` (or after the
     /// current line), with the first caption selected. Paths are relative to
     /// the newsletter so they resolve in the exported .html too.

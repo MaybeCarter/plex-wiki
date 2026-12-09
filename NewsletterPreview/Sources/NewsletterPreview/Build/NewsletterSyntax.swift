@@ -1,7 +1,7 @@
 import Foundation
 
 /// The themes and blocks build_newsletter.py supports, as its describe()
-/// reports them. The theme picker and Insert Block menu are built from this,
+/// reports them. The theme picker and block menus are built from this,
 /// so adding a block to the script adds it to the app too.
 struct NewsletterSyntax: Decodable, Equatable, Sendable {
     struct Theme: Decodable, Equatable, Identifiable, Sendable {

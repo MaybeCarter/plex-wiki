@@ -20,6 +20,14 @@ enum PreviewWidth: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The segment's tooltip.
+    var help: String {
+        switch self {
+        case .desktop: "Preview at desktop width"
+        case .phone: "Preview at phone width"
+        }
+    }
+
     var systemImage: String {
         switch self {
         case .desktop: "desktopcomputer"

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One item per block the script offers; shared by the format bar's menu and Format > Insert Block.
+/// One item per block the script offers; shared by the format bar's Insert Block menu and the Insert menu.
 struct InsertBlockItems: View {
     let editor: EditorController
     let blocks: [NewsletterSyntax.Block]

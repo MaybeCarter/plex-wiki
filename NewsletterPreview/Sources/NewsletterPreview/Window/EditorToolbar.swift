@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The window toolbar: the theme in the middle, the preview controls on the right.
-/// Each of these is also in the menu bar (Format > Theme, View, File > Export HTML
+/// Each of these is also in the menu bar (Format > Theme, View, File > Export as HTML
 /// and Send Newsletter).
 struct EditorToolbar: ToolbarContent {
     let themes: [NewsletterSyntax.Theme]
@@ -16,10 +16,10 @@ struct EditorToolbar: ToolbarContent {
                 ForEach(themes) { theme in
                     Text(theme.label)
                         .tag(theme.name)
+                        .help(Self.help(forTheme: theme.name))
                 }
             }
             .pickerStyle(.segmented)
-            .help("Amber for regular issues, red for an outage, green once it's fixed")
         }
         // Without this the toolbar packs the controls below in beside the theme picker.
         ToolbarSpacer(.flexible)
@@ -29,25 +29,35 @@ struct EditorToolbar: ToolbarContent {
                     Label(width.label, systemImage: width.systemImage)
                         // Icon-only segments otherwise read the symbol's own name, like "Do Not Disturb" for the moon.
                         .accessibilityLabel(width.label)
+                        .help(width.help)
                 }
             }
             .pickerStyle(.segmented)
-            .help("Preview width")
 
             Picker("Preview Appearance", selection: $previewAppearance) {
                 ForEach(PreviewAppearance.allCases) { appearance in
                     Label(appearance.label, systemImage: appearance.systemImage)
                         .accessibilityLabel(appearance.label)
+                        .help(appearance.help)
                 }
             }
             .pickerStyle(.segmented)
-            .help("Preview the email's light or dark design, or follow the app")
 
-            Button("Export HTML", systemImage: "square.and.arrow.up", action: model.export)
-                .help("Write the .html next to the newsletter")
+            Button("Export as HTML", systemImage: "square.and.arrow.up", action: model.export)
+                .help("Save an HTML copy next to the newsletter")
 
             Button("Send Newsletter", systemImage: "paperplane") { model.isShowingSend = true }
-                .help("Email the newsletter to your Plex users")
+                .help("Email this newsletter to your Plex users")
+        }
+    }
+
+    /// What each of build_newsletter.py's themes is for.
+    private static func help(forTheme name: String) -> String {
+        switch name {
+        case "default": "Amber design, for regular issues"
+        case "outage": "Red design, for when Hyperdrive is down"
+        case "resolved": "Green design, for when it's back up"
+        default: ""
         }
     }
 }

@@ -130,7 +130,7 @@ actor BuildWorker {
     func build(_ source: String, folder: URL? = nil) async throws(WorkerError) -> Output {
         let response = try await send(Request(src: source, folder: folder?.path))
         guard let html = response.html else {
-            throw .failed(response.error?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Unknown build error")
+            throw .failed(response.error?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "The newsletter couldn't be built.")
         }
         return Output(html: html, warnings: response.warnings ?? [])
     }
@@ -149,7 +149,7 @@ actor BuildWorker {
     }
 
     private func send(_ request: Request) async throws(WorkerError) -> Response {
-        guard !isWaiting else { throw .failed("The previous build hasn't finished yet.") }
+        guard !isWaiting else { throw .failed("The last build hasn't finished yet.") }
         isWaiting = true
         defer { isWaiting = false }
 
@@ -203,6 +203,6 @@ actor BuildWorker {
             return "build_newsletter.py took longer than \(timeout.formatted(.units(allowed: [.seconds], width: .wide))) and was stopped. Check it for an infinite loop."
         }
         let message = errors.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        return message.isEmpty ? "The newsletter build process stopped unexpectedly." : message
+        return message.isEmpty ? "The newsletter script quit unexpectedly." : message
     }
 }

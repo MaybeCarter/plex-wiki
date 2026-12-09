@@ -16,9 +16,12 @@ struct NewsletterPreviewApp: App {
             // Find, Spelling and Grammar, Substitutions and the rest of the
             // standard Edit menu items the text view supports.
             TextEditingCommands()
+            // The standard Format menu, whose contents FormatCommands replaces.
+            TextFormattingCommands()
             FileCommands()
             FormatCommands()
             ViewCommands()
+            InsertCommands()
         }
     }
 }

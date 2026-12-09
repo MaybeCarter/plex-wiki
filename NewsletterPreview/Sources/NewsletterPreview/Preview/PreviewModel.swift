@@ -16,12 +16,14 @@ final class PreviewModel {
     private(set) var errorMessage: String?
     /// From the last successful build.
     private(set) var warnings: [BuildWarning] = []
-    /// What the script supports, for the theme picker and Insert Block menu.
+    /// What the script supports, for the theme picker and the block menus.
     private(set) var syntax = NewsletterSyntax.fallback
     /// A short-lived confirmation, like "Exported June.html".
     private(set) var status = ""
     /// Whether the Send window is open.
     var isShowingSend = false
+    /// Whether the Most Watched window is open.
+    var isShowingTopThree = false
 
     private var text = ""
     private var sourceURL: URL?
@@ -61,6 +63,13 @@ final class PreviewModel {
         return url
     }
 
+    /// make_top_three.py, beside build_newsletter.py.
+    var topThreeScriptURL: URL? {
+        guard let url = scriptURL?.deletingLastPathComponent().appending(path: "make_top_three.py"),
+              FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return url
+    }
+
     func update(text: String, sourceURL: URL?) {
         self.text = text
         self.sourceURL = sourceURL
@@ -88,7 +97,7 @@ final class PreviewModel {
 
     func rebuild() {
         guard let scriptURL else {
-            errorMessage = "Couldn't find build_newsletter.py. Save this newsletter in the script's folder, or in a folder inside it."
+            errorMessage = "Can't find build_newsletter.py. Save the newsletter in the folder with the script, or in a folder inside it."
             return
         }
         guard !isBuilding else {
@@ -103,7 +112,7 @@ final class PreviewModel {
                 worker = try BuildWorker(scriptURL: scriptURL)
                 needsSyntax = true
             } catch {
-                errorMessage = "Couldn't start python3: \(error.localizedDescription)"
+                errorMessage = "Couldn't start Python. \(error.localizedDescription)"
                 return
             }
         }

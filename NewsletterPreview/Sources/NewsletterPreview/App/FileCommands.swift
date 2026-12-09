@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// File > Export HTML and Send Newsletter, after Save.
+/// File > Export as HTML and Send Newsletter, after Save.
 struct FileCommands: Commands {
     @FocusedValue(\.previewModel) private var model
 
     var body: some Commands {
         CommandGroup(after: .saveItem) {
             Divider()
-            Button("Export HTML", action: export)
+            Button("Export as HTML", action: export)
                 .disabled(model == nil)
             Button("Send Newsletter…") { model?.isShowingSend = true }
                 .keyboardShortcut("d", modifiers: [.command, .shift])

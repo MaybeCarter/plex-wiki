@@ -45,7 +45,7 @@ final class SendModel {
     func load() async {
         phase = .loading
         guard let script = preview.sendScriptURL else {
-            phase = .failed("Couldn't find send_newsletter.py next to build_newsletter.py.")
+            phase = .failed("Can't find send_newsletter.py. It needs to be in the same folder as build_newsletter.py.")
             return
         }
         do {
@@ -57,7 +57,7 @@ final class SendModel {
             recipients = try JSONDecoder().decode([Recipient].self, from: Data(output.output.utf8))
             phase = .ready
         } catch let error as DecodingError {
-            phase = .failed("The user list came back in a shape the app didn't expect. (\(error))")
+            phase = .failed("The user list from send_newsletter.py isn't in the expected format. (\(error))")
         } catch {
             phase = .failed(error.localizedDescription)
         }
@@ -92,7 +92,7 @@ final class SendModel {
             try RecipientSettings.save(recipients)
             saveError = nil
         } catch {
-            saveError = "Couldn't save your choices: \(error.localizedDescription)"
+            saveError = "Couldn't save your changes. \(error.localizedDescription)"
         }
     }
 
@@ -111,7 +111,7 @@ final class SendModel {
         do {
             try JSONSerialization.data(withJSONObject: people).write(to: file, options: .atomic)
         } catch {
-            finish("Couldn't write the recipient list: \(error.localizedDescription)", isError: true)
+            finish("Couldn't prepare the recipient list. \(error.localizedDescription)", isError: true)
             return false
         }
         // The addresses don't need to stay on disk once it's gone.
@@ -123,7 +123,7 @@ final class SendModel {
     @discardableResult
     private func run(_ mode: [String], success: (ScriptRunner.Output) -> String) async -> Bool {
         guard let script = preview.sendScriptURL else {
-            finish("Couldn't find send_newsletter.py next to build_newsletter.py.", isError: true)
+            finish("Can't find send_newsletter.py. It needs to be in the same folder as build_newsletter.py.", isError: true)
             return false
         }
         isSending = true
