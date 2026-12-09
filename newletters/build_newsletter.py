@@ -332,7 +332,7 @@ STYLES = {
     'awards':       "margin:6px 0 26px;",
     'award':        "background-color:{tint};border-radius:16px;",
     'award-gap':    "height:8px;font-size:0;line-height:0;",
-    'award-icon':   "padding:17px 0 17px 20px;font-size:26px;line-height:1.2;",
+    'award-icon':   "padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;",
     'award-text':   "padding:18px 22px 18px 14px;",
     'award-text-solo': "padding:18px 22px;",
     'award-name':   "font-size:17px;line-height:1.35;font-weight:600;color:{ink};",
@@ -656,7 +656,7 @@ def render_awards(args, lines):
             f'<div style="{S("px","award-winner")}">{inline(winner, strong_style=strong)}</div>' if winner else '',
             f'<div style="{S("px","award-detail")}">{inline(detail, strong_style=strong)}</div>' if detail else '',
         ])
-        icon = f'<td width="46" valign="top" style="{S("award-icon")}">{emoji}</td>' if emoji else ''
+        icon = f'<td width="46" valign="middle" style="{S("award-icon")}">{emoji}</td>' if emoji else ''
         pad = S('award-text') if emoji else S('award-text-solo')
         rows.append(f'''                <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('award'))}">
