@@ -74,6 +74,7 @@ struct EditorView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(0.5))
                 model.checkScriptForChanges()
+                model.checkImagesForChanges()
             }
         }
     }

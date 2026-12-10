@@ -31,6 +31,8 @@ final class PreviewModel {
     private var needsRebuild = false
     private var needsSyntax = true
     private var scriptModificationDate: Date?
+    /// The image files in the last successful build.
+    private var images = PreviewImages()
     private var worker: BuildWorker?
     private var statusTask: Task<Void, Never>?
 
@@ -88,6 +90,15 @@ final class PreviewModel {
         scriptModificationDate = date
     }
 
+    /// Rebuilds when an image in the newsletter is replaced, added or removed.
+    func checkImagesForChanges() {
+        let current = images.current
+        guard current != images else { return }
+        // Noted now, so a build that fails isn't tried again until the next change.
+        images = current
+        rebuild()
+    }
+
     /// Stops Python and removes this window's temporary files. Call when the window closes.
     func close() {
         stopWorker()
@@ -138,7 +149,7 @@ final class PreviewModel {
         }
     }
 
-    private func apply(_ result: Result<BuildWorker.Output, BuildWorker.WorkerError>, from worker: BuildWorker,
+    private func apply(_ result: Result<Compiled, BuildWorker.WorkerError>, from worker: BuildWorker,
                        baseDirectory: URL, outputURL: URL) {
         // On failure, keep showing the last good render underneath the error.
         switch result {
@@ -146,6 +157,7 @@ final class PreviewModel {
             errorMessage = nil
             warnings = output.warnings
             html = output.html
+            images = output.images
             self.baseDirectory = baseDirectory
             previewURL = outputURL
             revision += 1
@@ -212,11 +224,18 @@ final class PreviewModel {
         }
     }
 
+    private struct Compiled {
+        let html: String
+        let warnings: [BuildWarning]
+        let images: PreviewImages
+    }
+
     private nonisolated static func compile(text: String, worker: BuildWorker, baseDirectory: URL,
-                                            output: URL) async -> Result<BuildWorker.Output, BuildWorker.WorkerError> {
+                                            output: URL) async -> Result<Compiled, BuildWorker.WorkerError> {
         do {
             let built = try await worker.build(text, folder: baseDirectory)
             var html = built.html
+            let images = PreviewImages.stamp(&html, relativeTo: baseDirectory)
             // The preview lives in a temp folder, so point relative image paths
             // back at the newsletter's own folder.
             if let head = html.range(of: "<head>") {
@@ -224,7 +243,7 @@ final class PreviewModel {
             }
             // The web view's first load reads this file; later updates use the string.
             try? write(html, to: output)
-            return .success(BuildWorker.Output(html: html, warnings: built.warnings))
+            return .success(Compiled(html: html, warnings: built.warnings, images: images))
         } catch {
             return .failure(error)
         }
