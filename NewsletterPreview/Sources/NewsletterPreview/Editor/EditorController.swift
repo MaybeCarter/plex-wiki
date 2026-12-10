@@ -19,6 +19,7 @@ final class EditorController {
     func bold() { toggleInline("**", placeholder: "bold text") }
     func italic() { toggleInline("_", placeholder: "italic text") }
     func strikethrough() { toggleInline("~~", placeholder: "struck text") }
+    func code() { toggleInline("`", placeholder: "code") }
 
     /// Wraps the selection in `marker`, or removes the marker if it's already there.
     private func toggleInline(_ marker: String, placeholder: String) {

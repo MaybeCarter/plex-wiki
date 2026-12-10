@@ -18,6 +18,7 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║  NORMAL MARKDOWN that works:                                               ║
 ║    **bold**        _italic_        [link text](https://url)                ║
 ║    ~~strikethrough~~                                                       ║
+║    `code`               ← shown exactly as typed: no bold, links or HTML   ║
 ║    Blank line = new paragraph. Single line breaks are joined together.     ║
 ║    * bullet  (or - bullet)        1. numbered step  2. next step           ║
 ║    > A quote                      ← lines starting with > make a quote;    ║
@@ -268,6 +269,10 @@ STYLES = {
     'closing': "margin:28px 0 2px;font-size:17px;line-height:1.6;color:{text};",
     'signoff': "margin:0 0 44px;font-size:17px;line-height:1.6;font-weight:600;color:{ink};",
     'link':    "color:{deep};text-decoration:underline;",
+    # `code`. Sized to the text around it, with its own colors so it reads on
+    # panels and buttons too. Short code stays on one line.
+    'code':    "font-family:ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:0.88em;font-style:normal;letter-spacing:0;color:{text};background-color:{hairline};border-radius:5px;padding:2px 5px;",
+    'code-short': "white-space:nowrap;",
     'list':    "margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.6;color:{text};",
     # A list inside a list item, and a paragraph after it in the same item.
     'list-nested': "margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.6;color:{text};",
@@ -373,9 +378,10 @@ def TBL(extra=''):
 
 
 # ---------------------------------------------------------------------------
-# Inline markdown: **bold**, _italic_/*italic*, [text](url). Raw HTML and
-# entities (e.g. &nbsp;) pass through untouched. Links and bold can take a
-# context-specific style (body vs. payment row).
+# Inline markdown: **bold**, _italic_/*italic*, `code`, [text](url). Raw HTML
+# and entities (e.g. &nbsp;) pass through untouched, except that HTML inside
+# `code` is shown as typed. Links and bold can take a context-specific style
+# (body vs. payment row).
 # ---------------------------------------------------------------------------
 # Footnotes for the newsletter being built: name -> number, in the order the
 # references appear, and name -> text from the [^name]: lines.
@@ -388,8 +394,25 @@ def footnote_ref(match):
     return f'<sup style="vertical-align:super;font-size:0.75em;line-height:0;">{number}</sup>'
 
 
+def code_span(code):
+    # Entities still work, since &#124; is how a block's text gets a literal pipe.
+    shown = re.sub(r'&(?!#?\w+;)', '&amp;', code).replace('<', '&lt;').replace('>', '&gt;')
+    # Longer code has to be able to wrap on a phone.
+    short = len(html.unescape(shown)) <= 24
+    return f'<code style="{S("code", "code-short") if short else S("code")}">{shown}</code>'
+
+
 def inline(text, link_style=None, strong_style="font-weight:600;"):
     ls = link_style if link_style is not None else S('link')
+    # Code comes out first and goes back last, so nothing below changes it.
+    # Private-use characters hold its place.
+    codes = []
+
+    def hold_code(match):
+        codes.append(code_span(match.group(1)))
+        return f'\ue000{len(codes) - 1}\ue001'
+
+    text = re.sub(r'`([^`]+)`', hold_code, text)
     text = re.sub(r'\[\^([^\]\s]+)\]', footnote_ref, text)
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
                   lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer" style="{ls}">{m.group(1)}</a>', text)
@@ -405,7 +428,7 @@ def inline(text, link_style=None, strong_style="font-weight:600;"):
     # expand the line height (keeps list/footnote spacing even).
     text = text.replace('<sup>', '<sup style="vertical-align:super;font-size:0.75em;line-height:0;">')
     text = text.replace('<sub>', '<sub style="vertical-align:sub;font-size:0.75em;line-height:0;">')
-    return text
+    return re.sub('\ue000(\\d+)\ue001', lambda m: codes[int(m.group(1))], text)
 
 
 def nbsp(text):

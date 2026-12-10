@@ -35,6 +35,8 @@ enum Highlighter {
         (regex(#"\[\^[^\]\s]+\]:?"#), [.foregroundColor: NSColor.systemPurple]),
         // the (url) half of [text](url)
         (regex(#"(?<=\])\([^)\s]+\)"#), [.foregroundColor: NSColor.tertiaryLabelColor]),
+        // `code` (last, since nothing inside it counts as other formatting)
+        (regex(#"`[^`\n]+`"#), [.font: font, .foregroundColor: NSColor.systemTeal, .strikethroughStyle: 0]),
     ]
 
     static func regex(_ pattern: String) -> NSRegularExpression {

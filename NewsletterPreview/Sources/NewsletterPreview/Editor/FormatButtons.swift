@@ -13,6 +13,8 @@ struct FormatButtons: View {
             FormatButton(title: "Italic", systemImage: "italic", syntax: "_italic_   ⌘I", hint: $hint, action: editor.italic)
             FormatButton(title: "Strikethrough", systemImage: "strikethrough", syntax: "~~strikethrough~~   ⇧⌘X", hint: $hint,
                          action: editor.strikethrough)
+            FormatButton(title: "Code", systemImage: "chevron.left.forwardslash.chevron.right", syntax: "`code`   ⇧⌘C",
+                         hint: $hint, action: editor.code)
             FormatButton(title: "Add Link", systemImage: "link",
                          syntax: "[text](https://…)   ⌘K   On a line by itself, a link becomes a button.",
                          hint: $hint, action: editor.link)

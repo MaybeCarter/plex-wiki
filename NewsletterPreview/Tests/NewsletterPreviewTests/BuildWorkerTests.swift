@@ -96,6 +96,13 @@ struct BuildWorkerTests {
         let last = try #require(html.range(of: "Last"))
         #expect(last.lowerBound < signoff.lowerBound && signoff.lowerBound < ps.lowerBound)
 
+        // Code is shown as typed, and the formatting around it still works.
+        let code = try await worker.build("The `/a_b_c` API, `<b>**x**</b>`, **`y`** and `A &#124; B`. A lone ` stays.").html
+        #expect(code.range(of: #"The <code [^>]*>/a_b_c</code> API"#, options: .regularExpression) != nil)
+        #expect(code.contains(">&lt;b&gt;**x**&lt;/b&gt;</code>"))
+        #expect(code.range(of: #"<strong [^>]*><code [^>]*>y</code></strong>"#, options: .regularExpression) != nil)
+        #expect(code.contains(">A &#124; B</code>. A lone ` stays."))
+
         let output = try await worker.build("---\ndate: Jun 2026\n---\n\nHi all!\n\n[note]\nUnclosed\n")
         #expect(output.html.contains(#"data-line="5""#))
         #expect(output.html.contains("prefers-color-scheme: dark"))

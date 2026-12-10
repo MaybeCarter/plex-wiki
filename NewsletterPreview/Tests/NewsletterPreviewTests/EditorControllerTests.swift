@@ -63,6 +63,12 @@ struct EditorControllerTests {
         #expect(apply("ab", selecting: NSRange(location: 1, length: 0), controller.strikethrough) == ("a~~struck text~~b", "struck text"))
     }
 
+    @Test func codeWrapsAndUnwraps() {
+        #expect(apply("the /list API", selecting: NSRange(location: 4, length: 5), controller.code) == ("the `/list` API", "/list"))
+        #expect(apply("the `/list` API", selecting: NSRange(location: 5, length: 5), controller.code) == ("the /list API", "/list"))
+        #expect(apply("ab", selecting: NSRange(location: 1, length: 0), controller.code) == ("a`code`b", "code"))
+    }
+
     @Test func linkSelectsURLToFillIn() {
         controller.pasteboard.clearContents()
         controller.pasteboard.setString("not a url", forType: .string)

@@ -17,6 +17,8 @@ struct FormatCommands: Commands {
                 .keyboardShortcut("i")
             Button("Strikethrough") { editor?.strikethrough() }
                 .keyboardShortcut("x", modifiers: [.command, .shift])
+            Button("Code") { editor?.code() }
+                .keyboardShortcut("c", modifiers: [.command, .shift])
             Divider()
             Button("Add Link") { editor?.link() }
                 .keyboardShortcut("k")
