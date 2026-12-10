@@ -63,6 +63,7 @@ struct BuildWorkerTests {
         let output = try await worker.build("hi")
         #expect(output.html == "<p>hi</p>")
         #expect(output.warnings.isEmpty)
+        #expect(output.placeholders.isEmpty)
         await worker.stop()
     }
 
@@ -102,6 +103,13 @@ struct BuildWorkerTests {
         #expect(code.contains(">&lt;b&gt;**x**&lt;/b&gt;</code>"))
         #expect(code.range(of: #"<strong [^>]*><code [^>]*>y</code></strong>"#, options: .regularExpression) != nil)
         #expect(code.contains(">A &#124; B</code>. A lone ` stays."))
+
+        // Placeholders show in color without their braces, and are reported, unless they're code.
+        let draft = try await worker.build("Up {{52}}%, `{{x}}`, {{12} left.\n\n[img] a.png | | Shows {{9,250}} hours\n")
+        #expect(draft.placeholders == ["{{52}}", "{{", "{{9,250}}"])
+        #expect(draft.html.range(of: #"Up <span style="color:[^"]*">52</span>%, <code [^>]*>\{\{x\}\}</code>"#, options: .regularExpression) != nil)
+        #expect(draft.html.contains(#"alt="Shows 9,250 hours""#))
+        #expect(extras.placeholders.isEmpty)
 
         let output = try await worker.build("---\ndate: Jun 2026\n---\n\nHi all!\n\n[note]\nUnclosed\n")
         #expect(output.html.contains(#"data-line="5""#))

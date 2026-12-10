@@ -22,6 +22,8 @@ actor BuildWorker {
     struct Output: Sendable {
         let html: String
         let warnings: [BuildWarning]
+        /// The {{placeholders}} still in the copy, which keep it from being sent.
+        var placeholders: [String] = []
     }
 
     private struct Request: Encodable {
@@ -34,12 +36,13 @@ actor BuildWorker {
     private struct Response: Decodable {
         let html: String?
         let warnings: [BuildWarning]?
+        let placeholders: [String]?
         let syntax: NewsletterSyntax?
         let error: String?
     }
 
     /// Reads one JSON request per line and answers with one JSON line:
-    /// {"src": ...} → {"html": ..., "warnings": [...]} and
+    /// {"src": ...} → {"html": ..., "warnings": [...], "placeholders": [...]} and
     /// {"describe": true} → {"syntax": ...}, or {"error": traceback}.
     /// Uses build_preview() and describe() when the script has them, and passes
     /// the folder only to a build_preview() that takes one, so older copies of
@@ -70,6 +73,8 @@ actor BuildWorker {
                     folder = {"folder": request["folder"]} if takes_folder and request.get("folder") else {}
                     html, warnings = module.build_preview(request["src"], **folder)
                     reply = {"html": html, "warnings": warnings}
+                    if hasattr(module, "placeholders"):
+                        reply["placeholders"] = module.placeholders(request["src"], **folder)
                 else:
                     reply = {"html": module.build(request["src"])}
             except Exception:
@@ -132,7 +137,7 @@ actor BuildWorker {
         guard let html = response.html else {
             throw .failed(response.error?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "The newsletter couldn't be built.")
         }
-        return Output(html: html, warnings: response.warnings ?? [])
+        return Output(html: html, warnings: response.warnings ?? [], placeholders: response.placeholders ?? [])
     }
 
     /// The themes and blocks the script supports, or nil if it's an older copy without describe().

@@ -19,6 +19,8 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║    **bold**        _italic_        [link text](https://url)                ║
 ║    ~~strikethrough~~                                                       ║
 ║    `code`               ← shown exactly as typed: no bold, links or HTML   ║
+║    {{1,249}}            ← a placeholder: red in the app's preview, and the  ║
+║                           newsletter can't go out until they're gone       ║
 ║    Blank line = new paragraph. Single line breaks are joined together.     ║
 ║    * bullet  (or - bullet)        1. numbered step  2. next step           ║
 ║    > A quote                      ← lines starting with > make a quote;    ║
@@ -394,7 +396,42 @@ def footnote_ref(match):
     return f'<sup style="vertical-align:super;font-size:0.75em;line-height:0;">{number}</sup>'
 
 
+# {{Placeholders}} are numbers and copy still to be filled in. The preview
+# shows them in red at their finished size, without the braces; these
+# private-use characters mark where each one starts and ends until the page is
+# built. An exported newsletter keeps the braces, and send_newsletter.py won't
+# send it to everyone while there are any.
+PLACEHOLDER = re.compile(r'\{\{(?=[^{}|\n]*[^{}|\s])([^{}|\n]+)\}\}')
+PLACEHOLDER_START, PLACEHOLDER_END = '\ue002', '\ue003'
+# Preview only, so it can rely on WebKit for the light and dark colors.
+PLACEHOLDER_STYLE = 'color:light-dark(#D70015, #FF5F57);'
+
+
+def mark_placeholders(src):
+    return PLACEHOLDER.sub(rf'{PLACEHOLDER_START}\1{PLACEHOLDER_END}', src)
+
+
+def without_marks(text):
+    return text.replace(PLACEHOLDER_START, '').replace(PLACEHOLDER_END, '')
+
+
+def show_placeholders(page):
+    # Inside a tag (an image's description), there's nothing to color.
+    page = re.sub(r'<[^>]*>', lambda m: without_marks(m.group(0)), page)
+    return (page.replace(PLACEHOLDER_START, f'<span style="{PLACEHOLDER_STYLE}">')
+                .replace(PLACEHOLDER_END, '</span>'))
+
+
+def find_placeholders(page):
+    """The {{placeholders}} in a finished (not preview) newsletter, unfinished
+    ones like {{12} included. Braces in `code` are meant to be there."""
+    page = re.sub(r'<(style|code)\b.*?</\1>', '', page, flags=re.S)
+    return [html.unescape(re.sub(r'<[^>]+>', '', found))
+            for found in re.findall(r'\{\{.*?\}\}|\{\{|\}\}', page)]
+
+
 def code_span(code):
+    code = code.replace(PLACEHOLDER_START, '{{').replace(PLACEHOLDER_END, '}}')
     # Entities still work, since &#124; is how a block's text gets a literal pipe.
     shown = re.sub(r'&(?!#?\w+;)', '&amp;', code).replace('<', '&lt;').replace('>', '&gt;')
     # Longer code has to be able to wrap on a phone.
@@ -534,7 +571,8 @@ STORAGE_UNITS = {'KB': 1e-9, 'MB': 1e-6, 'GB': 1e-3, 'TB': 1, 'PB': 1e3}
 
 def storage_amount(text):
     """'38.6 TB' (or '38.6&nbsp;TB') as a number of TB and its unit."""
-    match = re.fullmatch(r'([\d,.]+)(?:\s|&nbsp;)*([KMGTP]B)?', text.strip(), re.I)
+    amount = without_marks(text).replace('{{', '').replace('}}', '')
+    match = re.fullmatch(r'([\d,.]+)(?:\s|&nbsp;)*([KMGTP]B)?', amount.strip(), re.I)
     if not match:
         raise ValueError(f'[storage] couldn\'t read "{text}". Write sizes like 38.6 TB.')
     unit = (match.group(2) or 'TB').upper()
@@ -723,7 +761,7 @@ def unbreakable_width(fragment, style):
     """About how wide, in px, the longest run of `fragment` that can't wrap is
     when set in STYLES[style]. A no-break space keeps words in one run."""
     size = int(re.search(r'font-size:(\d+)px', STYLES[style]).group(1))
-    text = html.unescape(re.sub(r'<[^>]+>', '', fragment))
+    text = without_marks(html.unescape(re.sub(r'<[^>]+>', '', fragment)))
     return max((sum(map(glyph_em, word)) for word in text.split(' ')), default=0) * size * 1.04
 
 
@@ -1401,6 +1439,8 @@ def collect_footnotes(body, first_line, warnings):
 def render(src, preview=False, warnings=None, folder=None, local_headers=False):
     global FOLDER, LOCAL_HEADERS
     FOLDER, LOCAL_HEADERS = folder, local_headers
+    if preview:
+        src = mark_placeholders(src)
     meta, body = parse_meta(src)
     set_theme(meta.get('theme', ''))
     first_line = src[:len(src) - len(body)].count('\n') + 1
@@ -1431,8 +1471,9 @@ def render(src, preview=False, warnings=None, folder=None, local_headers=False):
                                for line, html_ in pieces]
         fragments, ps_fragments = mark(fragments), mark(ps_fragments)
     ps_html = '\n\n'.join(html_ for _, html_ in ps_fragments)
-    return add_dark_mode(build_head(meta) + '\n\n'.join(html_ for _, html_ in fragments)
+    page = add_dark_mode(build_head(meta) + '\n\n'.join(html_ for _, html_ in fragments)
                          + build_tail(meta, footer, preview, ps_html))
+    return show_placeholders(page) if preview else page
 
 
 def build(src, folder=None):
@@ -1445,6 +1486,11 @@ def build_preview(src, folder=None):
     warnings = []
     html_out = render(src, preview=True, warnings=warnings, folder=folder)
     return html_out, warnings
+
+
+def placeholders(src, folder=None):
+    """For the preview app: the {{placeholders}} that would go out in the email."""
+    return find_placeholders(render(src, folder=folder))
 
 
 def describe():

@@ -92,6 +92,19 @@ struct SendSheet: View {
     }
 
     private var footer: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            // On its own line, so it's never cut short to fit beside the buttons.
+            if let message = statusMessage {
+                Text(message.text)
+                    .foregroundStyle(message.isError ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            buttons
+        }
+    }
+
+    private var buttons: some View {
         HStack(spacing: 12) {
             if send.phase == .ready {
                 Text("\(send.receiving.count) of \(send.recipients.count) selected")
@@ -105,12 +118,6 @@ struct SendSheet: View {
                 ProgressView()
                     .controlSize(.small)
             }
-            if let message = statusMessage {
-                Text(message.text)
-                    .foregroundStyle(message.isError ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
-                    .lineLimit(2)
-                    .textSelection(.enabled)
-            }
             Button("Cancel", role: .cancel) { dismiss() }
                 .keyboardShortcut(.cancelAction)
             Button("Send Test") { Task { await send.sendTest() } }
@@ -119,6 +126,7 @@ struct SendSheet: View {
             Button(sendTitle) { isConfirming = true }
                 .keyboardShortcut(.defaultAction)
                 .disabled(!send.canSend)
+                .help(send.placeholderMessage ?? "")
         }
     }
 
@@ -132,13 +140,17 @@ struct SendSheet: View {
         return "Send \u{201C}\(send.subject)\u{201D} to \(count) \(count == 1 ? "person" : "people")?"
     }
 
-    /// The last send's outcome, or else a heads-up about checked rows with no email.
+    /// The last send's outcome, or else what's keeping it from going out, or
+    /// a heads-up about checked rows with no email.
     private var statusMessage: (text: String, isError: Bool)? {
         if let result = send.result {
             return (result, send.resultIsError)
         }
         if let saveError = send.saveError {
             return (saveError, true)
+        }
+        if let message = send.placeholderMessage {
+            return (message, true)
         }
         let missing = send.missingEmails
         if !missing.isEmpty {

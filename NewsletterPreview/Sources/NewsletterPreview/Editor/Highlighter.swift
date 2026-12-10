@@ -35,6 +35,8 @@ enum Highlighter {
         (regex(#"\[\^[^\]\s]+\]:?"#), [.foregroundColor: NSColor.systemPurple]),
         // the (url) half of [text](url)
         (regex(#"(?<=\])\([^)\s]+\)"#), [.foregroundColor: NSColor.tertiaryLabelColor]),
+        // {{placeholder}}, including one in an image's description, which the preview can't show
+        (regex(#"\{\{[^\n]*?\}\}"#), [.foregroundColor: NSColor.systemRed]),
         // `code` (last, since nothing inside it counts as other formatting)
         (regex(#"`[^`\n]+`"#), [.font: font, .foregroundColor: NSColor.systemTeal, .strikethroughStyle: 0]),
     ]

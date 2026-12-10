@@ -16,6 +16,8 @@ final class PreviewModel {
     private(set) var errorMessage: String?
     /// From the last successful build.
     private(set) var warnings: [BuildWarning] = []
+    /// The {{placeholders}} still in the copy, from the last successful build.
+    private(set) var placeholders: [String] = []
     /// What the script supports, for the theme picker and the block menus.
     private(set) var syntax = NewsletterSyntax.fallback
     /// A short-lived confirmation, like "Exported June.html".
@@ -156,6 +158,7 @@ final class PreviewModel {
         case .success(let output):
             errorMessage = nil
             warnings = output.warnings
+            placeholders = output.placeholders
             html = output.html
             images = output.images
             self.baseDirectory = baseDirectory
@@ -227,6 +230,7 @@ final class PreviewModel {
     private struct Compiled {
         let html: String
         let warnings: [BuildWarning]
+        let placeholders: [String]
         let images: PreviewImages
     }
 
@@ -243,7 +247,8 @@ final class PreviewModel {
             }
             // The web view's first load reads this file; later updates use the string.
             try? write(html, to: output)
-            return .success(Compiled(html: html, warnings: built.warnings, images: images))
+            return .success(Compiled(html: html, warnings: built.warnings, placeholders: built.placeholders,
+                                     images: images))
         } catch {
             return .failure(error)
         }

@@ -35,8 +35,17 @@ final class SendModel {
     var missingEmails: [Recipient] { recipients.filter { $0.include && !$0.hasValidEmail } }
 
     var canSend: Bool {
-        phase == .ready && !isSending && !receiving.isEmpty
+        phase == .ready && !isSending && !receiving.isEmpty && preview.placeholders.isEmpty
             && !subject.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    /// Why it can't go to everyone yet, if there are {{placeholders}} left.
+    var placeholderMessage: String? { Self.placeholderMessage(for: preview.placeholders) }
+
+    static func placeholderMessage(for placeholders: [String]) -> String? {
+        guard !placeholders.isEmpty else { return nil }
+        guard placeholders.count <= 3 else { return "\(placeholders.count) placeholders still to fill in before you can send." }
+        return "Fill in \(placeholders.formatted(.list(type: .and))) before you can send."
     }
 
     // MARK: Loading

@@ -16,7 +16,8 @@ Given a .txt, it exports the .html first, as the app's Export button does.
 --everyone BCCs you and every checked Tautulli user, after you confirm. Who is
            checked, and any replacement emails, are set in the app's Send window.
            The To line is left empty ("undisclosed-recipients"), so nobody
-           sees anyone else's address, yours included.
+           sees anyone else's address, yours included. Won't send while the
+           newsletter still has {{placeholders}}; --test will.
 --list     prints who --everyone would send to, and sends nothing.
 --save     writes the message to a .eml file instead of sending it.
 
@@ -137,6 +138,14 @@ class TextVersion(HTMLParser):
         text = re.sub(r'\x01\s*|\s*\x02', '~', ''.join(self.parts))
         lines = [line.strip() for line in text.replace('\xa0', ' ').splitlines()]
         return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip() + '\n'
+
+
+def check_finished(html_path, subject):
+    """Stops if there are {{placeholders}} left in what's about to go to everyone."""
+    left = nl.find_placeholders(html_path.read_text(encoding='utf-8')) + nl.find_placeholders(subject)
+    if left:
+        some = ', '.join(left[:5]) + (f' and {len(left) - 5} more' if len(left) > 5 else '')
+        sys.exit(f'Not sent. {len(left)} placeholder{"" if len(left) == 1 else "s"} still to fill in: {some}')
 
 
 def plain_text(html):
@@ -367,6 +376,9 @@ def main():
         args.save.write_bytes(bytes(message))
         print(f'Saved {args.save}')
         return
+
+    if not args.test:
+        check_finished(html_path, subject)
 
     account, password = keychain_login()
     if args.test:

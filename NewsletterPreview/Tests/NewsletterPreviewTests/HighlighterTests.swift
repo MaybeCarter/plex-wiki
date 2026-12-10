@@ -19,6 +19,13 @@ struct HighlighterTests {
         #expect(color(of: text, at: text.distance(of: "Inside")) != .systemPurple)
     }
 
+    @Test func placeholdersStandOut() {
+        let text = "**{{1,249}} hours** and `{{x}}`"
+        #expect(color(of: text, at: text.distance(of: "1,249")) == .systemRed)
+        #expect(color(of: text, at: text.distance(of: "hours")) == .textColor)
+        #expect(color(of: text, at: text.distance(of: "x")) == .systemTeal)
+    }
+
     @Test func codeIsNotOtherFormatting() {
         let storage = NSTextStorage(string: "a `**b** ~~c~~` **d**")
         Highlighter.apply(to: storage)
