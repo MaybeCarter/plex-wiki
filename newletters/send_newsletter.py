@@ -17,7 +17,8 @@ Given a .txt, it exports the .html first, as the app's Export button does.
            checked, and any replacement emails, are set in the app's Send window.
            The To line is left empty ("undisclosed-recipients"), so nobody
            sees anyone else's address, yours included. Won't send while the
-           newsletter still has {{placeholders}}; --test will.
+           newsletter still has {{placeholders}}; --test will, showing them in
+           red without the braces, like the app's preview.
 --list     prints who --everyone would send to, and sends nothing.
 --save     writes the message to a .eml file instead of sending it.
 
@@ -148,15 +149,36 @@ def check_finished(html_path, subject):
         sys.exit(f'Not sent. {len(left)} placeholder{"" if len(left) == 1 else "s"} still to fill in: {some}')
 
 
+def redden_placeholders(html):
+    """For a test: {{placeholders}} in red without the braces, like the app's
+    preview. Only the emailed copy changes. The exported .html keeps its braces,
+    which is what check_finished looks for."""
+    # Mail apps don't all know light-dark(), which the preview uses.
+    html = html.replace('</head>', '<style>@media (prefers-color-scheme: dark) '
+                        '{ .todo { color: #FF5F57 !important; } }</style>\n</head>', 1)
+
+    def redden(match):
+        piece = match.group(0)
+        if re.match(r'<(style|code|title)\b', piece):
+            return piece
+        if piece.startswith('<'):   # an image's description: nothing to color
+            return re.sub(r'\{\{([^{}]+)\}\}', r'\1', piece)
+        return f'<span class="todo" style="color:#D70015;">{piece[2:-2]}</span>'
+
+    return re.sub(r'<(style|code|title)\b.*?</\1>|<[^>]*>|\{\{[^{}]*[^{}\s][^{}]*\}\}', redden, html, flags=re.S)
+
+
 def plain_text(html):
     parser = TextVersion()
     parser.feed(html)
     return parser.text()
 
 
-def build_message(html_path, subject, to=(), bcc=()):
+def build_message(html_path, subject, to=(), bcc=(), test=False):
     """With no `to`, the To line names nobody, and only the Bcc list gets it."""
     html = html_path.read_text(encoding='utf-8')
+    if test:
+        html = redden_placeholders(html)
     folder = html_path.resolve().parent
     images = {}
 
@@ -382,7 +404,7 @@ def main():
 
     account, password = keychain_login()
     if args.test:
-        message = build_message(html_path, f'Test: {subject}', to=[account])
+        message = build_message(html_path, f'Test: {subject}', to=[account], test=True)
         send(message, account, password)
         print(f'Sent "Test: {subject}" to {account}')
         return
