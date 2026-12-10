@@ -14,14 +14,16 @@ and compresses the images with pngquant if it's installed (brew install pngquant
     python3 make_top_three.py --ytd --count 10     # the year's top ten
     python3 make_top_three.py --list               # the top ten of each, to pick from
 
-The ranking comes from Tautulli's play history, so any window works, not just
-"the last N days". --by picks what counts: viewers (the default), plays, or
-hours watched. A viewer is someone who finished it, or for a show finished an
-episode, as Tautulli counts watched (85% by default). Ties go to whichever
-people watched more fully, counting each person once through at most, so
-rewatching doesn't help and a start someone gave up on helps a little. --skip
-leaves an item out by its Plex rating key (--list shows them) and the next
-one moves up.
+The ranking is the Wrapped report's own (top_titles in wrapped.py on Hyperdrive),
+so the images and the report always agree, whatever the window. It counts Movies
+and TV through yesterday, from the nightly merged database, which also knows when
+Plex renamed something, so plays under an old name count with the new one. --by
+picks what counts: viewers (the default), plays, or hours watched. A viewer is
+someone who finished it, or for a show finished an episode, as Tautulli counts
+watched (85% by default). Ties go to whichever people watched more fully, counting
+each person once through at most, so rewatching doesn't help and a start someone
+gave up on helps a little. --skip leaves an item out by its Plex rating key
+(--list shows them) and the next one moves up.
 
 Posters come from Kometa's asset folders on Hyperdrive, matched by TMDB or
 TVDB ID, never from Plex: Plex's copies have Kometa's overlays drawn on them.
@@ -249,10 +251,10 @@ def save(image, path):
 
 # MARK: Ranking
 
-# Runs on Hyperdrive (its Python 3.9): ranks the window's play history and
-# finds each top item's Kometa asset. Prints JSON.
+# Runs on Hyperdrive (its Python 3.9): ranks the window with the Wrapped report's
+# top_titles and finds each top item's Kometa asset. Prints JSON.
 REMOTE_RANK = r'''
-import configparser, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import configparser, datetime, json, os, re, sqlite3, sys, urllib.error, urllib.parse, urllib.request
 args = json.loads(sys.argv[1])
 config = configparser.ConfigParser(interpolation=None)
 config.read(os.path.expanduser('~/Library/Application Support/Tautulli/config.ini'))
@@ -271,45 +273,24 @@ def progress(fraction, message):
     """Tells the Mac how far along this is, as 0 to 1."""
     print(f'progress {fraction:.3f} {message}', file=sys.stderr, flush=True)
 
-rows, start = [], 0
 progress(0, 'Reading the play history…')
-while True:
-    params = dict(start=start, length=1000, after=args['since'])
-    if args.get('until'):
-        params['before'] = args['until']
-    data = api('get_history', **params)
-    page = data['data']
-    rows += page
-    start += len(page)
-    total = data.get('recordsFiltered') or start
-    progress(0.6 * min(1, start / max(total, 1)), f'Reading the play history ({start:,} of {total:,} plays)…')
-    if len(page) < 1000:
-        break
-
-tally = {'movies': {}, 'shows': {}}
-for row in rows:
-    if row.get('media_type') == 'movie':
-        kind, item, title = 'movies', row.get('rating_key'), row.get('full_title') or row.get('title')
-    elif row.get('media_type') == 'episode':
-        kind, item, title = 'shows', row.get('grandparent_rating_key'), row.get('grandparent_title')
-    else:
-        continue
-    if not item:
-        continue
-    # By title, not rating key: Plex gives an item a new key when it's added again
-    # (as everything was after the move), and plays under both should count together.
-    year = row.get('year') if kind == 'movies' else None
-    entry = tally[kind].setdefault((title or '').lower() + f' ({year})' * bool(year),
-                                   {'keys': {}, 'title': title, 'year': year, 'progress': {}, 'plays': 0, 'seconds': 0})
-    entry['keys'][str(item)] = max(entry['keys'].get(str(item), 0), int(row.get('date') or 0))
-    # How far each person got, as a fraction: 1 once Tautulli counts it as watched
-    # (85% by default, or whatever its settings say). For a show, their furthest
-    # episode, so finishing any one episode makes them a viewer.
-    done = 1.0 if row.get('watched_status') == 1 else min(float(row.get('percent_complete') or 0) / 100, 0.99)
-    user = row.get('user_id')
-    entry['progress'][user] = max(entry['progress'].get(user, 0.0), done)
-    entry['plays'] += 1
-    entry['seconds'] += int(row.get('play_duration') or row.get('duration') or 0)
+sys.path.insert(0, os.path.expanduser(args['stats']))
+sys.dont_write_bytecode = True
+try:
+    import wrapped
+    con = sqlite3.connect(f'file:{wrapped.DB}?mode=ro', uri=True)
+    built = con.execute("SELECT value FROM _build_info WHERE key = 'built_at_local'").fetchone()[0]
+except (ImportError, sqlite3.Error) as error:
+    sys.exit(f"Couldn't open the merged database in {args['stats']}: {error}")
+# The database is rebuilt early each morning, so the day before is the last whole one.
+through = datetime.date.fromisoformat(built[:10]) - datetime.timedelta(days=1)
+since = datetime.date.fromisoformat(args['since'])
+if args.get('until'):
+    through = min(through, datetime.date.fromisoformat(args['until']))
+if through < since:
+    sys.exit(f'The play history only runs through {through:%B} {through.day} so far. Choose an earlier start.')
+wrapped.window(con, through, drop_loop=True)   # the same plays the report ranks
+rankings = {kind: wrapped.top_titles(con, since, kind, args['by'], args['count']) for kind in ('movies', 'shows')}
 
 def asset_index(folder):
     index = {}
@@ -358,47 +339,38 @@ def tmdb_poster(kind, guids, title, year):
         path = found[0].get('poster_path')
     return f'https://image.tmdb.org/t/p/w780{path}' if path else None
 
-def viewers(entry):
-    """The people who watched it: got to the end of the movie, or of an episode."""
-    return sum(1 for done in entry['progress'].values() if done >= 1)
-
-def completion(entry):
-    """How fully people watched it: each person counts up to once through, so
-    rewatching adds nothing and giving up early adds a little."""
-    return sum(entry['progress'].values())
-
-order = {'viewers': lambda e: (viewers(e), completion(e), e['seconds']),
-         'plays': lambda e: (e['plays'], viewers(e), completion(e)),
-         'time': lambda e: (e['seconds'], viewers(e), completion(e))}[args['by']]
-result = {'rows': len(rows)}
-rankings = {kind: sorted(tally[kind].values(), key=order, reverse=True)[:args['count']] for kind in tally}
+result = {'through': through.isoformat(),
+          'rows': con.execute(f"SELECT COUNT(*) FROM plays WHERE part = 1 AND {wrapped.VIDEO} AND date_local >= ?",
+                              (since.isoformat(),)).fetchone()[0]}
 looked_up, to_look_up = 0, max(1, sum(len(ranked) for ranked in rankings.values()))
 for kind, folder in (('movies', 'Movies'), ('shows', 'TV Shows')):
     index = asset_index(folder)
     items = []
     for entry in rankings[kind]:
-        progress(0.6 + 0.4 * looked_up / to_look_up, f"Looking up {entry['title']}…")
+        progress(0.6 + 0.4 * looked_up / to_look_up, f"Looking up {entry['item_title']}…")
         looked_up += 1
-        rating_key, meta = metadata(entry['keys'])
+        keys = {str(key): last for key, last in entry['keys'].items()}
+        rating_key, meta = metadata(keys)
         guids = meta.get('guids') or []
         asset = next((index[g] for g in guids if g in index), None)
         poster = None
         if asset:
             poster = next((os.path.join(asset, f) for f in ('poster.png', 'poster.jpg', 'poster.jpeg', 'poster.webp')
                            if os.path.exists(os.path.join(asset, f))), None)
-        title, year = meta.get('title') or entry['title'], meta.get('year') or entry['year']
+        title, year = meta.get('title') or entry['item_title'], meta.get('year') or entry['year']
         year = int(year) if str(year or '').isdigit() else None   # Tautulli gives some as text
         poster_url = None if poster else tmdb_poster(kind, guids, title, year)
-        items.append({'key': rating_key, 'keys': sorted(entry['keys']), 'title': title, 'year': year,
-                      'viewers': viewers(entry), 'started': len(entry['progress']),
-                      'completion': round(completion(entry), 2), 'plays': entry['plays'],
-                      'hours': round(entry['seconds'] / 3600, 1), 'guids': guids,
+        items.append({'key': rating_key, 'keys': sorted(keys), 'title': title, 'year': year,
+                      'viewers': entry['v'], 'started': entry['started'],
+                      'completion': round(entry['completion'], 2), 'plays': entry['plays'],
+                      'hours': round(entry['h'], 1), 'guids': guids,
                       'poster': poster, 'poster_mtime': os.path.getmtime(poster) if poster else None,
                       'poster_url': poster_url})
     result[kind] = items
 print(json.dumps(result))
 '''
 
+STATS = '~/Docker/hyperdrive-stats'   # wrapped.py and the merged database
 KOMETA_ASSETS = '~/Docker/kometa/config/assets'
 KOMETA_CONFIG = '~/Docker/kometa/config/config.yml'   # for its TMDB key
 
@@ -448,10 +420,11 @@ def ssh(command, script=None, binary=False, span=None):
 
 
 def rank(since, until, by, count, span=(0, 1)):
-    """The most-watched movies and shows, from everyone's plays (whether or
-    not they get the newsletter). Reports progress across `span`."""
-    args = {'since': since, 'until': until, 'by': by, 'count': count,
-            'assets': KOMETA_ASSETS, 'kometa_config': KOMETA_CONFIG}
+    """The most-watched movies and shows from `since` through `until` (dates; None is
+    the latest whole day), from everyone's plays, whether or not they get the
+    newsletter. Reports progress across `span`."""
+    args = {'since': since.isoformat(), 'until': until.isoformat() if until else None, 'by': by, 'count': count,
+            'stats': STATS, 'assets': KOMETA_ASSETS, 'kometa_config': KOMETA_CONFIG}
     payload = json.dumps(args).replace("'", "'\\''")
     return json.loads(ssh(f"python3 - '{payload}'", REMOTE_RANK, span=span))
 
@@ -548,7 +521,7 @@ def main():
     window.add_argument('--since', help='first day counted, YYYY-MM-DD (default: the last newsletter)')
     window.add_argument('--days', type=int, help='count the last N days instead')
     window.add_argument('--ytd', action='store_true', help='count the year so far (from January 1)')
-    parser.add_argument('--until', help='last day counted, YYYY-MM-DD (default: today)')
+    parser.add_argument('--until', help='last day counted, YYYY-MM-DD (default: yesterday, the latest there is)')
     parser.add_argument('--by', choices=['viewers', 'plays', 'time'], default='viewers')
     parser.add_argument('--count', type=int, choices=range(1, MOST + 1), default=3, metavar='N',
                         help='how many to show, 1 to 10 (default 3)')
@@ -580,18 +553,16 @@ def main():
         if not earlier:
             sys.exit('There\'s no earlier newsletter to count from. Choose another period, or use --since or --days.')
         since = earlier[-1]
-    # Tautulli's "after" and "before" leave the day itself out.
-    after = (since - datetime.timedelta(days=1)).isoformat()
-    before = (until + datetime.timedelta(days=1)).isoformat() if until else None
 
     # Enough to pick from: five more than are shown, and at least ten.
     listed = max(10, args.count + 5)
     progress(0, 'Connecting to Hyperdrive…')
-    ranking = rank(after, before, args.by, listed + len(args.skip), span=(0.02, 0.85 if args.list else 0.5))
+    ranking = rank(since, until, args.by, listed + len(args.skip), span=(0.02, 0.85 if args.list else 0.5))
     kinds = [args.only] if args.only else list(KINDS)
     for kind in kinds:
         ranking[kind] = [item for item in ranking[kind] if not set(item['keys']) & set(args.skip)]
-    span = f"{since:%b %-d, %Y} to {(until or today):%b %-d, %Y}"
+    through = datetime.date.fromisoformat(ranking['through'])   # the last day there was
+    span = f"{since:%b %-d, %Y} to {through:%b %-d, %Y}"
 
     if args.list:
         if args.json:
@@ -599,7 +570,7 @@ def main():
                 ranking[kind] = ranking[kind][:listed]
             add_thumbnails([item for kind in kinds for item in ranking[kind]])
             progress(1, 'Done')
-            print(json.dumps({'since': since.isoformat(), 'until': (until or today).isoformat(), 'plays': ranking['rows'],
+            print(json.dumps({'since': since.isoformat(), 'until': through.isoformat(), 'plays': ranking['rows'],
                               **{kind: ranking[kind] for kind in kinds}}, indent=2))
             return
         print(f"{span}, {ranking['rows']} plays, by {args.by}\n")
