@@ -1,9 +1,9 @@
 ---
 date: Jan 2027
 subtitle: 2026 Rewind
-preheader:
+preheader: Hyperdrive streamed more hours than there are in a year, plus awards and a new Home row made just for you.
 closing: Happy streaming!
-signature: Carter
+signature: — Carter
 ---
 
 Happy New Year!
@@ -64,7 +64,7 @@ The movie of the year was **_Project Hail Mary_**, which led both on viewers ({{
 
 Movies: *Project Hail Mary*, *Obsession*, *The Housemaid*, *Michael*, *The Invite*, *The Super Mario Galaxy Movie*, *Send Help*, *Spider-Man: Brand New Day*, *Backrooms*, and *The Drama*
 
-For TV, **_Love Island USA_** led on hours, with **{{217}} hours** from {{7}} of you. But the show that reached the most people was **_Euphoria_**, with {{10}} viewers.
+For TV, **_Love Island USA_** led on hours, with **{{217}} hours** from {{7}} viewers. But the show that reached the most people was **_Euphoria_**, with {{10}} viewers.
 
 [img] top_ten_shows_2026_so_far.png | | The most-watched shows so far in 2026: 1. Euphoria (US), 2. The Pitt, 3. Abbott Elementary, 4. The Office (US), 5. Love Island USA, 6. A Knight of the Seven Kingdoms, 7. Modern Family, 8. House of the Dragon, 9. South Park, 10. New Girl
 
@@ -101,3 +101,19 @@ And one award that goes to a title instead of a person:
 [awards]
 🏆 | Request of the Year | _Love Island USA_, requested by Gabby Nau | **{{217}} hours** across {{7}} viewers, the most-watched show of the year.
 [/awards]
+
+## New: Picked for You
+
+You might have noticed two new rows on your Plex home screen: **Movies and TV Shows Picked for You**. These are unique to each user, based on watch history (using TMDb's `/recommended` API).
+
+I set them up because digging into this year's numbers revealed that recently added media gets played much more than titles that have been on Hyperdrive for more than six months.
+
+And there's a lot worth putting in front of you. **{{1,123}} of the {{3,027}} movies** on Hyperdrive have never been played, and neither have **{{185}} of the {{864}} shows**. That includes _The Shawshank Redemption_, _GoodFellas_, _Saving Private Ryan_, _Seven Samurai_ and _City of God_, and on the TV side _The Wire_, _Seinfeld_, _Columbo_, _Dark_ and _Shōgun_. No pressure. They'll be there when you're ready.
+
+[footer]
+Open Plex | https://app.plex.tv
+Request a movie or show | https://seerr.cartersanderson.com
+Server status | https://status.cartersanderson.com
+Setup guide | https://github.com/MaybeCarter/plex-wiki
+You're getting this because you stream from Hyperdrive. © 2027
+[/footer]
