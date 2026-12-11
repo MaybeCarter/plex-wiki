@@ -90,6 +90,9 @@ Gmail, AND Outlook. You never touch the HTML by hand.
 ║                          ← one line; the caption part is optional. Path is ║
 ║                            relative to the .html file (so ../images/x.png  ║
 ║                            points at plex-wiki/images), OR a full https URL.║
+║                            If chart-light.png is next to chart.png, the    ║
+║                            email shows it in light mode and chart.png in   ║
+║                            dark mode. The line stays [img] chart.png.      ║
 ║                                                                            ║
 ║    [status]              ← what's working during an outage                 ║
 ║    Plex | down                                                             ║
@@ -360,6 +363,7 @@ STYLES = {
     # image (block figure + optional caption)
     'figure':  "margin:6px 0 26px;",
     'img':     "display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;",
+    'dark-only': "display:none;max-height:0;overflow:hidden;mso-hide:all;",
     'caption': "font-size:14px;line-height:1.45;color:{muted};padding-top:10px;",
     # footer
     'footer':       "padding:0 28px 34px;",
@@ -426,6 +430,8 @@ def find_placeholders(page):
     """The {{placeholders}} in a finished (not preview) newsletter, unfinished
     ones like {{12} included. Braces in `code` are meant to be there."""
     page = re.sub(r'<(style|code)\b.*?</\1>', '', page, flags=re.S)
+    # An image's dark copy repeats its light copy's description; count it once.
+    page = re.sub(r'<div class="dark-only".*?</div>', '', page, flags=re.S)
     return [html.unescape(re.sub(r'<[^>]+>', '', found))
             for found in re.findall(r'\{\{.*?\}\}|\{\{|\}\}', page)]
 
@@ -850,6 +856,16 @@ def render_data(args, lines):
     return render_columns(cells)
 
 
+def light_version(src):
+    """The light-mode copy of an image, if there's one beside it (chart.png has
+    chart-light.png), else None. Hyperdrive's charts come in both."""
+    if FOLDER is None or re.match(r'^[a-z]+:', src):
+        return None
+    path = Path(src)
+    light = path.with_name(f'{path.stem}-light{path.suffix}')
+    return light.as_posix() if (Path(FOLDER) / light).is_file() else None
+
+
 def render_img(arg):
     parts = [p.strip() for p in arg.split('|')]
     src = parts[0]
@@ -859,9 +875,20 @@ def render_img(arg):
     alt = parts[2] if len(parts) > 2 and parts[2] else caption or 'image'
     caption_div = (f'\n                    <div style="{S("px","caption")}">{inline(caption)}</div>'
                    if caption else '')
+    alt = html.escape(alt, quote=True)
+    image = f'<img src="{src}" alt="{alt}" style="{S("img")}">'
+    light = light_version(src)
+    if light:
+        # Light shows unless the mail app follows the dark-mode rules in the
+        # head (see add_dark_mode), the same as the rest of the design. The dark
+        # one is hidden on a wrapper because Outlook ignores that on an <img>,
+        # and squeezed to nothing for Gmail's mobile site, which ignores
+        # display:none.
+        image = (f'<div class="light-only"><img src="{light}" alt="{alt}" style="{S("img")}"></div>\n'
+                 f'                    <div class="dark-only" style="{S("dark-only")}">{image}</div>')
     return f'''              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{TBL(S('figure'))}">
                 <tbody><tr><td>
-                    <img src="{src}" alt="{html.escape(alt, quote=True)}" style="{S('img')}">{caption_div}
+                    {image}{caption_div}
                 </td></tr>
               </tbody></table>'''
 
@@ -1413,6 +1440,9 @@ def add_dark_mode(page):
 
     page = re.sub(r'<[a-zA-Z][^>]*\sstyle="[^"]*"[^>]*>', tag, page)
     rules = '\n'.join(f'      .{name} {{ {declarations}; }}' for declarations, name in classes.items())
+    if 'class="dark-only"' in page:
+        rules += ('\n      .light-only { display:none !important; }'
+                  '\n      .dark-only { display:block !important;max-height:none !important;overflow:visible !important; }')
     css = f"""
   <style>
     :root {{ color-scheme: light dark; supported-color-schemes: light dark; }}
