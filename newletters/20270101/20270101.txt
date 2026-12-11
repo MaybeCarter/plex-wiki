@@ -68,6 +68,8 @@ For TV, **_Love Island USA_** led on hours, with **{{217}} hours** from {{7}} vi
 
 ## The Awards
 
+I've assigned awards for everyone who streamed at least 100 hours this year. 
+
 [awards]
 🏃 | Marathon Runner | Charles Murphy | **{{1,249}} hours**, or {{52}} straight days of content.
 

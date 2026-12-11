@@ -10,6 +10,18 @@
       td.panel2-col { display: block !important; width: auto !important; }
       td.panel2-col2 { padding-top: 0 !important; }
     }
+    @media only screen {
+      td.panel3-pair { display: block !important; width: auto !important; }
+      td.panel3-pair2 td.panel3-col { padding-top: 0 !important; }
+    }
+    @media only screen and (max-width: 474px) {
+      td.panel3-col { display: block !important; width: auto !important; }
+      td.panel3-col2 { padding-top: 0 !important; }
+    }
+    @media only screen and (max-width: 590px) {
+      td.panel4-col { display: block !important; width: auto !important; }
+      td.panel4-col2 { padding-top: 0 !important; }
+    }
   </style>
 
   <style>
@@ -22,13 +34,16 @@
       .dm5 { color:#C3CADB !important; }
       .dm6 { border-top:1px solid #1E2638 !important; }
       .dm7 { background-color:#0F1729 !important; }
-      .dm8 { color:#6E9BFF !important; }
+      .dm8 { color:#C3CADB !important;background-color:#1E2638 !important; }
+      .dm9 { color:#6E9BFF !important; }
+      .light-only { display:none !important; }
+      .dark-only { display:block !important;max-height:none !important;overflow:visible !important; }
     }
   </style>
 </head>
 <body class="dm1" style="margin:0;padding:0;background-color:#FFFFFF;-webkit-text-size-adjust:100%;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
 
-  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
+  <div style="max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;mso-hide:all;">Hyperdrive streamed more hours than there are in a year, plus annual awards, and new recommendation rows made just for you.&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm1" style="border-collapse:collapse;background-color:#FFFFFF;">
     <tbody><tr>
@@ -66,12 +81,12 @@
                 </tr>
               </tbody></table>
 
-              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">There are 8,760 hours in a year. On December 6th, Hyperdrive passed 8,760 hours of playback, with three and a half weeks still left in the year. By 11:59 PM on December 31st, we'd reached:</p>
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">There are 8,760 hours in one year. On December 6th, Hyperdrive passed 8,760 hours of playback, with three and a half weeks still left in the year. By 11:59 PM on December 31st, we'd reached:</p>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#EEF2FB;border-radius:18px;">
                 <tbody><tr>
                   <td width="100%" valign="top" class="panel1-col" style="padding:22px 24px;">
-                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:44px;font-weight:600;letter-spacing:-0.8px;color:#0E1B3D;line-height:1;">{{9,250}}</div>
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:44px;font-weight:600;letter-spacing:-0.8px;color:#0E1B3D;line-height:1;">{{8,814}}</div>
                     <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#0E1B3D;padding-top:10px;">hours streamed</div>
                     <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#5F6986;padding-top:2px;">in 2026, up {{52}}% from 2025</div>
                   </td>
@@ -80,40 +95,151 @@
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
                 <tbody><tr><td>
-                    <img src="hours-2025-vs-2026.png" alt="A bar chart of hours streamed: 2025 reached {{6,064}} hours, short of a dashed line at 8,760, the hours in a year. 2026 reached {{9,250}} hours, passing the line on December 6." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                    <div class="light-only"><img src="hours-2025-vs-2026-light.png" alt="A bar chart of hours streamed: 2025 reached 6,064 hours, short of a dashed line at 8,760, the hours in a year. 2026 reached {{9,250}} hours, passing the line on December 6." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;"></div>
+                    <div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"><img src="hours-2025-vs-2026.png" alt="A bar chart of hours streamed: 2025 reached 6,064 hours, short of a dashed line at 8,760, the hours in a year. 2026 reached {{9,250}} hours, passing the line on December 6." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;"></div>
                     <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.45;color:#5F6986;padding-top:10px;">Last year, we made it about two-thirds of the way there.</div>
                 </td></tr>
               </tbody></table>
 
-              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">However, the total itself isn't the part that I'm most excited about. It's <em>who</em> contributed to that total. Last year, just a few users did most of the heavy lifting. In 2026, everyone else</p>
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">However, what excites me most is who got us there. Last year, just a few users did most of the heavy lifting. In 2026, many more users contributed:</p>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#EEF2FB;border-radius:18px;">
                 <tbody><tr>
                   <td width="50%" valign="top" class="panel2-col" style="padding:22px 24px;">
                     <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:44px;font-weight:600;letter-spacing:-0.8px;color:#0E1B3D;line-height:1;">{{172}} h</div>
                     <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#0E1B3D;padding-top:10px;">the median viewer</div>
-                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#5F6986;padding-top:2px;">up from {{67}} hours in 2025</div>
+                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#5F6986;padding-top:2px;">up from 79 hours in 2025</div>
                   </td>
                   <td width="50%" valign="top" class="panel2-col panel2-col2" style="padding:22px 24px;">
                     <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:44px;font-weight:600;letter-spacing:-0.8px;color:#0E1B3D;line-height:1;">{{22}} people</div>
                     <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#0E1B3D;padding-top:10px;">watched 100+ hours</div>
-                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#5F6986;padding-top:2px;">up from {{12}}</div>
+                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.4;color:#5F6986;padding-top:2px;">up from 12 people in 2025</div>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">So what changed? Users still watched their own requests, but they also watched a lot more of <em>each other's</em>. Time spent on content someone else requested more than doubled, from 1,788 hours to {{3,708}}.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #E3E7F0;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#0E1B3D;">The Big Picture</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#EEF2FB;border-radius:18px;">
+                <tbody><tr>
+                  <td width="50%" valign="top" class="panel3-pair" style="padding:0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr>
+                  <td width="50%" valign="top" class="panel3-col" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{13,100}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">plays</div>
+                  </td>
+                  <td width="50%" valign="top" class="panel3-col panel3-col2" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{7,350}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">titles played</div>
+                  </td>
+                </tr></tbody></table>
+                  </td>
+                  <td width="50%" valign="top" class="panel3-pair panel3-pair2" style="padding:0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tbody><tr>
+                  <td width="50%" valign="top" class="panel3-col" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{33}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">people streamed</div>
+                  </td>
+                  <td width="50%" valign="top" class="panel3-col panel3-col2" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{1,045}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">requests</div>
+                  </td>
+                </tr></tbody></table>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;margin:6px 0 26px;background-color:#EEF2FB;border-radius:18px;">
+                <tbody><tr>
+                  <td width="33%" valign="top" class="panel4-col" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{785}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">movies watched</div>
+                  </td>
+                  <td width="33%" valign="top" class="panel4-col panel4-col2" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{415}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">shows watched</div>
+                  </td>
+                  <td width="33%" valign="top" class="panel4-col panel4-col2" style="padding:22px 24px;">
+                    <div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.6px;color:#0E1B3D;line-height:1.1;">{{5,950}}</div>
+                    <div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;color:#3A4560;padding-top:6px;">episodes watched</div>
                   </td>
                 </tr>
               </tbody></table>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
                 <tbody><tr><td>
-                    <img src="calendar.png" alt="Every day of 2026 as a square, colored by hours watched, from none to {{49}} hours. Nearly every day is filled in; the only gap is a few striped days around the move in late November." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
-                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.45;color:#5F6986;padding-top:10px;">The only days with zero plays were when Hyperdrive was offline while we moved.</div>
+                    <div class="light-only"><img src="calendar-light.png" alt="Every day of 2026 as a square, colored by hours watched, from none to {{49}} hours. Nearly every day is filled in; the only gap is a few striped days during the move, from November 28 to December 2." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;"></div>
+                    <div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"><img src="calendar.png" alt="Every day of 2026 as a square, colored by hours watched, from none to {{49}} hours. Nearly every day is filled in; the only gap is a few striped days during the move, from November 28 to December 2." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;"></div>
+                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.45;color:#5F6986;padding-top:10px;">{{The only days with zero plays were when Hyperdrive was offline while we moved}}.</div>
                 </td></tr>
               </tbody></table>
 
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #E3E7F0;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#0E1B3D;">Notable Moments</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;"><strong style="font-weight:600;">January</strong> set the record for the biggest month in Hyperdrive history: <strong style="font-weight:600;">956 hours</strong>, and nothing since has topped it.</p>
+
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
                 <tbody><tr><td>
-                    <img src="months-2025-vs-2026.png" alt="A line chart of hours streamed each month, 2026 in blue and 2025 in grey. 2026 starts at a record {{956}} hours in January and stays above 2025 until {{November}}." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                    <div class="light-only"><img src="months-2025-vs-2026-light.png" alt="A line chart of hours streamed each month, 2026 in blue and 2025 in gray. 2026 starts at a record 956 hours in January and stays above 2025 until November." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;"></div>
+                    <div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"><img src="months-2025-vs-2026.png" alt="A line chart of hours streamed each month, 2026 in blue and 2025 in gray. 2026 starts at a record 956 hours in January and stays above 2025 until November." style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;"></div>
                 </td></tr>
               </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;"><strong style="font-weight:600;">June 29th</strong> was the <em>Obsession</em> night. The file landed at 7:30 PM, and within four hours Charles, Dan, Luke A., and Gage had all pressed play. It reached 8 viewers faster than anything else this year: <strong style="font-weight:600;">2.1 days</strong>, and within four days, 10 people had finished it.</p>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;"><strong style="font-weight:600;">August 9th</strong> was the busiest day Hyperdrive has ever had: <strong style="font-weight:600;">49.5 hours</strong> of playback, <strong style="font-weight:600;">66 plays</strong>, and <strong style="font-weight:600;">15 people</strong> streaming. Surprisingly, Charles didn't watch anything that day.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #E3E7F0;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#0E1B3D;">Top 10</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">The movie of the year was <strong style="font-weight:600;"><em>Project Hail Mary</em></strong>, which led both on viewers ({{13}}) and on hours ({{99.6}}).</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="top_ten_movies_2026_so_far.png" alt="The most-watched movies so far in 2026: 1. Project Hail Mary, 2. Obsession, 3. Avatar Aang: The Last Airbender, 4. The Housemaid, 5. Michael, 6. The Invite, 7. The Super Mario Galaxy Movie, 8. Send Help, 9. Spider-Man: Brand New Day, 10. Backrooms" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.45;color:#5F6986;padding-top:10px;">Movies: <em>Project Hail Mary</em>, <em>Obsession</em>, <em>Avatar Aang: The Last Airbender</em>, <em>The Housemaid</em>, <em>Michael</em>, <em>The Invite</em>, <em>The Super Mario Galaxy Movie</em>, <em>Send Help</em>, <em>Spider-Man: Brand New Day</em>, and <em>Backrooms</em></div>
+                </td></tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">For TV, <strong style="font-weight:600;"><em>Love Island USA</em></strong> led on hours, with <strong style="font-weight:600;">{{217}} hours</strong> from {{7}} viewers. But the show that reached the most people was <strong style="font-weight:600;"><em>Euphoria</em></strong>, with {{10}} viewers.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
+                <tbody><tr><td>
+                    <img src="top_ten_shows_2026_so_far.png" alt="The most-watched shows so far in 2026: 1. Euphoria, 2. The Pitt, 3. Abbott Elementary, 4. The Office (US), 5. Love Island USA, 6. A Knight of the Seven Kingdoms, 7. Modern Family, 8. House of the Dragon, 9. South Park, 10. New Girl" style="display:block;width:100%;max-width:584px;height:auto;border:0;border-radius:12px;">
+                    <div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.45;color:#5F6986;padding-top:10px;">TV Shows: <em>Euphoria</em>, <em>The Pitt</em>, <em>Abbott Elementary</em>, <em>The Office (US)</em>, <em>Love Island USA</em>, <em>A Knight of the Seven Kingdoms</em>, <em>Modern Family</em>, <em>House of the Dragon</em>, <em>South Park</em>, and <em>New Girl</em></div>
+                </td></tr>
+              </tbody></table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #E3E7F0;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#0E1B3D;">The Awards</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">I've assigned awards for everyone who streamed at least 100 hours this year.</p>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
                 <tbody>
@@ -125,7 +251,7 @@
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">📅</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Every Single Day</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Gage Passick</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Pressed play on <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{310}} of {{365}} days</strong> in 2026.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">📅</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Daily Driver</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Gage Passick</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Watched something on <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{310}} of 365 days</strong> in 2026.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -137,19 +263,19 @@
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🏝️</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">The Islander</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Shane Williamson</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{120}} hours</strong> of <em>Love Island</em>. Nobody else was close: next was {{92}} hours.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🏝️</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">The Islander</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Shane Williamson</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{121}} hours</strong> of <em>Love Island</em>. Nobody else was close: next was {{37}} hours.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">📈</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Most Improved</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Luke Wescott</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">From {{67}} hours in 2025 to <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{472}}</strong> in 2026.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">📈</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Most Improved</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Luke Wescott</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">From 88 hours in 2025 to <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{472}}</strong> in 2026.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🔁</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Repeat Offender</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Ed Edell</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Watched <em>Project Hail Mary</em> <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{23}} times</strong>. Ed, are you okay?</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🔁</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Repeat Offender</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Ed Edell</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Watched <em>Project Hail Mary</em> <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{23}} times</strong>. I have a crush on Ryan Gosling too, Ed.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -161,7 +287,7 @@
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">⏩</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">The Speedrun</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Anthony Delgado</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">All of <em>Friends</em> in <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{27}} days</strong>.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">⏩</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">The Speedrun</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Anthony Delgado</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Watched 230 episodes of <em>Friends</em> in <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{27}} days</strong>.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -179,13 +305,13 @@
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🦉</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Night Owl</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Maddie Nau</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{45}}%</strong> of plays started between midnight and 5 AM.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🦉</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Night Owl</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Maddie Nau</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{49}}%</strong> of plays started between midnight and 5 AM.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🚀</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Breakout</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Blake Driskell</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">{{3}} hours in 2025, <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{237}}</strong> in 2026. That's {{78}} times as much.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🚀</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Breakout</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Blake Driskell</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">3 hours in 2025, <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{237}}</strong> in 2026. That's {{78}} times as much.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -197,25 +323,25 @@
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">📡</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Day One</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Scottie Cohen</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Watched <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{33}}%</strong> of new episodes within a day of their airing.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">📡</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Day One</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Scottie Cohen</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Watched <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{33}}%</strong> of new episodes within one day of their airing.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">👯</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Taste Twins</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Elyzhaa Mitchell-Curtis and Luke Allison</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{20}} titles</strong> in common, and the most similar taste of any two people on the server.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">👯</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Taste Twins</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Elyzhaa Mitchell-Curtis and Luke Allison</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{20}} titles</strong> in common, the most similar taste of any two people on the server.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">💬</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Subtitle Superfan</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Andrew Appel</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Subtitles on <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{98}}%</strong> of the time.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">💬</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Closed Captain</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Andrew Appel</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Subtitles on <strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{98}}%</strong> of the time.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🌺</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Superfan</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Ryan Warden</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{20}} hours</strong> of <em>The White Lotus</em>. Nobody else watched more than one.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🌺</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Superfan</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Ryan Warden</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{20}} hours</strong> of <em>The White Lotus</em>. {{Nobody else watched more than one}}.</div></td></tr></tbody>
                   </table>
                 </td></tr>
                 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -236,20 +362,41 @@
                     <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🛋️</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">The Freeloader</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Hennessey Jones</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{107}} hours</strong> watched, <strong class="dm2" style="font-weight:600;color:#0E1B3D;">zero</strong> requests. Thanks for keeping the rest of us honest.</div></td></tr></tbody>
                   </table>
                 </td></tr>
-              </tbody></table>
-
-              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">And one award that goes to a title instead of a person:</p>
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 26px;">
-                <tbody>
+                <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
                 <tr><td>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm7" style="border-collapse:collapse;background-color:#EEF2FB;border-radius:16px;">
-                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🏆</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Request of the Year</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;"><em>Love Island USA</em>, requested by Gabby Nau</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;"><strong class="dm2" style="font-weight:600;color:#0E1B3D;">{{217}} hours</strong> across {{7}} viewers, the most-watched show of the year.</div></td></tr></tbody>
+                    <tbody><tr><td width="46" valign="middle" style="padding:17px 0 17px 20px;vertical-align:middle;font-size:26px;line-height:1.2;">🏆</td><td valign="top" style="padding:18px 22px 18px 14px;"><div class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#0E1B3D;">Request of the Year</div><div class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.4;font-weight:500;color:#3A4560;padding-top:1px;">Gabby Nau</div><div class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#5F6986;padding-top:6px;">Requested <em>Love Island USA</em> and pressed play first, followed by {{six}} other people. Together, they spent {{217}} hours on it, more than on any other show this year.</div></td></tr></tbody>
                   </table>
                 </td></tr>
               </tbody></table>
-              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 2px;font-size:17px;line-height:1.6;color:#3A4560;">Happy streaming!</p>
-              <p class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 44px;font-size:17px;line-height:1.6;font-weight:600;color:#0E1B3D;">Carter</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #E3E7F0;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#0E1B3D;">New: Picked for You</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">You might have noticed two new rows on your Plex home screen: <strong style="font-weight:600;">Movies and TV Shows Picked for You</strong>. These rows are unique to each user, based on watch history (using TMDb's <code class="dm8" style="font-family:ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:0.88em;font-style:normal;letter-spacing:0;color:#3A4560;background-color:#E3E7F0;border-radius:5px;padding:2px 5px;white-space:nowrap;">/recommendations</code> API), and refresh every week.</p>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">I set them up because digging into this year's numbers revealed that a movie is about 20 times more likely to be played in its first month on Hyperdrive than in any month after its first six.</p>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">There's a lot of good stuff that's never been watched: <strong style="font-weight:600;">{{1,123}} of the {{3,027}} movies</strong> on Hyperdrive have never been played, including {{<em>The Shawshank Redemption</em>, <em>GoodFellas</em>, <em>Saving Private Ryan</em>, <em>Seven Samurai</em> and <em>City of God</em>}}. <strong style="font-weight:600;">{{185}} of the {{864}} shows</strong> have gone unwatched too, such as {{<em>The Wire</em>, <em>Seinfeld</em>, <em>Columbo</em>, <em>Dark</em> and <em>Shōgun</em>}}. No pressure. They'll be there when you're ready.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:40px 0 16px;">
+                <tbody><tr>
+                  <td class="dm6" style="border-top:1px solid #E3E7F0;padding-top:30px;">
+                    <h2 class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.3px;color:#0E1B3D;">Thank You</h2>
+                  </td>
+                </tr>
+              </tbody></table>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">Running Hyperdrive is still one of my favorite hobbies, and 2026 was its best year yet because so many of you made it part of yours. Thanks for watching, for requesting, for putting up with the move, and for watching each other's requests.</p>
+
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A4560;">Remember, what happens on Hyperdrive ends up in a bar chart.</p>
+              <p class="dm5" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:28px 0 2px;font-size:17px;line-height:1.6;color:#3A4560;">Happy 2027!</p>
+              <p class="dm2" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;margin:0 0 44px;font-size:17px;line-height:1.6;font-weight:600;color:#0E1B3D;">— Carter</p>
 
             </td>
           </tr>
@@ -259,14 +406,14 @@
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="dm6" style="border-collapse:collapse;border-top:1px solid #E3E7F0;">
                 <tbody><tr>
                   <td style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:2;padding-top:22px;">
-                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm8" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
-                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm8" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
-                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm8" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
-                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm8" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
+                    <a href="https://app.plex.tv" target="_blank" rel="noopener noreferrer" class="dm9" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Open Plex</a>
+                    <a href="https://seerr.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm9" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Request a movie or show</a>
+                    <a href="https://status.cartersanderson.com" target="_blank" rel="noopener noreferrer" class="dm9" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Server status</a>
+                    <a href="https://github.com/MaybeCarter/plex-wiki" target="_blank" rel="noopener noreferrer" class="dm9" style="color:#1A56D6;font-weight:500;text-decoration:none;padding-right:18px;white-space:nowrap;">Setup guide</a>
                   </td>
                 </tr>
                 <tr>
-                  <td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#5F6986;padding-top:8px;">You're getting this because you stream from Hyperdrive, my Plex server. © 2026</td>
+                  <td class="dm3" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;color:#5F6986;padding-top:8px;">You're getting this because you stream from Hyperdrive. © 2027</td>
                 </tr>
               </tbody></table>
             </td>
