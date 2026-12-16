@@ -18,7 +18,7 @@ There are 8,760 hours in one year. On December 6th, Hyperdrive passed 8,760 hour
 {{8,814}} | hours streamed | in 2026, up {{52}}% from 2025
 [/stats]
 
-[img] hours-2025-vs-2026.png | Last year, we made it about two-thirds of the way there. | A bar chart of hours streamed: 2025 reached 6,064 hours, short of a dashed line at 8,760, the hours in a year. 2026 reached {{9,250}} hours, passing the line on December 6.
+[img] hours-2025-vs-2026.png | Last year, we made it about two-thirds of the way there. | A bar chart of hours streamed: 2025 reached 6,063 hours, short of a dashed line at 8,760, the hours in a year. 2026 reached {{9,250}} hours, passing the line on December 6.
 
 However, what excites me most is who got us there. Last year, just a few users did most of the heavy lifting. In 2026, many more users contributed:
 
@@ -27,7 +27,7 @@ However, what excites me most is who got us there. Last year, just a few users d
 {{22}} people | watched 100+ hours | up from 12 people in 2025
 [/stats]
 
-So what changed? Users still watched their own requests, but they also watched a lot more of _each other's_. Time spent on content someone else requested more than doubled, from 1,788 hours to {{3,708}}.
+So what changed? Users still watched their own requests, but they also watched a lot more of _each other's_. Time spent on content someone else requested more than doubled, from {{1,788}} hours to {{3,708}}.
 
 ## The Big Picture
 
@@ -48,13 +48,13 @@ So what changed? Users still watched their own requests, but they also watched a
 
 ## Notable Moments
 
-**January** set the record for the biggest month in Hyperdrive history: **956 hours**, and nothing since has topped it.
+**January** set the record for the biggest month in Hyperdrive history: **958 hours**, and nothing since has topped it.
 
-[img] months-2025-vs-2026.png | | A line chart of hours streamed each month, 2026 in blue and 2025 in gray. 2026 starts at a record 956 hours in January and stays above 2025 until November.
+[img] months-2025-vs-2026.png | | A line chart of hours streamed each month, 2026 in blue and 2025 in gray. 2026 starts at a record 958 hours in January and stays above 2025 until November.
 
 **June 29th** was the _Obsession_ night. The file landed at 7:30 PM, and within four hours Charles, Dan, Luke A., and Gage had all pressed play. It reached 8 viewers faster than anything else this year: **2.1 days**, and within four days, 10 people had finished it.
 
-**August 9th** was the busiest day Hyperdrive has ever had: **49.5 hours** of playback, **66 plays**, and **15 people** streaming. Surprisingly, Charles didn't watch anything that day.
+**August 9th** was the busiest day Hyperdrive has ever had: **49.3 hours** of playback, **65 plays**, and **15 people** streaming. Surprisingly, Charles didn't watch anything that day.
 
 ## Top 10
 
@@ -73,9 +73,9 @@ I've assigned awards for everyone who streamed at least 100 hours this year.
 [awards]
 🏃 | Marathon Runner | Charles Murphy | **{{1,249}} hours**, or {{52}} straight days of content.
 
-📅 | Daily Driver | Gage Passick | Watched something on **{{310}} of 365 days** in 2026.
+📅 | Daily Driver | Gage Passick | Watched something on **{{323}} of 365 days** in 2026.
 
-😂 | Comedy Champion | Dan Kurtz | **{{451}} hours** of comedy, more than anyone else.
+😂 | Comedy Champion | Dan Kurtz | **{{451}} hours** of comedy, more than an hour a day.
 
 🏝️ | The Islander | Shane Williamson | **{{121}} hours** of _Love Island_. Nobody else was close: next was {{37}} hours.
 
@@ -87,23 +87,23 @@ I've assigned awards for everyone who streamed at least 100 hours this year.
 
 ⏩ | The Speedrun | Anthony Delgado | Watched 230 episodes of _Friends_ in **{{27}} days**.
 
-🌆 | Prime Timer | Alix Theofiledes | **{{73}}%** of plays started between 7 and 11 PM. Appointment television lives on.
+🌆 | Prime Timer | Alix Theofiledes | **{{84}}%** of time spent watching was between 7 and 11 PM. Appointment television lives on.
 
-📺 | The Binger | Anna Sanderson | **{{34}} episodes** in a single day, on {{February 21st}}.
+📺 | The Binger | Anna Sanderson | **{{33}} episodes** in a single day, on {{February 21st}}.
 
-🦉 | Night Owl | Maddie Nau | **{{49}}%** of plays started between midnight and 5 AM.
+🦉 | Night Owl | Maddie Nau | **{{53}}%** of their watch time was between midnight and 5 AM.
 
 🚀 | Breakout | Blake Driskell | 3 hours in 2025, **{{237}}** in 2026. That's {{78}} times as much.
 
-🗾 | Japanese-Language Champion | Gabby Marroquin | **{{101}} hours** of Japanese-language TV and movies, more than anyone.
+🍥 | Anime Aficionado | Gabby Marroquin | **{{101}} hours** of anime, more than double anyone else.
 
-📡 | Day One | Scottie Cohen | Watched **{{33}}%** of new episodes within one day of their airing.
+📡 | Day One | Scottie Cohen | Watched **{{32}}%** of new episodes within one day of their airing.
 
 👯 | Taste Twins | Elyzhaa Mitchell-Curtis and Luke Allison | **{{20}} titles** in common, the most similar taste of any two people on the server.
 
-💬 | Closed Captain | Andrew Appel | Subtitles on **{{98}}%** of the time.
+💬 | Closed Captain | Andrew Appel | Subtitles on for **{{98}}%** of everything he watched.
 
-🌺 | Superfan | Ryan Warden | **{{20}} hours** of _The White Lotus_. {{Nobody else watched more than one}}.
+🌺 | Superfan | Ryan Warden | **{{20}} hours** of _The White Lotus_. {{Nobody else finished a single episode}}.
 
 ⏳ | The Long Game | Nik Geoly | Requested _The Emperor's New Groove_ and pressed play **{{755}} days** later. Worth the wait?
 
